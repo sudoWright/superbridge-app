@@ -5,6 +5,7 @@ import { FaultProofsBanner } from "./fault-proofs-banner";
 import { GravityBanner } from "./gravity-banner";
 import { PepuBanner } from "./pepu-banner";
 import { ScheduledDeletion } from "./scheduled-deletion";
+import { UsdtApprovalBanner } from "./usdt-approval-banner";
 
 export const Banners = () => {
   const deletedAt = useDeletedAt();
@@ -16,6 +17,7 @@ export const Banners = () => {
       <GravityBanner />
       <PepuBanner />
       <EchosBanner />
+      <UsdtApprovalBanner />
     </>
   );
 };
