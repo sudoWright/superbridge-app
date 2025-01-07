@@ -6,12 +6,14 @@ import { isRouteQuote } from "@/utils/guards";
 import { useEstimateFeesPerGas } from "../gas/use-estimate-fees-per-gas";
 import { useSelectedBridgeRoute } from "../routes/use-selected-bridge-route";
 import { useFromChain } from "../use-chain";
+import { useInitiatingChain } from "../use-initiating-chain-id";
 import { useBridgeGasEstimateForRoute } from "./use-bridge-gas-estimate";
 
 export const useBridge = () => {
   const selectedRoute = useSelectedBridgeRoute();
   const { sendTransactionAsync, isPending } = useSendTransaction();
-  const gasPriceParams = useEstimateFeesPerGas(useFromChain()?.id);
+  const initiatingChain = useInitiatingChain();
+  const gasPriceParams = useEstimateFeesPerGas(initiatingChain?.id);
 
   const route = isRouteQuote(selectedRoute?.data?.result)
     ? selectedRoute.data.result
