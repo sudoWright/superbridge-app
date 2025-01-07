@@ -1053,6 +1053,14 @@ const b2Theme = {
   },
 };
 
+const superpositionTheme = {
+  icon: "/img/superposition/icon.svg",
+  card: {
+    className: "bg-[url('/img/superposition/bg-card.gif')] bg-repeat",
+    title: "text-white",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1209,4 +1217,6 @@ export const cardThemes: {
   [146]: sonicTheme,
   [57054]: sonicTheme,
   [64165]: sonicTheme,
+  [98985]: superpositionTheme,
+  [55244]: superpositionTheme,
 };
