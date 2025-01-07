@@ -74,6 +74,7 @@ export default function ChainsPage() {
         deletedAt: null,
         supportsOnRamp: false,
         defaultRoute: null,
+        tos: null,
       }}
     >
       <Providers>
