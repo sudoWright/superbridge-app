@@ -18,3 +18,4 @@ export const useDeletedAt = () => useInjectedStore((s) => s.deletedAt);
 export const useDefaultRoute = () => useInjectedStore((s) => s.defaultRoute);
 export const useSupportsOnRamp = () =>
   useInjectedStore((s) => s.supportsOnRamp);
+export const useCustomToS = () => useInjectedStore((s) => s.tos);

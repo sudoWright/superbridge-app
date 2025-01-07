@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
-import { useDeployment } from "@/hooks/deployments/use-deployment";
+import { useCustomToS, useMetadata } from "@/hooks/use-metadata";
 import { useModal } from "@/hooks/use-modal";
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
@@ -24,7 +24,8 @@ const ArrowIcon = () => (
 export const LegalModal = () => {
   const { t } = useTranslation();
   const modal = useModal("Legal");
-  const deployment = useDeployment();
+  const tos = useCustomToS();
+  const metadata = useMetadata();
 
   return (
     <Dialog open={modal.isOpen} onOpenChange={modal.close}>
@@ -34,7 +35,7 @@ export const LegalModal = () => {
         </DialogHeader>
         <div className="flex flex-col gap-6 p-6 pt-8">
           <div className="flex flex-col gap-2">
-            {deployment?.tos?.customTermsOfService && (
+            {tos?.customTermsOfService && (
               <div>
                 <Link
                   href={"/client-terms"}
@@ -42,13 +43,13 @@ export const LegalModal = () => {
                   prefetch={false}
                   className="flex justify-between p-4 rounded-lg bg-muted font-heading text-sm hover:scale-105 transition-all"
                 >
-                  {t("legal.dedicatedTerms", { name: deployment.displayName })}
+                  {t("legal.dedicatedTerms", { name: metadata.head.title })}
                   <ArrowIcon />
                 </Link>
               </div>
             )}
 
-            {deployment?.tos?.customTermsOfService && (
+            {tos?.customPrivacyPolicy && (
               <div>
                 <Link
                   href={"/client-privacy"}
@@ -57,7 +58,7 @@ export const LegalModal = () => {
                   className="flex justify-between p-4 rounded-lg bg-muted font-heading text-sm hover:scale-105 transition-all"
                 >
                   {t("legal.dedicatedPrivacy", {
-                    name: deployment.displayName,
+                    name: metadata.head.title,
                   })}
                   <ArrowIcon />
                 </Link>

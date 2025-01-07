@@ -2,6 +2,7 @@ import { createStore } from "zustand";
 
 import {
   AcrossDomainDto,
+  BridgeConfigDtoTos,
   CcipDomainDto,
   CctpDomainDto,
   ChainDto,
@@ -39,6 +40,7 @@ export type InjectedState = {
   deletedAt: number | null;
   defaultRoute: DefaultRouteDto | null;
   supportsOnRamp: boolean;
+  tos: BridgeConfigDtoTos;
 };
 
 export type InjectedActions = {

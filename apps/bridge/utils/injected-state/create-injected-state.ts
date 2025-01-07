@@ -42,5 +42,6 @@ export const createInjectedState = (props: {
     deletedAt: dto.deletedAt,
     defaultRoute: dto.defaultRoute,
     supportsOnRamp: dto.supportsOnRamp,
+    tos: dto.tos,
   };
 };
