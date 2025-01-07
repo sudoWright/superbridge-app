@@ -174,6 +174,7 @@
 
   "confirmationModal": {
     "startBridgeOn": "Iniciar en {{from}}",
+    "forceStartBridgeOn": "Forzar inicio en {{from}}",
     "bridgeFrom": "Puente desde {{from}}",
     "proveOn": "Probar en {{to}}",
     "getOn": "Obtener en {{to}}",

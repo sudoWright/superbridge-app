@@ -73,7 +73,7 @@ export const ConfirmationModalReviewTab = ({
 
   return (
     <div>
-      <DialogHeader className="items-center pt-2 pb-3">
+      <DialogHeader className="items-center pt-6 pb-4">
         <DialogTitle className="text-3xl">
           {t("confirmationModal.review")}
         </DialogTitle>

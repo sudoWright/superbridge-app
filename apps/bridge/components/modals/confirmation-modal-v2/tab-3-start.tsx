@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { isPresent } from "ts-is-present";
 import { match } from "ts-pattern";
@@ -8,11 +7,17 @@ import { useAccount } from "wagmi";
 
 import { RouteStepType } from "@/codegen/model";
 import { BridgeInfo } from "@/components/bridge-info";
-import { IconCheck, IconCheckCircle, IconHelp } from "@/components/icons";
+import {
+  IconCheck,
+  IconCheckCircle,
+  IconEscapeHatch,
+  IconHelp,
+  IconSpinner,
+} from "@/components/icons";
 import { RouteProviderName } from "@/components/route-provider-icon";
 import { TokenIcon } from "@/components/token-icon";
 import { ClaimButton, ProveButton } from "@/components/transaction-buttons";
-import { LineItem } from "@/components/transaction-line-item";
+import { LineItem, useTimer } from "@/components/transaction-line-item";
 import { Button } from "@/components/ui/button";
 import {
   DialogFooter,
@@ -53,7 +58,12 @@ import { useRequiredCustomGasTokenBalance } from "@/hooks/use-required-custom-ga
 import { useSwitchChain } from "@/hooks/use-switch-chain";
 import { useApproxTotalBridgeTimeText } from "@/hooks/use-transfer-time";
 import { useWeiAmount } from "@/hooks/use-wei-amount";
-import { useIsArbitrumDeposit, useIsWithdrawal } from "@/hooks/use-withdrawing";
+import {
+  useIsArbitrumDeposit,
+  useIsOptimismForcedWithdrawal,
+  useIsWithdrawal,
+} from "@/hooks/use-withdrawing";
+import { useBridgeState } from "@/state/bridge";
 import { useConfigState } from "@/state/config";
 import {
   isRouteForcedWithdrawalStep,
@@ -96,7 +106,7 @@ const useNeedsApprove = () => {
 
 const useApproved = () => {
   const allowance = useAllowance();
-  const submittedHash = useConfigState.useSubmittedHash();
+  const submittedHash = useBridgeState.useBridgeTransactionHash();
   const weiAmount = useWeiAmount();
 
   if (submittedHash) {
@@ -107,7 +117,7 @@ const useApproved = () => {
 };
 
 const useApprovedGasToken = () => {
-  const submittedHash = useConfigState.useSubmittedHash();
+  const submittedHash = useBridgeState.useBridgeTransactionHash();
   const gasTokenAllowance = useAllowanceGasToken();
   const requiredCustomGasTokenBalance = useRequiredCustomGasTokenBalance();
 
@@ -140,8 +150,9 @@ const usePreSubmissionProgressRows = () => {
   const fromToken = useSelectedToken();
   const token = useMultichainToken();
   const withdrawing = useIsWithdrawal();
-  const submitting = useConfigState.useSubmittingBridge();
+  const submittedHash = useBridgeState.useBridgeTransactionHash();
   const initiatingChain = useInitiatingChain();
+  const isOptimismForcedWithdrawal = useIsOptimismForcedWithdrawal();
 
   const from = useFromChain();
   const to = useToChain();
@@ -155,6 +166,7 @@ const usePreSubmissionProgressRows = () => {
   const approved = useApproved();
   const needsGasTokenApprove = useNeedsGasTokenApprove();
   const approvedGasToken = useApprovedGasToken();
+  const waitingForSignature = useBridgeState.useWaitingForBridgeSignature();
 
   const initiateButton = match({
     needsApprove,
@@ -162,9 +174,9 @@ const usePreSubmissionProgressRows = () => {
     needsGasTokenApprove,
     approvedGasToken,
     withdrawing,
-    submitting,
+    waitingForSignature,
   })
-    .with({ submitting: true }, () => ({
+    .with({ waitingForSignature: true }, () => ({
       onSubmit: () => {},
       buttonText: t("bridging"),
       disabled: true,
@@ -196,16 +208,20 @@ const usePreSubmissionProgressRows = () => {
 
             if (isRouteTransactionStep(x)) {
               const label =
-                x.type === RouteStepType.Initiate
-                  ? t("confirmationModal.startBridgeOn", {
+                x.type === RouteStepType.Initiate && isOptimismForcedWithdrawal
+                  ? t("confirmationModal.forceStartBridgeOn", {
                       from: initiatingChain?.name,
                     })
-                  : x.type === RouteStepType.Prove
-                    ? t("confirmationModal.proveOn", { to: to?.name })
-                    : t("confirmationModal.getAmountOn", {
-                        to: to?.name,
-                        formatted: receive.data?.token.formatted,
-                      });
+                  : x.type === RouteStepType.Initiate
+                    ? t("confirmationModal.startBridgeOn", {
+                        from: initiatingChain?.name,
+                      })
+                    : x.type === RouteStepType.Prove
+                      ? t("confirmationModal.proveOn", { to: to?.name })
+                      : t("confirmationModal.getAmountOn", {
+                          to: to?.name,
+                          formatted: receive.data?.token.formatted,
+                        });
               const amount: TransactionStep["amount"] =
                 x.type === RouteStepType.Initiate
                   ? {
@@ -280,7 +296,7 @@ const usePreSubmissionProgressRows = () => {
 
             if (isRouteForcedWithdrawalStep(x)) {
               const step: TransactionStep = {
-                label: "Withdrawal initiated",
+                label: `Bridge initiated on ${from?.name}`,
                 chain: from!,
                 hash: undefined,
                 pendingHash: undefined,
@@ -304,70 +320,109 @@ const ApproveButton = () => {
   const fromToken = useSelectedToken();
   const withdrawing = useIsWithdrawal();
   const from = useFromChain();
+  const to = useToChain();
   const account = useAccount();
   const switchChain = useSwitchChain();
   const approved = useApproved();
   const needsApprove = useNeedsApprove();
+  const isOptimismForcedWithdrawal = useIsOptimismForcedWithdrawal();
+  const chain = isOptimismForcedWithdrawal ? to : from;
+  const approveTransactionHash = useBridgeState.useApproveTransactionHash();
 
-  if (!needsApprove || !from) {
+  const waitingForApproveSignature =
+    useBridgeState.useWaitingForApproveSignature();
+  const approveTimestamp = useBridgeState.useApproveTransactionHashTimestamp();
+
+  const remainingDuration = useTimer(
+    approveTimestamp,
+    isOptimismForcedWithdrawal ? 1000 * 60 * 5 : undefined
+  );
+
+  if (!needsApprove || !chain) {
     return null;
   }
 
   const { onSubmit, buttonText, disabled } = match({
     approved,
-    approving: approve.isLoading,
+    waitingForApproveSignature,
     bridge,
     withdrawing,
   })
-    .with({ approving: true }, () => ({
-      onSubmit: () => {},
-      buttonText: t("buttons.approving"),
-      disabled: true,
-    }))
-    .with({ approved: false }, () => {
-      // this kind of sucks for forced withdrawals, but we do approvals on the from chain for now
-      if (from && account.chainId !== from?.id) {
-        return {
-          onSubmit: () => switchChain(from),
-          buttonText: t("switchToApprove"),
-          disabled: false,
-        };
-      }
-      return {
-        onSubmit: () => approve.write(),
-        buttonText: t("buttons.approve"),
-        disabled: false,
-      };
-    })
     .with({ approved: true }, () => ({
       onSubmit: () => {},
       buttonText: t("buttons.approved"),
       disabled: true,
     }))
+    .with({ waitingForApproveSignature: true }, () => ({
+      onSubmit: () => {},
+      buttonText: t("buttons.approving"),
+      disabled: true,
+    }))
+    .with({ approved: false }, () => {
+      if (account.chainId !== chain?.id) {
+        return {
+          onSubmit: () => switchChain(chain!),
+          buttonText: t("switchToApprove"),
+          disabled: false,
+        };
+      }
+      return {
+        onSubmit: approve,
+        buttonText: t("buttons.approve"),
+        disabled: false,
+      };
+    })
+
     .exhaustive();
 
+  const isWaitingForForceApprove =
+    isOptimismForcedWithdrawal && !!approveTimestamp;
+
   return (
-    <LineItem
-      step={{
-        label: t("confirmationModal.approve", {
-          symbol: fromToken?.symbol,
-        }),
-        chain: from,
-        gasLimit: approved ? undefined : approveGasEstimate || undefined,
-        buttonComponent: approved ? (
-          <IconCheckCircle className="w-6 h-6 fill-primary" />
-        ) : (
-          <Button onClick={onSubmit} disabled={disabled} size="sm">
-            {buttonText}
-            {approved && (
-              <IconCheck className="w-3 h-3 fill-primary-foreground" />
-            )}
-          </Button>
-        ),
-        pendingHash: undefined,
-        hash: undefined,
-      }}
-    />
+    <>
+      <LineItem
+        step={{
+          label: isOptimismForcedWithdrawal
+            ? `Force approve ${fromToken?.symbol}`
+            : t("confirmationModal.approve", {
+                symbol: fromToken?.symbol,
+              }),
+          chain,
+          gasLimit:
+            approved || isWaitingForForceApprove
+              ? undefined
+              : approveGasEstimate || undefined,
+          buttonComponent: approved ? (
+            <IconCheckCircle className="w-6 h-6 fill-primary" />
+          ) : isWaitingForForceApprove ? (
+            <div className="flex items-center gap-2">
+              {!!remainingDuration && (
+                <span className="text-xs text-muted-foreground">
+                  ~{remainingDuration} to go
+                </span>
+              )}
+              <IconSpinner className="h-6 w-6 p-0.5 text-foreground fill-foreground" />
+            </div>
+          ) : (
+            <Button onClick={onSubmit} disabled={disabled} size="sm">
+              {buttonText}
+              {approved && (
+                <IconCheck className="w-3 h-3 fill-primary-foreground" />
+              )}
+            </Button>
+          ),
+          pendingHash: (() => {
+            if (approved) return undefined;
+            if (isOptimismForcedWithdrawal) return undefined;
+            return approveTransactionHash || undefined;
+          })(),
+          hash:
+            approved && approveTransactionHash
+              ? approveTransactionHash
+              : undefined,
+        }}
+      />
+    </>
   );
 };
 
@@ -382,10 +437,14 @@ export const ApproveGasTokenButton = () => {
   const customGasToken = useCustomGasTokenAddress(deployment?.id);
   const approveGasToken = useApproveGasToken();
   const switchChain = useSwitchChain();
-  const approvedGasToken = useApprovedGasToken();
-  const needsGasTokenApprove = useNeedsGasTokenApprove();
+  const approved = useApprovedGasToken();
+  const needsApprove = useNeedsGasTokenApprove();
 
-  if (!needsGasTokenApprove || !from) {
+  const waitingForSignature =
+    useBridgeState.useWaitingForApproveGasTokenSignature();
+  const hash = useBridgeState.useApproveGasTokenTransactionHash();
+
+  if (!needsApprove || !from) {
     return null;
   }
 
@@ -393,11 +452,16 @@ export const ApproveGasTokenButton = () => {
     withdrawing,
     customGasToken,
     family: deployment?.family,
-    approved: approvedGasToken,
-    approving: approveGasToken.isLoading,
-    needsGasTokenApprove,
+    approved,
+    waitingForSignature,
+    needsApprove,
   })
-    .with({ approving: true }, () => ({
+    .with({ approved: true }, () => ({
+      onSubmit: () => {},
+      buttonText: t("buttons.approved"),
+      disabled: true,
+    }))
+    .with({ waitingForSignature: true }, () => ({
       onSubmit: () => {},
       buttonText: t("buttons.approving"),
       disabled: true,
@@ -412,16 +476,12 @@ export const ApproveGasTokenButton = () => {
       }
 
       return {
-        onSubmit: () => approveGasToken.write(),
+        onSubmit: approveGasToken,
         buttonText: t("buttons.approve"),
         disabled: false,
       };
     })
-    .with({ approved: true }, () => ({
-      onSubmit: () => {},
-      buttonText: t("buttons.approved"),
-      disabled: true,
-    }))
+
     .exhaustive();
 
   return (
@@ -431,21 +491,21 @@ export const ApproveGasTokenButton = () => {
           symbol: fromToken?.symbol,
         }),
         chain: from,
-        gasLimit: approvedGasToken
+        gasLimit: approved
           ? undefined
           : approveGasTokenGasEstimate || undefined,
-        buttonComponent: approvedGasToken ? (
+        buttonComponent: approved ? (
           <IconCheckCircle className="w-6 h-6 fill-primary" />
         ) : (
           <Button onClick={onSubmit} disabled={disabled} size="sm">
             {buttonText}
-            {approvedGasToken && (
+            {approved && (
               <IconCheck className="w-3 h-3 fill-primary-foreground" />
             )}
           </Button>
         ),
-        pendingHash: undefined,
-        hash: undefined,
+        pendingHash: approved ? undefined : hash || undefined,
+        hash: approved && hash ? hash : undefined,
       }}
     />
   );
@@ -454,11 +514,10 @@ export const ApproveGasTokenButton = () => {
 export const ConfirmationModalStartTab = () => {
   const { t } = useTranslation();
 
-  const open = useConfigState.useDisplayConfirmationModal();
   const token = useMultichainToken();
   const rawAmount = useConfigState.useRawAmount();
-  const submittedHash = useConfigState.useSubmittedHash();
-  const setSubmittedHash = useConfigState.useSetSubmittedHash();
+
+  const submittedHash = useBridgeState.useBridgeTransactionHash();
   const transferTime = useApproxTotalBridgeTimeText();
 
   const from = useFromChain();
@@ -466,12 +525,9 @@ export const ConfirmationModalStartTab = () => {
   const account = useAccount();
   const receive = useReceiveAmount();
   const route = useSelectedBridgeRoute();
+  const isOptimismForcedWithdrawal = useIsOptimismForcedWithdrawal();
 
   const recipientAddress = useConfigState.useRecipientAddress();
-
-  useEffect(() => {
-    setSubmittedHash(null);
-  }, [open]);
 
   const lastSubmittedTx = useLatestSubmittedTx();
   const submittedLineItems = useProgressRows(lastSubmittedTx) || [];
@@ -484,14 +540,26 @@ export const ConfirmationModalStartTab = () => {
 
   const helpCenterLink = useHelpCenterLinkByProvider(route.data?.id ?? null);
   return (
-    <Tabs defaultValue="steps" className="flex flex-col">
-      <DialogHeader className="items-center gap-3 pt-3 pb-4">
+    <Tabs defaultValue="steps" className="flex h-full flex-col">
+      <DialogHeader className="flex items-center gap-3 pt-6 pb-4">
         <TokenIcon token={token?.[from?.id ?? 0]} className="h-12 w-12" />
         <DialogTitle className="flex flex-col gap-1.5 text-3xl text-center leading-none">
           Bridge {rawAmount} {token?.[from?.id ?? 0]?.symbol} <br />
-          <span className="text-sm text-muted-foreground leading-none">
-            Via <RouteProviderName provider={route.data?.id ?? null} />
-          </span>
+          <div className="flex gap-1 justify-center items-center">
+            {isOptimismForcedWithdrawal && (
+              <div className="flex items-center gap-1">
+                <IconEscapeHatch className="w-6 h-6 shrink-0" />
+                <span className="text-xs text-muted-foreground leading-none">
+                  Escape hatch
+                </span>
+              </div>
+            )}
+            {!isOptimismForcedWithdrawal && (
+              <span className="text-xs text-muted-foreground leading-none">
+                Via <RouteProviderName provider={route.data?.id ?? null} />
+              </span>
+            )}
+          </div>
         </DialogTitle>
       </DialogHeader>
       <div className="mx-auto">
@@ -506,7 +574,7 @@ export const ConfirmationModalStartTab = () => {
       </div>
 
       <TabsContent value="steps">
-        <div className="flex flex-col px-6 gap-1">
+        <div className="flex flex-col p-5 pt-2 gap-1">
           <ApproveGasTokenButton />
           <ApproveButton />
 
@@ -521,33 +589,22 @@ export const ConfirmationModalStartTab = () => {
       </TabsContent>
 
       <TabsContent value="info">
-        <BridgeInfo
-          from={from}
-          to={to}
-          sentAmount={rawAmount}
-          receivedAmount={receive.data?.token.amount.toString() ?? null}
-          token={token}
-          provider={route.data?.id ?? null}
-          sender={account.address ?? "0x"}
-          recipient={recipientAddress}
-          transferTime={transferTime.data ?? ""}
-        />
+        <div className="p-5 pt-2">
+          <BridgeInfo
+            from={from}
+            to={to}
+            sentAmount={rawAmount}
+            receivedAmount={receive.data?.token.amount.toString() ?? null}
+            token={token}
+            provider={route.data?.id ?? null}
+            sender={account.address ?? "0x"}
+            recipient={recipientAddress}
+            transferTime={transferTime.data ?? ""}
+          />
+        </div>
       </TabsContent>
 
-      <DialogFooter className="flex gap-2 items-center">
-        {/* {providerExplorerLink && (
-          <Button asChild size={"xs"} variant={"secondary"}>
-            <Link
-              href={providerExplorerLink}
-              target="_blank"
-              // className="text-xs font-button text-center hover:underline flex gap-1 items-center"
-            >
-              <span>View on {provider} explorer</span>
-              <IconArrowUpRight className="w-2.5 h-2.5 ml-1.5 fill-foreground group-hover:fill-foreground" />
-            </Link>
-          </Button> 
-        )}*/}
-
+      <DialogFooter className="flex gap-2 items-center pt-2">
         {helpCenterLink && (
           <Button asChild size={"xs"} variant={"outline"}>
             <Link

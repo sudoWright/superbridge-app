@@ -7,6 +7,7 @@ import { useCancelBridge } from "@/hooks/bridge/use-cancel-bridge";
 import { useDeploymentChains } from "@/hooks/deployments/use-deployment-chains";
 import { useSelectedToken } from "@/hooks/tokens/use-token";
 import { useFromChain, useToChain } from "@/hooks/use-chain";
+import { useBridgeState } from "@/state/bridge";
 import { useConfigState } from "@/state/config";
 
 import { ConfirmationModalReviewTab } from "./tab-1-review";
@@ -19,8 +20,10 @@ export const ConfirmationModalV2 = () => {
   const from = useFromChain();
   const to = useToChain();
   const token = useSelectedToken();
-  const submitting = useConfigState.useSubmittingBridge();
-  const submitted = useConfigState.useSubmittedHash();
+
+  const submittedHash = useBridgeState.useBridgeTransactionHash();
+  const waitingForBridgeSignature =
+    useBridgeState.useWaitingForBridgeSignature();
 
   const deploymentChains = useDeploymentChains();
 
@@ -63,11 +66,13 @@ export const ConfirmationModalV2 = () => {
 
   return (
     <Dialog open={open} onOpenChange={cancel}>
-      <DialogContent>
-        <div className="flex justify-between items center p-4 pb-0">
+      <DialogContent hideCloseButton>
+        <div className="flex justify-between items center p-4 pb-3.5 sticky top-0 border-b border-muted">
           <div className="w-10 h-10 shrink-0">
             {/* back button */}
-            {activeIndex === 0 || submitted || submitting ? null : (
+            {activeIndex === 0 ||
+            submittedHash ||
+            waitingForBridgeSignature ? null : (
               <button
                 onClick={() => setActiveIndex((a) => a - 1)}
                 className="w-10 h-10 shrink-0 flex items-center justify-center bg-muted rounded-full hover:scale-105 transition-all"
@@ -98,35 +103,55 @@ export const ConfirmationModalV2 = () => {
               ></div>
             ))}
           </div>
-          <div className="w-10 h-10 shrink-0" />
-        </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={tabs[activeIndex].name}
-            animate="enter"
-            exit="exit"
-            transition={{
-              duration: 0.3,
-            }}
-            variants={{
-              initial: {
-                y: 10,
-                opacity: 0,
-              },
-              enter: {
-                y: 0,
-                opacity: 1,
-              },
-              exit: {
-                y: -10,
-                opacity: 0,
-              },
-            }}
+          {/* close btn */}
+          <button
+            className="rounded-full w-10 h-10 shrink-0 flex items-center justify-center bg-muted transition-opacity hover:scale-105 transition-all focus:outline-none disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"
+            onClick={cancel}
           >
-            <div>{tabs[activeIndex].component}</div>
-          </motion.div>
-        </AnimatePresence>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              className="fill-foreground w-3.5 h-3.5"
+            >
+              <path d="M0.562404 13.4244C-0.205637 12.6425 -0.187241 11.8653 0.617592 11.0697L4.68315 7.00411L0.617592 2.95695C-0.178043 2.14752 -0.205637 1.37028 0.589998 0.574646C1.38563 -0.220989 2.13528 -0.193394 2.95851 0.616038L7.01027 4.6678L11.062 0.629835C11.8577 -0.179597 12.6349 -0.193394 13.4167 0.574646C14.2124 1.37028 14.1848 2.16132 13.3891 2.97075L9.33738 7.00871L13.3891 11.0329C14.1986 11.8561 14.1986 12.6196 13.4167 13.4152C12.6349 14.197 11.8577 14.1832 11.0482 13.3876L7.01027 9.33583L2.95851 13.4014C2.14907 14.197 1.35804 14.2108 0.562404 13.429V13.4244Z" />
+            </svg>
+            <span className="sr-only">Close</span>
+          </button>
+        </div>
+        <div className="overflow-y-auto">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={tabs[activeIndex].name}
+              animate="enter"
+              exit="exit"
+              transition={{
+                duration: 0.3,
+              }}
+              variants={{
+                initial: {
+                  y: 10,
+                  opacity: 0,
+                },
+                enter: {
+                  y: 0,
+                  opacity: 1,
+                },
+                exit: {
+                  y: -10,
+                  opacity: 0,
+                },
+              }}
+            >
+              <div className="flex flex-col h-full">
+                {tabs[activeIndex].component}
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </DialogContent>
     </Dialog>
   );

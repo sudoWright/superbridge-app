@@ -174,6 +174,7 @@
 
   "confirmationModal": {
     "startBridgeOn": "{{from}} üzerinde başlat",
+    "forceStartBridgeOn": "{{from}} üzerinde zorla başlat",
     "bridgeFrom": "{{from}} üzerinden köprü",
     "proveOn": "{{to}} üzerinde kanıtla",
     "getOn": "{{to}} üzerinde al",

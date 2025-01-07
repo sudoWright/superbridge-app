@@ -174,6 +174,7 @@
 
   "confirmationModal": {
     "startBridgeOn": "在 {{from}} 上开始",
+    "forceStartBridgeOn": "在 {{from}} 上强制开始",
     "bridgeFrom": "从 {{from}} 桥接",
     "proveOn": "在 {{to}} 上证明",
     "getOn": "在 {{to}} 上获取",

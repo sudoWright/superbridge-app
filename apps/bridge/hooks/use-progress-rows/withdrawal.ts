@@ -7,6 +7,7 @@ import { useTxAmount } from "@/hooks/activity/use-tx-amount";
 import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
 import { useChain } from "@/hooks/use-chain";
 import { usePendingTransactions } from "@/state/pending-txs";
+import { isOptimism } from "@/utils/deployments/is-mainnet";
 
 import {
   ActivityStep,
@@ -28,7 +29,7 @@ export const useOptimismWithdrawalProgressRows = (
   const inputAmount = useTxAmount(withdrawal, token?.[l2?.id ?? 0]);
   const outputAmount = useTxAmount(withdrawal, token?.[l1?.id ?? 0]);
 
-  if (!deployment || !l1 || !l2) {
+  if (!deployment || !isOptimism(deployment) || !l1 || !l2) {
     return null;
   }
 
@@ -90,7 +91,7 @@ export const useOptimismWithdrawalProgressRows = (
     buildWaitStep(
       withdrawal?.withdrawal?.timestamp,
       withdrawal?.prove?.timestamp,
-      deployment.proveDuration!,
+      deployment.proveDuration,
       readyToProve
     ),
     proveStep,

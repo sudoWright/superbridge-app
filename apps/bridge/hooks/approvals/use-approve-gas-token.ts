@@ -2,6 +2,8 @@ import { waitForTransactionReceipt } from "@wagmi/core";
 import { useState } from "react";
 import { useConfig, useWalletClient } from "wagmi";
 
+import { useBridgeState } from "@/state/bridge";
+
 import { useCustomGasTokenAddress } from "../custom-gas-token/use-custom-gas-token-address";
 import { useDeployment } from "../deployments/use-deployment";
 import { useEstimateFeesPerGas } from "../gas/use-estimate-fees-per-gas";
@@ -30,48 +32,53 @@ export function useApproveGasToken() {
   const approvalAddress = useApprovalAddressGasToken();
   const estimate = useApproveGasTokenGasEstimate();
 
-  return {
-    write: async () => {
-      if (
-        !gasTokenAddress ||
-        !approvalAddress ||
-        !gasTokenApprovalAmount ||
-        !wallet.data ||
-        !tx ||
-        !estimate
-      )
-        return;
-      setIsLoading(true);
+  const setApproveHash = useBridgeState.useSetApproveGasTokenTransactionHash();
+  const setWaitingForApproveGasTokenSignature =
+    useBridgeState.useSetWaitingForApproveGasTokenSignature();
 
-      try {
-        const hash = await wallet.data.sendTransaction({
-          ...tx,
-          value: BigInt(tx.value ?? "0"),
-          gas: BigInt(estimate),
-          ...(fees.data?.gasPrice
-            ? {
-                gasPrice: fees.data?.gasPrice,
-              }
-            : {
-                maxFeePerGas: fees.data?.maxFeePerGas,
-                maxPriorityFeePerGas: fees.data?.maxPriorityFeePerGas,
-              }),
-        });
-        await waitForTransactionReceipt(config, {
-          hash,
-          chainId: from?.id,
-          pollingInterval: 2_000,
-          timeout: 60_000,
-        });
-        setTimeout(() => {
-          allowance.refetch();
-          balances.refetch();
-        }, 200);
-      } catch {
-      } finally {
-        setIsLoading(false);
-      }
-    },
-    isLoading,
+  return async () => {
+    if (
+      !gasTokenAddress ||
+      !approvalAddress ||
+      !gasTokenApprovalAmount ||
+      !wallet.data ||
+      !tx ||
+      !estimate
+    ) {
+      return;
+    }
+
+    setWaitingForApproveGasTokenSignature(true);
+
+    try {
+      const hash = await wallet.data.sendTransaction({
+        ...tx,
+        value: BigInt(tx.value ?? "0"),
+        gas: BigInt(estimate),
+        ...(fees.data?.gasPrice
+          ? {
+              gasPrice: fees.data?.gasPrice,
+            }
+          : {
+              maxFeePerGas: fees.data?.maxFeePerGas,
+              maxPriorityFeePerGas: fees.data?.maxPriorityFeePerGas,
+            }),
+      });
+      setApproveHash(hash);
+      await waitForTransactionReceipt(config, {
+        hash,
+        chainId: from?.id,
+        pollingInterval: 2_000,
+        timeout: 60_000,
+      });
+    } catch {
+      setWaitingForApproveGasTokenSignature(false);
+    } finally {
+      setIsLoading(false);
+      setTimeout(() => {
+        allowance.refetch();
+        balances.refetch();
+      }, 200);
+    }
   };
 }

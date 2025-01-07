@@ -19,6 +19,7 @@ export function useAllowance() {
     query: {
       enabled:
         !!token && !!account.address && !isEth(token) && !!approvalAddress,
+      refetchInterval: 10_000,
     },
     chainId: token?.chainId,
   });

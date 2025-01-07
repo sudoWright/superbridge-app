@@ -60,7 +60,7 @@ export const BridgeHeader = () => {
     <>
       <div
         className={clsx(
-          "flex items-center justify-between gap-8 w-full",
+          "flex items-center justify-between gap-2 w-full",
           isWidget ? "pt-4 -mb-2 px-4" : "px-0.5"
         )}
       >
@@ -112,8 +112,8 @@ export const BridgeHeader = () => {
               )}
             />
             {inProgressCount > 0 && (
-              <div className="flex items-center gap-1.5 pr-1.5 pl-2.5 h-5 rounded-full bg-primary">
-                <span className="text-[11px] leading-none text-primary-foreground">
+              <div className="flex items-center gap-1.5 pr-1.5 pl-2.5 h-5 rounded-full bg-primary -mr-1">
+                <span className="text-[11px] whitespace-nowrap tracking-tight leading-none text-primary-foreground">
                   {actionRequiredCount > 0 ? "Action needed" : inProgressCount}
                 </span>
                 <IconSpinner className="w-2.5 h-2.5 text-primary-foreground" />

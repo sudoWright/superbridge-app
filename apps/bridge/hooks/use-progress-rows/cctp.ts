@@ -82,7 +82,10 @@ export const useCctpProgressRows = (
     buildWaitStep(
       tx.bridge.timestamp,
       tx.relay?.timestamp,
-      domains.from.duration
+      domains.from.duration,
+      // allow people to finalize because we can't check
+      // whether Circle is ready to go
+      tx.bridge.timestamp + domains.from.duration < Date.now()
     ),
     mint,
   ];

@@ -1,5 +1,5 @@
 import { createSelectorHooks } from "auto-zustand-selectors-hook";
-import { Address, Hex } from "viem";
+import { Address } from "viem";
 import { create } from "zustand";
 
 import { RouteProvider } from "@/codegen/model";
@@ -11,12 +11,6 @@ interface ConfigState {
 
   displayConfirmationModal: boolean;
   setDisplayConfirmationModal: (x: boolean) => void;
-
-  submittingBridge: boolean;
-  setSubmittingBridge: (x: boolean) => void;
-
-  submittedHash: Hex | null;
-  setSubmittedHash: (x: Hex | null) => void;
 
   forceViaL1: boolean;
   toggleForceViaL1: () => void;
@@ -78,12 +72,6 @@ const ConfigState = create<ConfigState>()((set, get) => ({
 
   displayTransactions: false,
   setDisplayTransactions: (displayTransactions) => set({ displayTransactions }),
-
-  submittingBridge: false,
-  setSubmittingBridge: (submittingBridge) => set({ submittingBridge }),
-
-  submittedHash: null,
-  setSubmittedHash: (submittedHash) => set({ submittedHash }),
 
   displayConfirmationModal: false,
   setDisplayConfirmationModal: (displayConfirmationModal) =>

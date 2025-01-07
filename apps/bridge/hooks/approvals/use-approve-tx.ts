@@ -5,7 +5,10 @@ import { isEth } from "@/utils/tokens/is-eth";
 
 import { useSelectedToken } from "../tokens";
 import { useWeiAmount } from "../use-wei-amount";
-import { useApprovalAddressForRoute } from "./use-approval-address";
+import {
+  useApprovalAddressForRoute,
+  useApprovalTxForRoute,
+} from "./use-approval-address";
 
 // Trying to approve USDT with the vanilla Wagmi ERC20 ABI
 // causes problems because it doesn't return anything
@@ -38,10 +41,18 @@ export function useApproveTx(
 ): TransactionDto | null {
   const weiAmount = useWeiAmount();
   const approvalAddress = useApprovalAddressForRoute(route);
+  const approvalTx = useApprovalTxForRoute(route);
   const token = useSelectedToken();
 
   if (!approvalAddress || !token || isEth(token)) {
     return null;
+  }
+
+  if (approvalTx) {
+    return {
+      ...approvalTx,
+      chainId: parseInt(approvalTx.chainId),
+    };
   }
 
   return {

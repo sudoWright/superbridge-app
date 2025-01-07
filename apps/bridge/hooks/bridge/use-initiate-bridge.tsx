@@ -12,6 +12,7 @@ import { useChain, useFromChain, useToChain } from "@/hooks/use-chain";
 import { useStatusCheck } from "@/hooks/use-status-check";
 import { useSwitchChain } from "@/hooks/use-switch-chain";
 import { useTrackEvent } from "@/services/ga";
+import { useBridgeState } from "@/state/bridge";
 import { useConfigState } from "@/state/config";
 import { usePendingTransactions } from "@/state/pending-txs";
 import { buildPendingTx } from "@/utils/build-pending-tx";
@@ -54,8 +55,10 @@ export const useInitiateBridge = () => {
   const forceViaL1 = useConfigState.useForceViaL1();
   const rawAmount = useConfigState.useRawAmount();
   const recipient = useConfigState.useRecipientAddress();
-  const setSubmittingBridge = useConfigState.useSetSubmittingBridge();
-  const setSubmittedHash = useConfigState.useSetSubmittedHash();
+  const setSubmittedHash = useBridgeState.useSetBridgeTransactionHash();
+  const setWaitingForBridgeSignature =
+    useBridgeState.useSetWaitingForBridgeSignature();
+
   const addPendingTransaction = usePendingTransactions.useAddTransaction();
   const updatePendingTransactionHash =
     usePendingTransactions.useUpdateTransactionByHash();
@@ -96,8 +99,7 @@ export const useInitiateBridge = () => {
     }
 
     try {
-      setSubmittingBridge(true);
-
+      setWaitingForBridgeSignature(true);
       if (
         initiatingChain.id !== account.chainId ||
         initiatingChain.id !== wallet.data.chain.id
@@ -107,16 +109,22 @@ export const useInitiateBridge = () => {
 
       const hash = await bridge.write!();
 
+      setSubmittedHash(hash);
+
       const type =
         route.data.id === RouteProvider.Hyperlane
           ? "hyperlane"
-          : route.data.id === RouteProvider.Across
-            ? "across"
-            : route.data.id === RouteProvider.Cctp
-              ? "cctp"
-              : withdrawing
-                ? "withdraw"
-                : "deposit";
+          : route.data.id === RouteProvider.Lz
+            ? "lz"
+            : route.data.id === RouteProvider.Ccip
+              ? "ccip"
+              : route.data.id === RouteProvider.Across
+                ? "across"
+                : route.data.id === RouteProvider.Cctp
+                  ? "cctp"
+                  : withdrawing
+                    ? "withdraw"
+                    : "deposit";
 
       trackEvent({
         event: "bridge",
@@ -155,8 +163,6 @@ export const useInitiateBridge = () => {
       );
       if (pending) addPendingTransaction(pending);
 
-      setSubmittedHash(hash);
-
       await waitForTransactionReceipt(wagmiConfig, {
         hash,
         chainId: initiatingChain.id,
@@ -169,6 +175,7 @@ export const useInitiateBridge = () => {
         },
       });
     } catch (e: any) {
+      setWaitingForBridgeSignature(false);
       // todo: when something goes wrong we should toast an error
       if (e.message.includes("rejected")) {
         return;
@@ -177,8 +184,6 @@ export const useInitiateBridge = () => {
       allowance.refetch();
       gasTokenAllowance.refetch();
       balances.refetch();
-
-      setSubmittingBridge(false);
     }
   };
 };

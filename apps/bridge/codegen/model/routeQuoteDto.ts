@@ -16,4 +16,5 @@ export interface RouteQuoteDto {
   receive: string;
   steps: RouteQuoteDtoStepsItem[];
   tokenApprovalAddress?: string;
+  tokenApprovalTransaction?: InitiatingTransactionDto;
 }

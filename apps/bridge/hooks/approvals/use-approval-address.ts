@@ -19,3 +19,13 @@ export function useApprovalAddressForRoute(
 
   return route.result.tokenApprovalAddress as Address | undefined;
 }
+
+export function useApprovalTxForRoute(
+  route: RouteResultDto | undefined | null
+) {
+  if (!route || !isRouteQuote(route.result)) {
+    return;
+  }
+
+  return route.result.tokenApprovalTransaction;
+}

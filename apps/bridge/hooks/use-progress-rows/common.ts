@@ -63,6 +63,10 @@ export const isWaitStepDone = (x: WaitStep): x is WaitStepDone => {
   return (x as WaitStepDone).done === true;
 };
 
+export const isTransactionStep = (x: ActivityStep): x is TransactionStep => {
+  return "chain" in x;
+};
+
 /**
  * Buttons are always dependent on some wait period elapsing.
  */
@@ -85,18 +89,13 @@ export const buildWaitStep = (
     return a;
   }
 
-  if (!start) {
-    const a: WaitStepNotStarted = { duration };
-    return a;
-  }
-
   if (start && end) {
     const a: WaitStepDone = { duration, done: true };
     return a;
   }
 
-  if (start + duration < Date.now()) {
-    const a: WaitStepDone = { duration, done: true };
+  if (!start) {
+    const a: WaitStepNotStarted = { duration };
     return a;
   }
 

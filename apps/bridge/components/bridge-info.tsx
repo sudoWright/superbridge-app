@@ -60,7 +60,7 @@ export const BridgeInfo = ({
 
   return (
     <div>
-      <div className="flex flex-col gap-2 px-6">
+      <div className="flex flex-col gap-2">
         <div className="flex flex-col divide-y divide-border rounded-xl border py-0.5 text-xs">
           {/* Send */}
           <div className="flex items-start gap-4 py-3 px-3.5 justify-between">

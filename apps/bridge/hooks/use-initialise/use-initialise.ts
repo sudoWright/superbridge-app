@@ -2,15 +2,13 @@ import { useEffect } from "react";
 import { useAccountEffect } from "wagmi";
 
 import { useConfigState } from "@/state/config";
-import { useInjectedStore } from "@/state/injected";
 import { usePendingTransactions } from "@/state/pending-txs";
 import { isMainnet, isOptimism } from "@/utils/deployments/is-mainnet";
 
+import { useInitialiseBridgeState } from "../bridge/use-initialise-bridge-state";
 import { useDeployment } from "../deployments/use-deployment";
-import { useAllTokens } from "../tokens";
 import { useActivityEffects } from "../use-activity-effects";
 import { useIsContractAccount } from "../use-is-contract-account";
-import { useDefaultRoute } from "../use-metadata";
 import { useInitialiseQueryParams } from "./use-initialise-query-params";
 import { useInitialiseRecipient } from "./use-initialise-recipient";
 
@@ -25,6 +23,7 @@ export const useInitialise = () => {
   useInitialiseRecipient();
   useActivityEffects();
   useInitialiseQueryParams();
+  useInitialiseBridgeState();
 
   useAccountEffect({
     onDisconnect: () => {

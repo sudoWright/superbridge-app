@@ -39,6 +39,40 @@ import {
 } from "./transaction-buttons";
 import { Skeleton } from "./ui/skeleton";
 
+export const useTimer = (
+  duration: number | undefined,
+  startedAt: number | undefined
+) => {
+  const [remainingDuration, setRemainingDuration] = useState<string | null>("");
+
+  useEffect(() => {
+    if (startedAt && duration) {
+      setRemainingDuration(
+        formatDuration(startedAt || 0, (startedAt || 0) + (duration || 0))
+      );
+    }
+  }, [startedAt, duration]);
+
+  useEffect(() => {
+    if (!duration || !startedAt) return;
+    let interval = null;
+    const updateDuration = () => {
+      const remaining = formatDuration(Date.now(), startedAt + duration);
+      setRemainingDuration(remaining);
+    };
+
+    updateDuration();
+    interval = setInterval(updateDuration, 1000);
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    };
+  }, [duration, startedAt]);
+
+  return remainingDuration;
+};
+
 function WaitLineItem({
   step,
   tx,
@@ -46,30 +80,13 @@ function WaitLineItem({
   step: WaitStep;
   tx?: Pick<Transaction, "type">;
 }) {
-  const [remainingDuration, setRemainingDuration] = useState<string | null>(
-    formatDuration(Date.now(), Date.now() + step.duration)
+  const remainingDuration = useTimer(
+    isWaitStepInProgress(step) ? step.startedAt : undefined,
+    isWaitStepInProgress(step) ? step.duration : undefined
   );
 
-  useEffect(() => {
-    let interval = null;
-    if (isWaitStepInProgress(step)) {
-      const updateDuration = () => {
-        const remaining = formatDuration(
-          Date.now(),
-          step.startedAt + step.duration
-        );
-        setRemainingDuration(remaining);
-      };
-
-      updateDuration();
-      interval = setInterval(updateDuration, 1000);
-    }
-    return () => {
-      if (interval) {
-        clearInterval(interval);
-      }
-    };
-  }, [step]);
+  const hasTimeElapsed =
+    isWaitStepInProgress(step) && step.startedAt + step.duration < Date.now();
 
   return (
     <div className="flex gap-4 justify-start items-center w-full">
@@ -87,11 +104,14 @@ function WaitLineItem({
         <span className="ml-auto">
           {isWaitStepDone(step) ? (
             <IconCheckCircle className="w-6 h-6 fill-primary" />
-          ) : isWaitStepInProgress(step) &&
-            step.startedAt + step.duration > Date.now() ? (
+          ) : isWaitStepInProgress(step) ? (
             <div className="flex items-center gap-2">
               <span className="text-xs text-muted-foreground">
-                ~{remainingDuration} to go
+                {hasTimeElapsed
+                  ? "Checking..."
+                  : !!remainingDuration
+                    ? `~${remainingDuration} to go`
+                    : ""}
               </span>
               <IconSpinner className="h-6 w-6 p-0.5 text-foreground fill-foreground" />
             </div>
@@ -235,7 +255,7 @@ export function LineItem(props: {
   tx?: Pick<Transaction, "type">;
 }) {
   return (
-    <div className="px-4 py-3.5 rounded-xl bg-muted">
+    <div className="px-3.5 py-3 rounded-xl bg-muted">
       {isWaitStep(props.step) ? (
         <WaitLineItem {...props} step={props.step} />
       ) : (

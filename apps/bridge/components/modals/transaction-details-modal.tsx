@@ -1,3 +1,4 @@
+import { DialogClose } from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
@@ -81,91 +82,115 @@ const Content = () => {
   const providerExplorerLink = useTxProviderExplorerLink(tx);
 
   return (
-    <Tabs defaultValue="steps" className="flex flex-col">
-      <DialogHeader className="items-center gap-3 pt-10 pb-4">
-        <TokenIcon token={token} className="h-12 w-12" />
-        <DialogTitle className="flex flex-col gap-1.5 text-3xl text-center leading-none">
-          Bridge {amount?.formatted} {token?.symbol} <br />
-          <div className="flex gap-1 justify-center items-center">
-            {provider === "OptimismForcedWithdrawal" && (
-              <div className="bg-muted rounded-full pl-2 pr-2.5 py-0 flex items-center gap-1">
-                <IconEscapeHatch className="w-6 h-6 shrink-0" />
-                <span className="text-sm text-muted-foreground leading-none">
-                  Escape hatch
-                </span>
-              </div>
-            )}
-            <span className="text-sm text-muted-foreground leading-none">
-              Via <RouteProviderName provider={provider} />
-            </span>
-          </div>
-        </DialogTitle>
-      </DialogHeader>
-      <div className="mx-auto">
-        <TabsList>
-          <TabsTrigger className="text-xs" value="steps">
-            {t("transaction.steps")}
-          </TabsTrigger>
-          <TabsTrigger className="text-xs" value="info">
-            {t("transaction.bridgeInfo")}
-          </TabsTrigger>
-        </TabsList>
+    <>
+      <div className="flex justify-end items center p-4 pb-3.5 sticky top-0">
+        <DialogClose asChild>
+          <button className="rounded-full w-10 h-10 shrink-0 flex items-center justify-center bg-muted transition-opacity hover:scale-105 transition-all focus:outline-none disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              className="fill-foreground w-3.5 h-3.5"
+            >
+              <path d="M0.562404 13.4244C-0.205637 12.6425 -0.187241 11.8653 0.617592 11.0697L4.68315 7.00411L0.617592 2.95695C-0.178043 2.14752 -0.205637 1.37028 0.589998 0.574646C1.38563 -0.220989 2.13528 -0.193394 2.95851 0.616038L7.01027 4.6678L11.062 0.629835C11.8577 -0.179597 12.6349 -0.193394 13.4167 0.574646C14.2124 1.37028 14.1848 2.16132 13.3891 2.97075L9.33738 7.00871L13.3891 11.0329C14.1986 11.8561 14.1986 12.6196 13.4167 13.4152C12.6349 14.197 11.8577 14.1832 11.0482 13.3876L7.01027 9.33583L2.95851 13.4014C2.14907 14.197 1.35804 14.2108 0.562404 13.429V13.4244Z" />
+            </svg>
+            <span className="sr-only">Close</span>
+          </button>
+        </DialogClose>
       </div>
+      <div className="overflow-y-auto">
+        <Tabs defaultValue="steps" className="flex h-full flex-col">
+          <DialogHeader className="flex items-center gap-3 pt-0 pb-4">
+            <TokenIcon token={token} className="h-12 w-12" />
+            <DialogTitle className="flex flex-col gap-1.5 text-3xl text-center leading-none">
+              Bridge {amount?.formatted} {token?.symbol} <br />
+              <div className="flex gap-1 justify-center items-center">
+                {provider === "OptimismForcedWithdrawal" && (
+                  <div className="flex items-center gap-1">
+                    <IconEscapeHatch className="w-6 h-6 shrink-0" />
+                    <span className="text-xs text-muted-foreground leading-none">
+                      Escape hatch
+                    </span>
+                  </div>
+                )}
+                {provider !== "OptimismForcedWithdrawal" && (
+                  <span className="text-xs text-muted-foreground leading-none">
+                    Via <RouteProviderName provider={provider} />
+                  </span>
+                )}
+              </div>
+            </DialogTitle>
+          </DialogHeader>
+          <div className="mx-auto">
+            <TabsList>
+              <TabsTrigger className="text-xs" value="steps">
+                {t("transaction.steps")}
+              </TabsTrigger>
+              <TabsTrigger className="text-xs" value="info">
+                {t("transaction.bridgeInfo")}
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
-      <TabsContent value="steps">
-        <div className="flex flex-col px-6 gap-1">
-          {rows?.map((item) => (
-            <LineItem
-              key={isWaitStep(item) ? item.duration.toString() : item.label}
-              step={item}
-              tx={tx!}
-            />
-          ))}
-        </div>
-      </TabsContent>
+          <TabsContent value="steps">
+            <div className="flex flex-col p-5 pt-2 gap-1">
+              {rows?.map((item) => (
+                <LineItem
+                  key={isWaitStep(item) ? item.duration.toString() : item.label}
+                  step={item}
+                  tx={tx!}
+                />
+              ))}
+            </div>
+          </TabsContent>
+          <TabsContent value="info">
+            <div className="p-5 pt-2">
+              <BridgeInfo
+                recipient={recipient}
+                sender={sender}
+                sentAmount={amount?.formatted ?? null}
+                receivedAmount={outputAmount?.formatted ?? null}
+                from={chains?.from ?? null}
+                to={chains?.to ?? null}
+                provider={provider}
+                token={multichainToken ?? null}
+                transferTime={transferTime}
+              />
+            </div>
+          </TabsContent>
 
-      <TabsContent value="info">
-        <BridgeInfo
-          recipient={recipient}
-          sender={sender}
-          sentAmount={amount?.formatted ?? null}
-          receivedAmount={outputAmount?.formatted ?? null}
-          from={chains?.from ?? null}
-          to={chains?.to ?? null}
-          provider={provider}
-          token={multichainToken ?? null}
-          transferTime={transferTime}
-        />
-      </TabsContent>
+          <DialogFooter className="flex gap-2 items-center pt-2">
+            {providerExplorerLink && (
+              <Button asChild size={"xs"} variant={"outline"}>
+                <Link
+                  href={providerExplorerLink}
+                  target="_blank"
+                  // className="text-xs font-button text-center hover:underline flex gap-1 items-center"
+                >
+                  <span>View on {provider} explorer</span>
+                  <IconArrowUpRight className="w-2.5 h-2.5 ml-1.5 fill-foreground group-hover:fill-foreground" />
+                </Link>
+              </Button>
+            )}
 
-      <DialogFooter className="flex gap-2 items-center">
-        {providerExplorerLink && (
-          <Button asChild size={"xs"} variant={"outline"}>
-            <Link
-              href={providerExplorerLink}
-              target="_blank"
-              // className="text-xs font-button text-center hover:underline flex gap-1 items-center"
-            >
-              <span>View on {provider} explorer</span>
-              <IconArrowUpRight className="w-2.5 h-2.5 ml-1.5 fill-foreground group-hover:fill-foreground" />
-            </Link>
-          </Button>
-        )}
-
-        {helpCenterLink && (
-          <Button asChild size={"xs"} variant={"outline"}>
-            <Link
-              href={helpCenterLink}
-              target="_blank"
-              // className="text-xs font-button text-center hover:underline"
-            >
-              {t("general.needHelp")}
-              <IconHelp className="w-2.5 h-2.5 ml-1.5 fill-foreground group-hover:fill-foreground" />
-            </Link>
-          </Button>
-        )}
-      </DialogFooter>
-    </Tabs>
+            {helpCenterLink && (
+              <Button asChild size={"xs"} variant={"outline"}>
+                <Link
+                  href={helpCenterLink}
+                  target="_blank"
+                  // className="text-xs font-button text-center hover:underline"
+                >
+                  {t("general.needHelp")}
+                  <IconHelp className="w-2.5 h-2.5 ml-1.5 fill-foreground group-hover:fill-foreground" />
+                </Link>
+              </Button>
+            )}
+          </DialogFooter>
+        </Tabs>
+      </div>
+    </>
   );
 };
 
@@ -174,7 +199,7 @@ export const TransactionDetailsModal = () => {
 
   return (
     <Dialog open={modal.isOpen} onOpenChange={modal.close}>
-      <DialogContent>
+      <DialogContent hideCloseButton>
         <Content />
       </DialogContent>
     </Dialog>

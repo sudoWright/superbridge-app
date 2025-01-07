@@ -22,6 +22,7 @@ export const isArbitrum = (d: DeploymentDto): d is ArbitrumDeploymentDto => {
 export interface OptimismDeploymentDto extends DeploymentDto {
   contractAddresses: OptimismContractAddressesDto;
   config: OptimismConfigDto;
+  proveDuration: number;
 }
 
 export const isOptimism = (d: DeploymentDto): d is OptimismDeploymentDto => {
