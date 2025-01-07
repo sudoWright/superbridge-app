@@ -54,7 +54,7 @@ export function HeaderLinks() {
     },
     {
       url: "https://lz.superbridge.app",
-      label: "Layer Zero",
+      label: "LayerZero",
     },
     {
       url: "https://hyperlane.superbridge.app",

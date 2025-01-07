@@ -53,10 +53,10 @@ export function LZContent() {
           </div>
           <div className="flex flex-col gap-3 md:gap-6 px-0 py-6 md:p-12 pb-0 md:pb-0">
             <h2 className="text-3xl md:text-5xl text-center font-heading  leading-tight md:leading-tight">
-              Superbridge for your Layer Zero OFT
+              Superbridge for your LayerZero OFT
             </h2>
             <p className="md:text-lg font-body  text-center text-pretty">
-              Get the same smooth UX that users love, for your Layer Zero OFT
+              Get the same smooth UX that users love, for your LayerZero OFT
               tokens. Fully white-labelled. From first timers to whales, people
               love Superbridge!
             </p>
@@ -99,14 +99,14 @@ export function LZContent() {
                 Launch your own Superbridge in minutes
               </h3>
               <p className="font-heading text-muted-foreground leading-snug">
-                Simply import your Layer Zero OFT tokens to start Omnichain
+                Simply import your LayerZero OFT tokens to start Omnichain
                 bridging.
               </p>
             </div>
             <div className="w-full pl-6 md:pt-10 md:pl-0">
               <Image
                 src={"/img/lz/routes.png"}
-                alt={"Layer Zero OFTs as shown in Superbridge Admin"}
+                alt={"LayerZero OFTs as shown in Superbridge Admin"}
                 width={0}
                 height={0}
                 sizes="100vw"
@@ -159,7 +159,7 @@ export function LZContent() {
                     <Image
                       src={"/img/lz/donatuz.png"}
                       alt={
-                        "Fully White Labelled Donatuz Layer Zero Bridge powered by Superbridge"
+                        "Fully White Labelled Donatuz LayerZero Bridge powered by Superbridge"
                       }
                       width={958}
                       height={706}
@@ -181,7 +181,7 @@ export function LZContent() {
                     <Image
                       src={"/img/lz/ethena.png"}
                       alt={
-                        "Ethena.fi app with white-labelled Layer Zero bridge powered by superbridge"
+                        "Ethena.fi app with white-labelled LayerZero bridge powered by superbridge"
                       }
                       width={958}
                       height={706}
@@ -195,7 +195,7 @@ export function LZContent() {
                     <Image
                       src={"/img/lz/mode.png"}
                       alt={
-                        "Fully White Labelled Mode Layer Zero Bridge powered by Superbridge"
+                        "Fully White Labelled Mode LayerZero Bridge powered by Superbridge"
                       }
                       width={958}
                       height={706}
@@ -212,7 +212,7 @@ export function LZContent() {
                     <Image
                       src={"/img/lz/wbtc.png"}
                       alt={
-                        "Fully White Labelled WBTC Layer Zero Bridge powered by Superbridge"
+                        "Fully White Labelled WBTC LayerZero Bridge powered by Superbridge"
                       }
                       width={958}
                       height={706}
@@ -239,7 +239,7 @@ export function LZContent() {
               </div>
               <Image
                 src={"/img/lz/widget.png"}
-                alt={"Embedable Superbridge Widget powered by Layer Zero"}
+                alt={"Embedable Superbridge Widget powered by LayerZero"}
                 width={428}
                 height={404}
                 sizes="100vw"
@@ -309,7 +309,7 @@ export function LZContent() {
             <div className="rounded-3xl backdrop-blur-md bg-card p-8 flex flex-col justify-between">
               <div className="flex flex-col gap-2 min-h-[220px]">
                 <h3 className="text-3xl md:text-4xl font-heading leading-tight md:leading-tight text-pretty">
-                  Get Superbridge for Layer Zero
+                  Get Superbridge for LayerZero
                 </h3>
                 <p className="text-muted-foreground leading-snug">
                   Starting from $1000/month

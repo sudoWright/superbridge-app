@@ -30,7 +30,7 @@ export function Footer() {
             </li>
             <li>
               <a href="https://lz.superbridge.app" target="_blank">
-                Layer Zero
+                LayerZero
               </a>
             </li>
             <li>
