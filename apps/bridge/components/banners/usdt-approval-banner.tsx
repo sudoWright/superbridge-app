@@ -33,7 +33,7 @@ export const UsdtApprovalBanner = () => {
   ) {
     return (
       <a
-        href="https://help.superbridge.app/en/articles/10349380-usdt-approvals"
+        href="https://help.superbridge.app/en/articles/10349380-token-approval-quirks"
         target="_blank"
       >
         <Alert>
