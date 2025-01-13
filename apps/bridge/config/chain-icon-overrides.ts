@@ -143,6 +143,7 @@ export const chainIcons: { [chainId: number]: string | undefined } = {
   [5115]: "/img/networks/citrea.svg",
   [33626250]: "/img/networks/suave.svg",
   [1946]: "/img/networks/sonieum.svg",
+  [1868]: "/img/networks/sonieum.svg",
   [1996]: "/img/networks/sanko.svg",
   [984122]: "/img/networks/forma.svg",
   [1301]: "/img/networks/unichain.svg",

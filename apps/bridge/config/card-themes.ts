@@ -1154,6 +1154,7 @@ export const cardThemes: {
   [5115]: citreaTheme,
   [33626250]: suaveTheme,
   [1946]: soneiumTheme,
+  [1868]: soneiumTheme,
   [80084]: beraTheme,
   [984122]: formaTheme,
   [1301]: unichainTheme,
