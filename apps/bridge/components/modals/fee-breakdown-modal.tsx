@@ -5,6 +5,7 @@ import { useFees } from "@/hooks/fees/use-fees";
 import { useIsHyperlaneRoute } from "@/hooks/hyperlane/use-is-hyperlane-route";
 import { useProviderName } from "@/hooks/providers/use-provider-name";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
+import { useSelectedToken } from "@/hooks/tokens";
 import { useModal } from "@/hooks/use-modal";
 
 import { IconSimpleFees, IconSpinner } from "../icons";
@@ -29,7 +30,8 @@ export const FeeBreakdownModal = () => {
 
   const isAcross = useIsAcrossRoute();
   const isHyperlane = useIsHyperlaneRoute();
-  const provider = useProviderName(route.data?.id ?? null);
+  const selectedToken = useSelectedToken();
+  const provider = useProviderName(route.data?.id ?? null, selectedToken);
 
   return (
     <Dialog open={modal.isOpen} onOpenChange={modal.close}>

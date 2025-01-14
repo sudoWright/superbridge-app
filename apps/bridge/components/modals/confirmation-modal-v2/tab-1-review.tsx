@@ -135,12 +135,16 @@ export const ConfirmationModalReviewTab = ({
               </div>
             </div>
             <div className="flex gap-1.5 items-center justify-between ">
-              <RouteProviderName provider={route.data?.id ?? null} />
+              <RouteProviderName
+                provider={route.data?.id ?? null}
+                token={selectedToken}
+              />
               <RouteProviderIcon
                 provider={route.data?.id ?? null}
                 fromChainId={from?.id ?? 0}
                 toChainId={to?.id ?? 0}
                 className="h-4 w-4 rounded-2xs"
+                token={selectedToken}
               />
             </div>
           </div>

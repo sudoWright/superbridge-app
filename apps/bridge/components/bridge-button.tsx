@@ -1,6 +1,6 @@
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { useTranslation } from "react-i18next";
-import { match } from "ts-pattern";
+import { P, match } from "ts-pattern";
 import { Address, formatUnits, isAddressEqual } from "viem";
 import { useAccount, useBalance } from "wagmi";
 
@@ -31,7 +31,7 @@ import { useWeiAmount } from "@/hooks/use-wei-amount";
 import { useIsArbitrumDeposit, useIsWithdrawal } from "@/hooks/use-withdrawing";
 import { useConfigState } from "@/state/config";
 import { formatDecimals } from "@/utils/format-decimals";
-import { isRouteQuote } from "@/utils/guards";
+import { isGenericRouteError, isRouteQuote } from "@/utils/guards";
 import { deadAddress } from "@/utils/tokens/is-eth";
 
 import { Button } from "./ui/button";
@@ -123,6 +123,10 @@ export const BridgeButton = () => {
     disabled,
     routeLoading: route.isLoading,
     validRoute: route.data && isRouteQuote(route.data.result),
+    genericRouteQuoteError:
+      route.data && isGenericRouteError(route.data.result)
+        ? route.data.result.error
+        : null,
     // we allow pulling quotes with no connected wallet, but
     // don't want to allow sending said quote
     zeroRouteAddress:
@@ -162,6 +166,11 @@ export const BridgeButton = () => {
     .with({ bridgingIsRestrictedToSameAddress: true }, () => ({
       onSubmit: () => {},
       buttonText: t("recipient.checkRecipientAddress"),
+      disabled: true,
+    }))
+    .with({ genericRouteQuoteError: P.string }, (d) => ({
+      onSubmit: () => {},
+      buttonText: d.genericRouteQuoteError,
       disabled: true,
     }))
     .with({ disabled: true }, () => ({

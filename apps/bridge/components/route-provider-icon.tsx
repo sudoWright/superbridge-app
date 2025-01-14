@@ -3,6 +3,7 @@ import Image from "next/image";
 import {
   AcrossTransactionType,
   ArbitrumTransactionType,
+  BridgeableTokenDto,
   CctpTransactionType,
   HyperlaneTransactionType,
   LzTransactionType,
@@ -13,6 +14,7 @@ import { chainIcons } from "@/config/chain-icon-overrides";
 import { depositRoutes, nativeRoutes } from "@/constants/routes";
 import { useHyperlaneMailboxes } from "@/hooks/hyperlane/use-hyperlane-mailboxes";
 import { useProviderName } from "@/hooks/providers/use-provider-name";
+import { isStargateToken } from "@/utils/tokens/is-stargate-token";
 
 const icons = {
   [RouteProvider.Across]: "/img/networks/across.svg",
@@ -45,11 +47,13 @@ export const routeProviderToTransactionType = {
 
 export const RouteProviderName = ({
   provider,
+  token,
 }: {
   provider: RouteProvider | null;
+  token: BridgeableTokenDto | null;
   className?: string;
 }) => {
-  const name = useProviderName(provider);
+  const name = useProviderName(provider, token);
   return <span>{name}</span>;
 };
 
@@ -58,15 +62,17 @@ export const RouteProviderIcon = ({
   className,
   fromChainId,
   toChainId,
+  token,
 }: {
   provider: RouteProvider | null;
   className?: string;
   fromChainId: number;
   toChainId: number;
+  token: BridgeableTokenDto | null;
 }) => {
   const hyperlaneMailboxes = useHyperlaneMailboxes();
 
-  if (!provider) {
+  if (!provider || !token) {
     return null;
   }
 
@@ -89,6 +95,10 @@ export const RouteProviderIcon = ({
     if (override) {
       icon = override;
     }
+  }
+
+  if (isStargateToken(token, provider)) {
+    icon = "/img/lz/stargate.png";
   }
 
   return (

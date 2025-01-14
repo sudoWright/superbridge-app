@@ -89,9 +89,10 @@ export const Route = ({
                 fromChainId={selectedToken?.chainId ?? 0}
                 toChainId={token?.chainId ?? 0}
                 className="rounded-full bg-muted"
+                token={selectedToken}
               />
               <span>
-                <RouteProviderName provider={provider} />
+                <RouteProviderName provider={provider} token={selectedToken} />
               </span>
             </div>
 
@@ -105,9 +106,10 @@ export const Route = ({
                 fromChainId={selectedToken?.chainId ?? 0}
                 toChainId={token?.chainId ?? 0}
                 className="rounded-full bg-muted"
+                token={selectedToken}
               />
               <span>
-                <RouteProviderName provider={provider} />
+                <RouteProviderName provider={provider} token={selectedToken} />
               </span>
             </div>
           </div>

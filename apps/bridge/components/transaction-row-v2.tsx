@@ -353,7 +353,7 @@ export const TransactionRowV2 = ({ tx }: { tx: Transaction }) => {
   const bars = useProgressBars(tx);
 
   const provider = useTxProvider(tx);
-  const providerName = useProviderName(provider);
+  const providerName = useProviderName(provider, token);
 
   return (
     <div

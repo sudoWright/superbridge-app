@@ -26,6 +26,9 @@ interface SettingsState {
 
   setCustomTokens: (t: MultiChainToken[]) => void;
   customTokens: MultiChainToken[];
+
+  slippage: number;
+  setSlippage: (slippage: number) => void;
 }
 
 const SettingsState = create<SettingsState>()(
@@ -45,6 +48,9 @@ const SettingsState = create<SettingsState>()(
 
       customTokens: [] as MultiChainToken[],
       setCustomTokens: (customTokens) => set({ customTokens }),
+
+      slippage: 1,
+      setSlippage: (slippage) => set({ slippage }),
     }),
     {
       name: "settings",

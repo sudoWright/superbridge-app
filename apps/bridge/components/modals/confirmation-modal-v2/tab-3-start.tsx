@@ -515,6 +515,7 @@ export const ConfirmationModalStartTab = () => {
   const { t } = useTranslation();
 
   const token = useMultichainToken();
+  const selectedToken = useSelectedToken();
   const rawAmount = useConfigState.useRawAmount();
 
   const submittedHash = useBridgeState.useBridgeTransactionHash();
@@ -556,7 +557,11 @@ export const ConfirmationModalStartTab = () => {
             )}
             {!isOptimismForcedWithdrawal && (
               <span className="text-xs text-muted-foreground leading-none">
-                Via <RouteProviderName provider={route.data?.id ?? null} />
+                Via{" "}
+                <RouteProviderName
+                  provider={route.data?.id ?? null}
+                  token={selectedToken}
+                />
               </span>
             )}
           </div>

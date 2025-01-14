@@ -117,7 +117,7 @@ const Content = () => {
                 )}
                 {provider !== "OptimismForcedWithdrawal" && (
                   <span className="text-xs text-muted-foreground leading-none">
-                    Via <RouteProviderName provider={provider} />
+                    Via <RouteProviderName provider={provider} token={token} />
                   </span>
                 )}
               </div>

@@ -6,12 +6,14 @@ import { useAccount } from "wagmi";
 
 import { useConfigState } from "@/state/config";
 import { useHyperlaneState } from "@/state/hyperlane";
+import { useSettingsState } from "@/state/settings";
 import { deadAddress } from "@/utils/tokens/is-eth";
 
 import { bridgeControllerGetBridgeRoutes } from "../../codegen";
 import { useDestinationToken, useSelectedToken } from "../tokens/use-token";
 import { useFromChain, useToChain } from "../use-chain";
 import { useGraffiti } from "../use-graffiti";
+import { useHasSlippageSetting } from "../use-has-slippage-setting";
 import { useHost } from "../use-metadata";
 import { useWeiAmount } from "../use-wei-amount";
 
@@ -27,6 +29,8 @@ export const useBridgeRoutes = () => {
   const recipientAddress = useConfigState.useRecipientAddress();
   const forceViaL1 = useConfigState.useForceViaL1();
   const hyperlaneCustomRoutesId = useHyperlaneState.useCustomRoutesId();
+  const hasSlippageSetting = useHasSlippageSetting();
+  const slippage = useSettingsState.useSlippage();
 
   const fromTokenAddress = fromToken?.address;
   const toTokenAddress = toToken?.address;
@@ -49,7 +53,7 @@ export const useBridgeRoutes = () => {
       host,
       hyperlaneCustomRoutesId,
       router.query.hyperlaneWarpRoutes,
-
+      hasSlippageSetting ? slippage : undefined,
       fromToken?.hyperlane?.router,
       toToken?.hyperlane?.router,
 
@@ -71,7 +75,7 @@ export const useBridgeRoutes = () => {
         graffiti,
         recipient: recipientAddress || deadAddress,
         sender: account.address ?? deadAddress,
-
+        slippage: hasSlippageSetting ? slippage : undefined,
         forceViaL1,
 
         hyperlaneFromTokenRouterAddress: fromToken?.hyperlane?.router,

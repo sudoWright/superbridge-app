@@ -1,4 +1,5 @@
-import { RouteProvider } from "@/codegen/model";
+import { BridgeableTokenDto, RouteProvider } from "@/codegen/model";
+import { isStargateToken } from "@/utils/tokens/is-stargate-token";
 
 const names = {
   [RouteProvider.Across]: "Across",
@@ -13,8 +14,15 @@ const names = {
   [RouteProvider.Ccip]: "CCIP",
 };
 
-export const useProviderName = (provider: RouteProvider | null) => {
-  if (!provider) return "";
+export const useProviderName = (
+  provider: RouteProvider | null,
+  token: BridgeableTokenDto | null
+) => {
+  if (!provider || !token) return "";
+
+  if (isStargateToken(token, provider)) {
+    return "Stargate";
+  }
 
   return names[provider];
 };

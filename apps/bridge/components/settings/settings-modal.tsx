@@ -17,6 +17,8 @@ import {
   useIsSuperbridgeMainnet,
 } from "@/hooks/apps/use-is-superbridge";
 import { useDeployments } from "@/hooks/deployments/use-deployments";
+import { useLzDomains } from "@/hooks/lz/use-lz-domains";
+import { useHasSlippageSetting } from "@/hooks/use-has-slippage-setting";
 import { useIsContractAccount } from "@/hooks/use-is-contract-account";
 import { useModal } from "@/hooks/use-modal";
 import { useDarkModeEnabled } from "@/hooks/use-theme";
@@ -30,6 +32,7 @@ import { IconDark, IconEscapeHatch } from "../icons";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Switch } from "../ui/switch";
 import { CustomWarpRoutes } from "./custom-warp-routes";
+import { Slippage } from "./slippage";
 import { TokenLists } from "./token-lists";
 
 export const SettingsModal = () => {
@@ -49,6 +52,8 @@ export const SettingsModal = () => {
 
   const currency = useSettingsState.useCurrency();
   const setCurrency = useSettingsState.useSetCurrency();
+  const slippage = useSettingsState.useSlippage();
+  const setSlippage = useSettingsState.useSetSlippage();
   const preferredExplorer = useSettingsState.usePreferredExplorer();
   const setPreferredExplorer = useSettingsState.useSetPreferredExplorer();
   const forceViaL1 = useConfigState.useForceViaL1();
@@ -58,6 +63,8 @@ export const SettingsModal = () => {
   const darkModeEnabled = useDarkModeEnabled();
   const fiat = useBridgeControllerFiatPrices();
   const deployments = useDeployments();
+  const hasSlippageSetting = useHasSlippageSetting();
+
   const { setTheme, resolvedTheme } = useTheme();
 
   const onTestnetsChange = (checked: boolean) => {
@@ -93,7 +100,9 @@ export const SettingsModal = () => {
           <DialogTitle>{t("settings.settings")}</DialogTitle>
         </DialogHeader>
 
-        <div className="px-6 py-8">
+        <div className="grid gap-3 px-6 py-8">
+          {hasSlippageSetting && <Slippage />}
+
           <div className="border rounded-[16px] divide-y divide-border">
             <div className="flex items-center justify-between p-4">
               <div className="flex gap-2 items-center">

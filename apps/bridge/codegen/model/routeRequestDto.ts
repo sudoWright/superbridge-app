@@ -27,6 +27,7 @@ export interface RouteRequestDto {
   recipient: string;
   sender: string;
   skyBridge?: string;
+  slippage?: number;
   toChainId: string;
   toTokenAddress: string;
 }

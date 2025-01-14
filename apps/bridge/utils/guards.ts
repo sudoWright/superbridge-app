@@ -197,6 +197,12 @@ export const isAmountTooSmallRouteError = (
   return isRouteQuoteError(a) && a.type === "AmountTooSmall";
 };
 
+export const isGenericRouteError = (
+  a: RouteQuote
+): a is GenericRouteErrorDto => {
+  return isRouteQuoteError(a) && a.type === "GenericError";
+};
+
 export const isRouteQuote = (a: RouteQuote | undefined): a is RouteQuoteDto => {
   if (!a) return false;
   return !!(a as RouteQuoteDto).initiatingTransaction;
