@@ -5,6 +5,7 @@ import { useFaultProofUpgradeTime } from "@/hooks/use-fault-proof-upgrade-time";
 import { AlertName, useModalsState } from "@/state/modals";
 import { isEth } from "@/utils/tokens/is-eth";
 
+import { useIsYay } from "../apps/use-is-yay";
 import { useIsCctpRoute } from "../cctp/use-is-cctp-route";
 import { useDeployment } from "../deployments/use-deployment";
 import { useEstimateTotalNetworkFees } from "../gas/use-total-network-fees";
@@ -18,6 +19,7 @@ export const useSubmitBridge = () => {
   const to = useToChain();
   const deployment = useDeployment();
   const initiateBridge = useInitiateBridge();
+  const isYay = useIsYay();
 
   const withdrawing = useIsWithdrawal();
   const destinationToken = useDestinationToken();
@@ -44,7 +46,8 @@ export const useSubmitBridge = () => {
     ];
     if (
       needDestinationGasConditions.some((x) => x) &&
-      toEthBalance.data?.value === BigInt(0)
+      toEthBalance.data?.value === BigInt(0) &&
+      !isYay
     ) {
       modals.push("no-gas");
     }
