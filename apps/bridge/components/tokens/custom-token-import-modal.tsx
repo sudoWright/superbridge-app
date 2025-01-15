@@ -6,7 +6,7 @@ import { useDeployment } from "@/hooks/deployments/use-deployment";
 import { useDeploymentChains } from "@/hooks/deployments/use-deployment-chains";
 import { useMetadata } from "@/hooks/use-metadata";
 import { useModal } from "@/hooks/use-modal";
-import { useTrackEvent } from "@/services/ga";
+import { useTrackEvent } from "@/hooks/use-track-event";
 import { useSettingsState } from "@/state/settings";
 import { MultiChainToken, Token } from "@/types/token";
 import { addressLink } from "@/utils/transaction-link";

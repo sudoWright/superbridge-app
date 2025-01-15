@@ -17,12 +17,11 @@ import {
   useIsSuperbridgeMainnet,
 } from "@/hooks/apps/use-is-superbridge";
 import { useDeployments } from "@/hooks/deployments/use-deployments";
-import { useLzDomains } from "@/hooks/lz/use-lz-domains";
 import { useHasSlippageSetting } from "@/hooks/use-has-slippage-setting";
 import { useIsContractAccount } from "@/hooks/use-is-contract-account";
 import { useModal } from "@/hooks/use-modal";
 import { useDarkModeEnabled } from "@/hooks/use-theme";
-import { useTrackEvent } from "@/services/ga";
+import { useTrackEvent } from "@/hooks/use-track-event";
 import { useConfigState } from "@/state/config";
 import { useInjectedStore } from "@/state/injected";
 import { useSettingsState } from "@/state/settings";

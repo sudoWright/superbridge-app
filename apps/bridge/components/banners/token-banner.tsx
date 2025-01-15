@@ -1,6 +1,6 @@
 import { useDeployments } from "@/hooks/deployments/use-deployments";
 import { useAllTokens } from "@/hooks/tokens";
-import { useTrackEvent } from "@/services/ga";
+import { useTrackEvent } from "@/hooks/use-track-event";
 import { useConfigState } from "@/state/config";
 import { useInjectedStore } from "@/state/injected";
 

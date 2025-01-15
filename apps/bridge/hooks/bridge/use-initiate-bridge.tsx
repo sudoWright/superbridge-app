@@ -11,7 +11,7 @@ import {
 import { useChain, useFromChain, useToChain } from "@/hooks/use-chain";
 import { useStatusCheck } from "@/hooks/use-status-check";
 import { useSwitchChain } from "@/hooks/use-switch-chain";
-import { useTrackEvent } from "@/services/ga";
+import { useTrackEvent } from "@/hooks/use-track-event";
 import { useBridgeState } from "@/state/bridge";
 import { useConfigState } from "@/state/config";
 import { usePendingTransactions } from "@/state/pending-txs";

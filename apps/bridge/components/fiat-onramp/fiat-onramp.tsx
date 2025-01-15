@@ -9,7 +9,7 @@ import { useFiatOnrampQuote } from "@/hooks/fiat-onramp/use-fiat-onramp-quote";
 import { useFiatState } from "@/hooks/fiat-onramp/use-fiat-state";
 import { useModal } from "@/hooks/use-modal";
 import { useTokenPrice } from "@/hooks/use-prices";
-import { useTrackEvent } from "@/services/ga";
+import { useTrackEvent } from "@/hooks/use-track-event";
 import { useConfigState } from "@/state/config";
 import { useFiatOnrampState } from "@/state/fiat-onramp";
 import { useSettingsState } from "@/state/settings";

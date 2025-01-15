@@ -20,6 +20,8 @@ export const parseApp = ({
     links: dto.links,
     metadata: {
       gId: dto.metadata.googleAnalyticsId ?? "",
+      postHogKey: dto.metadata.postHogKey ?? "",
+      postHogHost: dto.metadata.postHogHost ?? "",
     },
   };
 };

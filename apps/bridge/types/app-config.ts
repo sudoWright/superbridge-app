@@ -15,5 +15,7 @@ export type AppConfig = {
 
   metadata: {
     gId: string;
+    postHogKey: string;
+    postHogHost: string;
   };
 };

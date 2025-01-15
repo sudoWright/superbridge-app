@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { useFromChain, useToChain } from "@/hooks/use-chain";
 import { useChains } from "@/hooks/use-chains";
-import { useTrackEvent } from "@/services/ga";
+import { useTrackEvent } from "@/hooks/use-track-event";
 import { useConfigState } from "@/state/config";
 import { useInjectedStore } from "@/state/injected";
 

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { useHasPendingAction } from "@/hooks/use-has-pending-action";
 import { useInProgressTxCount } from "@/hooks/use-in-progress-tx-count";
-import { useTrackEvent } from "@/services/ga";
+import { useTrackEvent } from "@/hooks/use-track-event";
 import { useConfigState } from "@/state/config";
 
 import { IconSpinner } from "../icons";

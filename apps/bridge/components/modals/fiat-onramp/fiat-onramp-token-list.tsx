@@ -3,7 +3,7 @@ import { Address } from "viem";
 import { BridgeableTokenDto } from "@/codegen/model";
 import { useFiatState } from "@/hooks/fiat-onramp/use-fiat-state";
 import { useModal } from "@/hooks/use-modal";
-import { useTrackEvent } from "@/services/ga";
+import { useTrackEvent } from "@/hooks/use-track-event";
 import { useFiatOnrampState } from "@/state/fiat-onramp";
 
 import { FiatOnrampToken } from "./fiat-onramp-token";

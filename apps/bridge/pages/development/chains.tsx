@@ -63,6 +63,8 @@ export default function ChainsPage() {
           theme: {},
           metadata: {
             gId: "",
+            postHogHost: "",
+            postHogKey: "",
           },
           tos: null,
         },

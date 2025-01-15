@@ -1,6 +1,7 @@
 import { sendGAEvent } from "@next/third-parties/google";
+import posthog from "posthog-js";
 
-import { useApp } from "@/hooks/use-metadata";
+import { useMetadata } from "@/hooks/use-metadata";
 
 type FromChainSelect = {
   event: "from-chain-select";
@@ -104,7 +105,7 @@ type OnrampPurchase = {
 };
 
 export const useTrackEvent = () => {
-  const gId = useApp().metadata.gId;
+  const metadata = useMetadata().metadata;
 
   return (
     args:
@@ -129,8 +130,11 @@ export const useTrackEvent = () => {
       | OnrampTokenSelect
       | OnrampPurchase
   ) => {
-    if (gId) {
+    if (metadata.gId) {
       sendGAEvent("event", args.event, args);
+    }
+    if (metadata.postHogHost && metadata.postHogKey) {
+      posthog.capture(args.event, { ...args });
     }
   };
 };

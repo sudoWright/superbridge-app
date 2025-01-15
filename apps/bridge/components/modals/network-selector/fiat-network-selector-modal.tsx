@@ -1,6 +1,6 @@
 import { ChainDto } from "@/codegen/model";
 import { useFiatState } from "@/hooks/fiat-onramp/use-fiat-state";
-import { useTrackEvent } from "@/services/ga";
+import { useTrackEvent } from "@/hooks/use-track-event";
 import { useConfigState } from "@/state/config";
 import { useFiatOnrampState } from "@/state/fiat-onramp";
 

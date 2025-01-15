@@ -11,5 +11,7 @@ export interface PaidDeploymentMetadataDto {
   googleAnalyticsId?: string;
   imageFavicon?: string;
   imageOg?: string;
+  postHogHost?: string;
+  postHogKey?: string;
   title?: string;
 }

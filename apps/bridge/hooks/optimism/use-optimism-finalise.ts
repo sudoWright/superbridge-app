@@ -1,6 +1,6 @@
 import { useBridgeControllerGetFinaliseTransaction } from "@/codegen";
 import { BridgeWithdrawalDto } from "@/codegen/model";
-import { useTrackEvent } from "@/services/ga";
+import { useTrackEvent } from "@/hooks/use-track-event";
 import { usePendingTransactions } from "@/state/pending-txs";
 
 import { useChainsForDeployment } from "../deployments/use-deployment-chains";
