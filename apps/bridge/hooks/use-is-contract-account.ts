@@ -3,6 +3,7 @@ import {
   avalanche,
   base,
   bsc,
+  mainnet,
   optimism,
   polygon,
   zora,
@@ -22,6 +23,7 @@ export const SMART_WALLET_CHAIN_IDS: number[] = [
   zora.id,
   bsc.id,
   avalanche.id,
+  mainnet.id,
 ];
 
 export const useCode = () => {
