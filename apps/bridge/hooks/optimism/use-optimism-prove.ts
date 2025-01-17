@@ -5,7 +5,7 @@ import { usePendingTransactions } from "@/state/pending-txs";
 
 import { useDeploymentById } from "../deployments/use-deployment-by-id";
 import { useChainsForDeployment } from "../deployments/use-deployment-chains";
-import { useFaultProofUpgradeTime } from "../use-fault-proof-upgrade-time";
+import { useFaultProofsWithdrawingBlocked } from "../fault-proofs/use-fault-proofs-withdrawing-blocked";
 import { useModal } from "../use-modal";
 import { useSendTransactionDto } from "../use-send-transaction-dto";
 
@@ -15,7 +15,8 @@ export function useProveOptimism(w: BridgeWithdrawalDto | undefined) {
   const setProving = usePendingTransactions.useSetProving();
   const blockProvingModal = useModal("BlockProving");
   const getProveTransaction = useBridgeControllerGetProveTransaction();
-  const faultProofUpgradeTime = useFaultProofUpgradeTime(deployment);
+  const faultProofsWithdrawingBlocked =
+    useFaultProofsWithdrawingBlocked(deployment);
   const { loading, onSubmit } = useSendTransactionDto(chains?.l1, () => {
     if (!w) throw new Error();
     return getProveTransaction.mutateAsync({
@@ -29,11 +30,10 @@ export function useProveOptimism(w: BridgeWithdrawalDto | undefined) {
       return;
     }
 
-    // todo: re enable this
-    // if (faultProofUpgradeTime) {
-    //   blockProvingModal.open(deployment?.id);
-    //   return;
-    // }
+    if (faultProofsWithdrawingBlocked) {
+      blockProvingModal.open(deployment?.id);
+      return;
+    }
 
     const hash = await onSubmit();
     if (hash) {

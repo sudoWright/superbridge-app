@@ -7,8 +7,8 @@ import { StatusContactModal } from "@/components/status/status-contact-modal";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { optimismFaultProofs } from "@/constants/links";
 import { useChainsForDeployment } from "@/hooks/deployments/use-deployment-chains";
+import { useFaultProofsUpgradeTime } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked";
 import { useDeploymentStatusChecks } from "@/hooks/status/use-deployment-status-checks";
-import { useFaultProofUpgradeTime } from "@/hooks/use-fault-proof-upgrade-time";
 import { isOptimism } from "@/utils/deployments/is-mainnet";
 import { getPeriod } from "@/utils/get-period";
 
@@ -24,7 +24,7 @@ export const StatusModal = ({
   const [contactModal, setContactModal] = useState(false);
   const statusChecks = useDeploymentStatusChecks(deployment);
 
-  const faultProofUpgradeTime = useFaultProofUpgradeTime(deployment);
+  const faultProofUpgradeTime = useFaultProofsUpgradeTime(deployment);
 
   const chains = useChainsForDeployment(deployment?.id);
   const settlementChain = chains?.l1.name;

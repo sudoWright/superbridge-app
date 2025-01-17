@@ -7,6 +7,7 @@ import { P, match } from "ts-pattern";
 import { useAccount } from "wagmi";
 
 import { useDeployments } from "@/hooks/deployments/use-deployments";
+import { useRecentlyFaultProofUpgradedDeployments } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked";
 import { useInProgressTxCount } from "@/hooks/use-in-progress-tx-count";
 import { useStatusCheck } from "@/hooks/use-status-check";
 import { useTrackEvent } from "@/hooks/use-track-event";
@@ -15,10 +16,7 @@ import { useConfigState } from "@/state/config";
 import { usePendingTransactions } from "@/state/pending-txs";
 import { getInitiatingHash } from "@/utils/initiating-tx-hash";
 
-import {
-  BaseMainnetWithdrawalsResetBanner,
-  SoneiumMinatoWithdrawalsResetBanner,
-} from "../banners/base-withdrawals-reset-banner";
+import { FaultProofsWithdrawalsResetBanner } from "../banners/base-withdrawals-reset-banner";
 import { IconClose, IconSpinner } from "../icons";
 import { TransactionRowV2 } from "../transaction-row-v2";
 
@@ -80,6 +78,8 @@ export const OpenActivity = ({}) => {
   const statusCheck = useStatusCheck();
   const inProgressCount = useInProgressTxCount();
   const trackEvent = useTrackEvent();
+  const recentlyFaultProofUpgradedDeployments =
+    useRecentlyFaultProofUpgradedDeployments();
 
   const hasBase = !!useDeployments().find((x) => x.name === "base");
   const hasSoneiumMinato = !!useDeployments().find(
@@ -212,28 +212,20 @@ export const OpenActivity = ({}) => {
 
               return (
                 <div className="flex flex-col gap-3 lg:gap-4 w-full px-2 max-w-xl">
-                  {hasBase && (
+                  {recentlyFaultProofUpgradedDeployments.map((d) => (
                     <motion.div
-                      key={`base-fault-proof-banner-container`}
+                      key={`${d.id}-fault-proof-banner-container`}
                       variants={item}
                       className={
                         "relative w-full h-full flex flex-col shrink-0 overflow-hidden rounded-3xl shadow-sm"
                       }
                     >
-                      <BaseMainnetWithdrawalsResetBanner key="base-fault-proof-banner" />
+                      <FaultProofsWithdrawalsResetBanner
+                        key={`${d.id}-fault-proof-banner`}
+                        deployment={d}
+                      />
                     </motion.div>
-                  )}
-                  {hasSoneiumMinato && (
-                    <motion.div
-                      key={`soneium-fault-proof-banner-container`}
-                      variants={item}
-                      className={
-                        "relative w-full h-full flex flex-col shrink-0 overflow-hidden rounded-3xl shadow-sm"
-                      }
-                    >
-                      <SoneiumMinatoWithdrawalsResetBanner key="soneium-fault-proof-banner" />
-                    </motion.div>
-                  )}
+                  ))}
 
                   {[...pendingTransactions, ...transactions].map((t) => {
                     return (

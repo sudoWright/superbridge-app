@@ -24,7 +24,6 @@ const modalNames = [
   "NetworkSelector",
   "TransactionDetails",
   "Settings",
-  "FaultProofInfo",
   "WithdrawalReadyToFinalize",
   "TokenSelector",
   "Legal",

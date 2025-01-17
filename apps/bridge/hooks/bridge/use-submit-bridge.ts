@@ -1,13 +1,13 @@
 import { useAccount, useBalance } from "wagmi";
 
 import { useToChain } from "@/hooks/use-chain";
-import { useFaultProofUpgradeTime } from "@/hooks/use-fault-proof-upgrade-time";
 import { AlertName, useModalsState } from "@/state/modals";
 import { isEth } from "@/utils/tokens/is-eth";
 
 import { useIsYay } from "../apps/use-is-yay";
 import { useIsCctpRoute } from "../cctp/use-is-cctp-route";
 import { useDeployment } from "../deployments/use-deployment";
+import { useFaultProofsWithdrawingBlocked } from "../fault-proofs/use-fault-proofs-withdrawing-blocked";
 import { useEstimateTotalNetworkFees } from "../gas/use-total-network-fees";
 import { useDestinationToken } from "../tokens/use-token";
 import { useSendAmount } from "../use-send-amount";
@@ -17,13 +17,14 @@ import { useInitiateBridge } from "./use-initiate-bridge";
 export const useSubmitBridge = () => {
   const account = useAccount();
   const to = useToChain();
-  const deployment = useDeployment();
   const initiateBridge = useInitiateBridge();
   const isYay = useIsYay();
 
   const withdrawing = useIsWithdrawal();
   const destinationToken = useDestinationToken();
-  const faultProofUpgradeTime = useFaultProofUpgradeTime(deployment);
+  const deployment = useDeployment();
+  const faultProofsWithdrawingBlocked =
+    useFaultProofsWithdrawingBlocked(deployment);
   const setAlerts = useModalsState.useSetAlerts();
   const isCctp = useIsCctpRoute();
 
@@ -60,10 +61,9 @@ export const useSubmitBridge = () => {
       modals.push("gas-expensive");
     }
 
-    // todo: re enable this
-    // if (faultProofUpgradeTime && withdrawing) {
-    //   modals.push("fault-proofs");
-    // }
+    if (faultProofsWithdrawingBlocked && withdrawing) {
+      modals.push("fault-proofs");
+    }
 
     if (modals.length === 0) {
       initiateBridge();

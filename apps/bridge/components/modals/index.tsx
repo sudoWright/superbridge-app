@@ -10,7 +10,6 @@ import { NoGasModal } from "./alerts/no-gas-modal";
 import { ConfirmationModalV2 } from "./confirmation-modal-v2";
 import { CustomWarpRoutesModal } from "./custom-warp-routes-modal";
 import { BlockProvingModal } from "./fault-proofs/block-proving-modal";
-import { FaultProofInfoModal } from "./fault-proofs/fault-proof-info-modal";
 import { FeeBreakdownModal } from "./fee-breakdown-modal";
 import { FiatOnrampTokensModal } from "./fiat-onramp/fiat-onramp-token-modal";
 import { GasInfoModal } from "./gas-info-modal";
@@ -27,7 +26,6 @@ export const Modals = () => {
       <FeeBreakdownModal />
       <RecipientAddressModal />
       <RouteSelectorModal />
-      <FaultProofInfoModal />
       <WithdrawalReadyToFinalizeModal />
       <CustomTokenImportModal />
       <TokensModal />
