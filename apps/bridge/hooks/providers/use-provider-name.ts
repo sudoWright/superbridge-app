@@ -18,9 +18,9 @@ export const useProviderName = (
   provider: RouteProvider | null,
   token: BridgeableTokenDto | null
 ) => {
-  if (!provider || !token) return "";
+  if (!provider) return "";
 
-  if (isStargateToken(token, provider)) {
+  if (token && isStargateToken(token, provider)) {
     return "Stargate";
   }
 

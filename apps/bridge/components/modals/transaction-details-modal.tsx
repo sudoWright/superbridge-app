@@ -16,6 +16,7 @@ import {
   useTxToken,
 } from "@/hooks/activity/use-tx-token";
 import { useHelpCenterLinkByProvider } from "@/hooks/help/use-help-center-link";
+import { useProviderName } from "@/hooks/providers/use-provider-name";
 import { useModal } from "@/hooks/use-modal";
 import { useProgressRows } from "@/hooks/use-progress-rows";
 import { isWaitStep } from "@/hooks/use-progress-rows/common";
@@ -60,6 +61,7 @@ const Content = () => {
   const amount = useTxAmount(tx, token);
   const outputAmount = useTxAmountOutput(tx, token);
   const provider = useTxProvider(tx);
+  const providerName = useProviderName(provider, null); // set null so we show LayerZero explorer
   const chains = useTxFromTo(tx);
 
   const recipient = useTxRecipient(tx);
@@ -169,7 +171,7 @@ const Content = () => {
                   target="_blank"
                   // className="text-xs font-button text-center hover:underline flex gap-1 items-center"
                 >
-                  <span>View on {provider} explorer</span>
+                  <span>View on {providerName} explorer</span>
                   <IconArrowUpRight className="w-2.5 h-2.5 ml-1.5 fill-foreground group-hover:fill-foreground" />
                 </Link>
               </Button>
