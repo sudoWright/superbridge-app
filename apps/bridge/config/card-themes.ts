@@ -83,12 +83,8 @@ const baseTheme = {
 const optimismTheme = {
   icon: "/img/optimism/icon.svg",
   card: {
-    className: "bg-red-500",
+    className: "bg-[#FF0420]",
     title: "text-white",
-    overlay: {
-      className:
-        "bg-gradient-to-t from-[#EA3431]  to-[#EA3431]/0  mix-blend-multiply opacity-50",
-    },
   },
 };
 
