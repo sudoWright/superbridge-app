@@ -4,6 +4,7 @@ import { useConfig, useWalletClient } from "wagmi";
 
 import { useBridgeState } from "@/state/bridge";
 
+import { useRouteGasEstimate } from "../bridge/use-route-gas-estimate";
 import { useEstimateFeesPerGas } from "../gas/use-estimate-fees-per-gas";
 import { useSelectedBridgeRoute } from "../routes/use-selected-bridge-route";
 import { useSelectedToken } from "../tokens/use-token";
@@ -26,6 +27,7 @@ export function useApprove() {
   const isOptimismForcedWithdrawal = useIsOptimismForcedWithdrawal();
   const chain = useChain(isOptimismForcedWithdrawal ? to?.id : from?.id);
   const fees = useEstimateFeesPerGas(chain?.id);
+  const routeGasEstimate = useRouteGasEstimate(route.data);
 
   const setWaitingForApproveSignature =
     useBridgeState.useSetWaitingForApproveSignature();
@@ -69,6 +71,10 @@ export function useApprove() {
       setTimeout(() => {
         allowance.refetch();
         balances.refetch();
+
+        if (routeGasEstimate.data?.needsRefreshAfterApprove) {
+          routeGasEstimate.refetch();
+        }
       }, 200);
     }
   };

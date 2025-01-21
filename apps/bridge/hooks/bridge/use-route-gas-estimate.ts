@@ -96,6 +96,7 @@ export const useRouteGasEstimate = (route: RouteResultDto | null) => {
       if (hasInsufficientBalance || !account.address) {
         return {
           success: false,
+          needsRefreshAfterApprove: false,
           estimates: transactions.map((tx, index) => ({
             limit:
               index === transactions.length - 1

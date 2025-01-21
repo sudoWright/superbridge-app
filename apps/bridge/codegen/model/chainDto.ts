@@ -15,5 +15,6 @@ export interface ChainDto {
   name: string;
   nativeCurrency: ChainNativeCurrencyDto;
   rpcUrls: RpcUrlsDto;
+  solana?: boolean;
   testnet?: boolean;
 }

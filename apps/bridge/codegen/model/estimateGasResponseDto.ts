@@ -9,5 +9,6 @@ import type { EstimateDto } from './estimateDto';
 
 export interface EstimateGasResponseDto {
   estimates: EstimateDto[];
+  needsRefreshAfterApprove: boolean;
   success: boolean;
 }
