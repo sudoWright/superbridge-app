@@ -14,11 +14,11 @@ import { useIsCctpRoute } from "../cctp/use-is-cctp-route";
 import { useEstimateFeesPerGas } from "../gas/use-estimate-fees-per-gas";
 import { useIsHyperlaneRoute } from "../hyperlane/use-is-hyperlane-route";
 import { useIsLzRoute } from "../lz/use-is-lz-route";
-import { useFromChain } from "../use-chain";
+import { useInitiatingChainId } from "../use-initiating-chain-id";
 import { useHost } from "../use-metadata";
 
 const useTenderlyGasPrice = () => {
-  const gasPrice = useEstimateFeesPerGas(useFromChain()?.id);
+  const gasPrice = useEstimateFeesPerGas(useInitiatingChainId());
 
   if (gasPrice.data?.gasPrice) {
     return { gasPrice: gasPrice.data.gasPrice.toString() };
