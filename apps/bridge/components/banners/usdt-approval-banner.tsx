@@ -15,6 +15,8 @@ const tokensWithApprovalQuirk: Address[] = [
   "0x06F3C323f0238c72BF35011071f2b5B7F43A054c",
   // TRAC
   "0xaA7a9CA87d3694B5755f213B5D04094b8d0F0A6F",
+  // RSC
+  "0xd101dcc414f310268c37eeb4cd376ccfa507f571",
 ];
 
 export const UsdtApprovalBanner = () => {
