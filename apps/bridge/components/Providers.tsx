@@ -7,7 +7,7 @@ import {
 import "@rainbow-me/rainbowkit/styles.css";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useTheme as useNextTheme } from "next-themes";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Chain } from "viem";
 import { WagmiProvider } from "wagmi";
@@ -23,7 +23,6 @@ import { ThemeProvider } from "@/state/theme";
 function Web3Provider({ children }: { children: React.ReactNode }) {
   const { resolvedTheme } = useNextTheme();
   const chains = useChains();
-  const [mounted, setMounted] = useState(false);
   const { i18n } = useTranslation();
   const metadata = useMetadata();
   const wagmiConfig = useWagmiConfig();
@@ -32,51 +31,33 @@ function Web3Provider({ children }: { children: React.ReactNode }) {
   const rainbowMode = useRainbowMode();
   const theme = useTheme();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const rainbowTheme = useMemo(() => {
-    if (!mounted) return null;
-
-    if (rainbowMode === "light") {
-      const t = lightTheme({
-        borderRadius: "large",
-        accentColor: theme?.primary,
-        accentColorForeground: theme?.["primary-foreground"],
-      });
-
-      return t;
-    }
-
-    if (rainbowMode === "dark") {
-      const t = darkTheme({
-        borderRadius: "large",
-        accentColor: theme?.primary,
-        accentColorForeground: theme?.["primary-foreground"],
-      });
-
-      return t;
-    }
-
-    if (resolvedTheme === "light") {
-      const t = lightTheme({
-        borderRadius: "large",
-        accentColor: theme?.primary,
-        accentColorForeground: theme?.["primary-foreground"],
-      });
-
-      return t;
-    }
-
-    const t = darkTheme({
+    const light = lightTheme({
       borderRadius: "large",
       accentColor: theme?.primary,
       accentColorForeground: theme?.["primary-foreground"],
     });
 
-    return t;
-  }, [theme, mounted, resolvedTheme]);
+    const dark = darkTheme({
+      borderRadius: "large",
+      accentColor: theme?.primary,
+      accentColorForeground: theme?.["primary-foreground"],
+    });
+
+    if (rainbowMode === "light") {
+      return light;
+    }
+
+    if (rainbowMode === "dark") {
+      return dark;
+    }
+
+    if (!resolvedTheme || resolvedTheme === "light") {
+      return light;
+    }
+
+    return dark;
+  }, [theme, resolvedTheme]);
 
   const initialChain = fromChain || chains[0];
   return (
