@@ -6,6 +6,7 @@ import { useDeployments } from "../deployments/use-deployments";
 const upgradeTimes: { [name: string]: Date | undefined } = {
   "world-chain": new Date("2025/01/23"),
   "world-chain-testnet": new Date("2025/01/16"),
+  "shape-mainnet": new Date("2025/02/04"),
 };
 
 const getFaultProofsUpgradeTime = (deployment: DeploymentDto | null) => {
