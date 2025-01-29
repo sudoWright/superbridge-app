@@ -1,4 +1,4 @@
-import { DeploymentDto } from "@/codegen/model";
+import { DeploymentDto, DeploymentType } from "@/codegen/model";
 import { isOptimism } from "@/utils/deployments/is-mainnet";
 
 import { useDeployments } from "../deployments/use-deployments";
@@ -7,7 +7,12 @@ const upgradeTimes: { [name: string]: Date | undefined } = {
   "world-chain": new Date("2025/01/23"),
   "world-chain-testnet": new Date("2025/01/16"),
   "shape-mainnet": new Date("2025/02/04"),
+  "shape-testnet": new Date("2025/02/03"),
 };
+
+const ONE_DAY = 1000 * 60 * 60 * 24;
+const ONE_WEEK = ONE_DAY * 7;
+const TWO_WEEKS = ONE_WEEK * 2;
 
 const getFaultProofsUpgradeTime = (deployment: DeploymentDto | null) => {
   const upgradeTime = upgradeTimes[deployment?.name ?? ""];
@@ -32,7 +37,9 @@ export const useFaultProofsWithdrawingBlocked = (
   const now = new Date();
   if (
     now > upgradeTime || // upgrade is delayed
-    now.getTime() > upgradeTime.getTime() - 1000 * 60 * 60 * 24 * 7 // 7 days to go
+    now.getTime() >
+      upgradeTime.getTime() -
+        (deployment.type === DeploymentType.mainnet ? ONE_WEEK : ONE_DAY)
   ) {
     return true;
   }
@@ -48,9 +55,10 @@ export const useRecentlyFaultProofUpgradedDeployments = () => {
     if (!upgradeTime || !isOptimism(d)) return false;
     if (!d?.contractAddresses.disputeGameFactory) return false;
 
-    // show banner for two weeks
     return (
-      new Date().getTime() < upgradeTime.getTime() + 1000 * 60 * 60 * 24 * 4
+      new Date().getTime() <
+      upgradeTime.getTime() +
+        (d.type === DeploymentType.mainnet ? TWO_WEEKS : ONE_WEEK)
     );
   });
 };
