@@ -200,7 +200,7 @@ export const SettingsModal = () => {
                 <SelectTrigger className="max-w-[166px]">
                   <SelectValue placeholder={i18n.resolvedLanguage} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-h-[248px]">
                   {[
                     { code: "en", label: "English" },
                     { code: "es", label: "Español" },

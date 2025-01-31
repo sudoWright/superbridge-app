@@ -14,6 +14,7 @@ import { WagmiProvider } from "wagmi";
 
 import { useFromChain } from "@/hooks/use-chain";
 import { useChains } from "@/hooks/use-chains";
+import { useIsWidget } from "@/hooks/use-is-widget";
 import { useMetadata } from "@/hooks/use-metadata";
 import { useRainbowMode, useTheme } from "@/hooks/use-theme";
 import { useWagmiConfig } from "@/hooks/wagmi/use-wagmi-config";
@@ -31,6 +32,7 @@ function Web3Provider({ children }: { children: React.ReactNode }) {
 
   const rainbowMode = useRainbowMode();
   const theme = useTheme();
+  const isWidget = useIsWidget();
 
   useEffect(() => {
     setMounted(true);
@@ -82,6 +84,7 @@ function Web3Provider({ children }: { children: React.ReactNode }) {
   return (
     <WagmiProvider config={wagmiConfig}>
       <RainbowKitProvider
+        modalSize={isWidget ? "compact" : "wide"}
         initialChain={initialChain as unknown as Chain}
         locale={
           i18n.language?.includes("zh")
