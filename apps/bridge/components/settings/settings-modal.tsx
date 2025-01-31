@@ -19,6 +19,7 @@ import {
 import { useDeployments } from "@/hooks/deployments/use-deployments";
 import { useHasSlippageSetting } from "@/hooks/use-has-slippage-setting";
 import { useIsContractAccount } from "@/hooks/use-is-contract-account";
+import { useIsWidget } from "@/hooks/use-is-widget";
 import { useModal } from "@/hooks/use-modal";
 import { useDarkModeEnabled } from "@/hooks/use-theme";
 import { useTrackEvent } from "@/hooks/use-track-event";
@@ -40,6 +41,7 @@ export const SettingsModal = () => {
   const isSuperbridgeMainnet = useIsSuperbridgeMainnet();
   const isHyperlanePlayground = useIsHyperlanePlayground();
   const trackEvent = useTrackEvent();
+  const isWidget = useIsWidget();
 
   const modal = useModal("Settings");
 
@@ -148,7 +150,7 @@ export const SettingsModal = () => {
                 <SelectTrigger className="max-w-[166px]">
                   <SelectValue placeholder={currency} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent position={isWidget ? "item-aligned" : "popper"}>
                   {Object.keys(fiat.data?.data ?? {}).map((symbol) => (
                     <SelectItem key={symbol} value={symbol}>
                       {flagSymbolMap[symbol]} {symbol}
@@ -200,7 +202,10 @@ export const SettingsModal = () => {
                 <SelectTrigger className="max-w-[166px]">
                   <SelectValue placeholder={i18n.resolvedLanguage} />
                 </SelectTrigger>
-                <SelectContent className="max-h-[248px]">
+                <SelectContent
+                  className="max-h-[248px]"
+                  position={isWidget ? "item-aligned" : "popper"}
+                >
                   {[
                     { code: "en", label: "English" },
                     { code: "es", label: "Español" },
@@ -272,7 +277,7 @@ export const SettingsModal = () => {
                 <SelectTrigger className="max-w-[166px] capitalize">
                   <SelectValue placeholder={preferredExplorer} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent position={isWidget ? "item-aligned" : "popper"}>
                   {[
                     { label: "Etherscan", value: "etherscan" },
                     { label: "Blockscout", value: "blockscout" },
