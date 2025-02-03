@@ -14,10 +14,12 @@ export interface ArbitrumDepositEthDto {
   deploymentId: string;
   deposit: ConfirmationDto;
   duration: number;
+  fromChainId: number;
   id: string;
   l2TransactionHash: string;
   metadata: ArbitrumDepositEthDtoMetadata;
   relay?: ConfirmationDto;
+  toChainId: number;
   type: ArbitrumTransactionType;
   updatedAt: string;
 }

@@ -10,6 +10,7 @@ import { useSettingsState } from "@/state/settings";
 import { deadAddress } from "@/utils/tokens/is-eth";
 
 import { bridgeControllerGetBridgeRoutes } from "../../codegen";
+import { useArbitrumDepositGasPrice } from "../arbitrum/use-arbitrum-gas-costs";
 import { useDestinationToken, useSelectedToken } from "../tokens/use-token";
 import { useFromChain, useToChain } from "../use-chain";
 import { useGraffiti } from "../use-graffiti";
@@ -31,6 +32,8 @@ export const useBridgeRoutes = () => {
   const hyperlaneCustomRoutesId = useHyperlaneState.useCustomRoutesId();
   const hasSlippageSetting = useHasSlippageSetting();
   const slippage = useSettingsState.useSlippage();
+  const arbitrumFromGasPrice = useArbitrumDepositGasPrice(from?.id);
+  const arbitrumToGasPrice = useArbitrumDepositGasPrice(to?.id);
 
   const fromTokenAddress = fromToken?.address;
   const toTokenAddress = toToken?.address;
@@ -46,6 +49,8 @@ export const useBridgeRoutes = () => {
       to?.id.toString() ?? "",
       fromTokenAddress ?? "",
       toTokenAddress ?? "",
+      arbitrumFromGasPrice.toString(),
+      arbitrumToGasPrice.toString(),
       recipientAddress || deadAddress,
       account.address ?? deadAddress,
       graffiti,
@@ -72,6 +77,8 @@ export const useBridgeRoutes = () => {
         toChainId: to?.id.toString() ?? "",
         fromTokenAddress: fromTokenAddress ?? "",
         toTokenAddress: toTokenAddress ?? "",
+        fromGasPrice: arbitrumFromGasPrice.toString(),
+        toGasPrice: arbitrumToGasPrice.toString(),
         graffiti,
         recipient: recipientAddress || deadAddress,
         sender: account.address ?? deadAddress,

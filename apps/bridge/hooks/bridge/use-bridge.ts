@@ -5,7 +5,6 @@ import { isRouteQuote } from "@/utils/guards";
 
 import { useEstimateFeesPerGas } from "../gas/use-estimate-fees-per-gas";
 import { useSelectedBridgeRoute } from "../routes/use-selected-bridge-route";
-import { useFromChain } from "../use-chain";
 import { useInitiatingChain } from "../use-initiating-chain-id";
 import { useBridgeGasEstimateForRoute } from "./use-bridge-gas-estimate";
 

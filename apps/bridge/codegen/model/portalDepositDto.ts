@@ -14,11 +14,13 @@ export interface PortalDepositDto {
   deploymentId: string;
   deposit: ConfirmationDto;
   duration: number;
+  fromChainId: number;
   id: string;
   l2TransactionHash: string;
   metadata: PortalDepositDtoMetadata;
   relay?: ConfirmationDto;
   status: number;
+  toChainId: number;
   type: OptimismTransactionType;
   updatedAt: string;
 }

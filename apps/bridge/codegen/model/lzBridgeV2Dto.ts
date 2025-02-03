@@ -19,6 +19,7 @@ export interface LzBridgeV2Dto {
   receiveAmount: string;
   send: ConfirmationDto;
   to: string;
+  toChainId: number;
   toEid: number;
   token: string;
   type: LzTransactionType;

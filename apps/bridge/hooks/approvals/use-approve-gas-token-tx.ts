@@ -1,4 +1,4 @@
-import { Address, Hex, encodeFunctionData, maxUint256 } from "viem";
+import { Address, Hex, encodeFunctionData } from "viem";
 
 import { RouteResultDto } from "@/codegen/model";
 
@@ -21,15 +21,10 @@ export function useApproveGasTokenTx(
   if (!gasTokenAddress || !approvalAddress || !from || !gasTokenApprovalAmount)
     return null;
 
-  const amount =
-    deployment?.name === "onyx-6l1k4gho61-330c938426b7a744"
-      ? maxUint256
-      : gasTokenApprovalAmount;
-
   return {
     data: encodeFunctionData({
       abi: APPROVE_ABI_WITHOUT_RETURN,
-      args: [approvalAddress, amount],
+      args: [approvalAddress, gasTokenApprovalAmount],
       functionName: "approve",
     }),
     to: gasTokenAddress,

@@ -28,6 +28,7 @@ import type {
   AcrossDomainDto,
   ActivityDto,
   ActivityV3Dto,
+  ActivityV5Dto,
   BoolDto,
   BridgeConfigDto,
   BridgeControllerGetActivityParams,
@@ -276,7 +277,7 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
     
 export const bridgeControllerGetActivityV5 = (
     getActivityV5Dto: GetActivityV5Dto, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ActivityV3Dto>> => {
+ ): Promise<AxiosResponse<ActivityV5Dto>> => {
     
     return axios.post(
       `/api/v5/bridge/activity`,

@@ -20,6 +20,7 @@ export interface BridgeWithdrawalDto {
   prove?: ProveConfirmationDto;
   proveDuration: number;
   status: number;
+  toChainId: number;
   type: OptimismTransactionType;
   updatedAt: string;
   withdrawal: ConfirmationDto;

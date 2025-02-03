@@ -17,6 +17,8 @@ export * from './activityDto';
 export * from './activityDtoTransactionsItem';
 export * from './activityV3Dto';
 export * from './activityV3DtoTransactionsItem';
+export * from './activityV5Dto';
+export * from './activityV5DtoTransactionsItem';
 export * from './amountTooLargeRouteErrorDto';
 export * from './amountTooSmallRouteErrorDto';
 export * from './arbitrumConfigDto';

@@ -15,7 +15,10 @@ export interface RouteRequestDto {
   ccip?: CcipRouteRequestDto;
   forceViaL1: boolean;
   fromChainId: string;
+  fromGasPrice: string;
   fromTokenAddress: string;
+  fromTokenDecimals?: number;
+  fromTokenIsSpl2022?: boolean;
   graffiti: string;
   host: string;
   hyperlane?: HyperlaneRouteRequestDto;
@@ -31,5 +34,8 @@ export interface RouteRequestDto {
   skyBridge?: string;
   slippage?: number;
   toChainId: string;
+  toGasPrice: string;
   toTokenAddress: string;
+  toTokenDecimals?: number;
+  toTokenIsSpl2022?: boolean;
 }

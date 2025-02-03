@@ -19,6 +19,7 @@ export interface HyperlaneBridgeDto {
   receive?: ConfirmationDto;
   send: ConfirmationDto;
   to: string;
+  toChainId: number;
   toDomain: number;
   token: string;
   type: HyperlaneTransactionType;

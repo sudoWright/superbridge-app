@@ -20,6 +20,7 @@ export interface BridgeableTokenDto {
   coinGeckoId?: string;
   decimals: number;
   hyperlane?: HyperlaneRouterDto;
+  isSpl2022?: boolean;
   logoURI: string;
   lz?: OpBridgedUsdcDto;
   lzV2?: LzAdapterDto;

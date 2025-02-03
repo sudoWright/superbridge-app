@@ -17,6 +17,7 @@ export interface ArbitrumWithdrawalDto {
   id: string;
   metadata: ArbitrumWithdrawalDtoMetadata;
   status: number;
+  toChainId: number;
   type: ArbitrumTransactionType;
   updatedAt: string;
   withdrawal: ConfirmationDto;

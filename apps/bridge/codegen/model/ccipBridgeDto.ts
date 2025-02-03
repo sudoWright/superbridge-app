@@ -19,6 +19,7 @@ export interface CcipBridgeDto {
   receiveAmount: string;
   send: ConfirmationDto;
   to: string;
+  toChainId: number;
   token: string;
   toSelector: string;
   type: CcipTransactionType;

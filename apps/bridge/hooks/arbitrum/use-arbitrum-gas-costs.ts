@@ -3,32 +3,30 @@ import { useEstimateFeesPerGas } from "wagmi";
 import { scaleToNativeTokenDecimals } from "@/utils/native-token-scaling";
 
 import { useFromChain, useToChain } from "../use-chain";
-import { useIsArbitrumDeposit } from "../use-withdrawing";
+
+export const useArbitrumDepositGasPrice = (chainId: number | undefined) => {
+  const feeData = useEstimateFeesPerGas({
+    chainId,
+    query: {
+      refetchInterval: 120_000,
+    },
+  });
+
+  return feeData.data?.gasPrice || feeData.data?.maxFeePerGas || BigInt(0);
+};
 
 export const useArbitrumGasCostsInWei = () => {
-  const isArbitrumDeposit = useIsArbitrumDeposit();
   const from = useFromChain();
   const to = useToChain();
 
-  const l1FeeData = useEstimateFeesPerGas({
-    chainId: from?.id,
-    query: {
-      enabled: isArbitrumDeposit,
-    },
-  });
-  const l2FeeData = useEstimateFeesPerGas({
-    chainId: to?.id,
-    query: {
-      enabled: isArbitrumDeposit,
-    },
-  });
+  const l1FeeData = useArbitrumDepositGasPrice(from?.id);
+  const l2FeeData = useArbitrumDepositGasPrice(to?.id);
 
   const l1GasLimit = BigInt(100_000);
   const l2GasLimit = BigInt(300_000);
-  const l1GasCost =
-    (l1FeeData.data?.maxFeePerGas ?? BigInt(0)) +
-    (l1FeeData.data?.maxFeePerGas ?? BigInt(0)) / BigInt(20);
-  const l2GasCost = (l2FeeData.data?.maxFeePerGas ?? BigInt(0)) * BigInt(3);
+  const l1GasCost = l1FeeData + l1FeeData / BigInt(20);
+
+  const l2GasCost = l2FeeData * BigInt(3);
   const maxSubmissionCost = l1GasCost * l1GasLimit;
 
   return {

@@ -248,14 +248,11 @@ export const BridgeButton = () => {
       }),
       disabled: true,
     }))
-    .with(
-      { estimateSuccess: { data: false }, isArbitrumDeposit: false },
-      () => ({
-        onSubmit: () => {},
-        buttonText: "This bridge is likely to fail",
-        disabled: true,
-      })
-    )
+    .with({ estimateSuccess: { data: false } }, () => ({
+      onSubmit: () => {},
+      buttonText: "This bridge is likely to fail",
+      disabled: true,
+    }))
     .with({ isSubmitting: true }, () => ({
       onSubmit: () => {},
       buttonText: t("bridging"),
