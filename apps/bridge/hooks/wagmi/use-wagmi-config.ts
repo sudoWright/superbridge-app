@@ -1,3 +1,4 @@
+import { toPrivyWallet } from "@privy-io/cross-app-connect/rainbow-kit";
 import { getDefaultConfig, getDefaultWallets } from "@rainbow-me/rainbowkit";
 import "@rainbow-me/rainbowkit/styles.css";
 import { okxWallet, safeWallet } from "@rainbow-me/rainbowkit/wallets";
@@ -10,7 +11,9 @@ import { chainIcons } from "@/config/chain-icon-overrides";
 import { useMetadata } from "@/hooks/use-metadata";
 
 import { useIsEchos } from "../apps/use-is-echos";
+import { useIsMyShell } from "../apps/use-is-myshell";
 import { useIsSuperbridge } from "../apps/use-is-superbridge";
+import { useIsTester } from "../apps/use-is-tester";
 import { useAllDeployments } from "../deployments/use-all-deployments";
 import { useAllChains } from "../use-chains";
 
@@ -20,6 +23,8 @@ export function useWagmiConfig() {
   const metadata = useMetadata();
   const isSuperbridge = useIsSuperbridge();
   const isEchos = useIsEchos();
+  const isMyShell = useIsMyShell();
+  const isTester = useIsTester();
 
   return useMemo(() => {
     // Rainbowkit doesn't like no chains
@@ -73,6 +78,16 @@ export function useWagmiConfig() {
         allDeployments[0].name === "camp-network-4xje7wy105")
     ) {
       wallets[0].wallets.push(okxWallet);
+    }
+
+    if (isTester) {
+      wallets[0].wallets.push(
+        toPrivyWallet({
+          id: "cm05ia6tm013rsf2ievnurxcy",
+          name: "Privy wallet",
+          iconUrl: metadata.head.favicon,
+        })
+      );
     }
 
     return getDefaultConfig({
