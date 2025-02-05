@@ -2,7 +2,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 import { bridgeControllerGetActivityV5 } from "@/codegen";
-import { ActivityV3Dto } from "@/codegen/model";
+import { ActivityV5Dto } from "@/codegen/model";
 
 import { useAcrossDomains } from "./across/use-across-domains";
 import { useCcipDomains } from "./ccip/use-ccip-domains";
@@ -54,7 +54,7 @@ export const useTransactions = () => {
           actionRequiredCount: 0,
           inProgressCount: 0,
           total: 0,
-          transactions: [] as ActivityV3Dto["transactions"],
+          transactions: [] as ActivityV5Dto["transactions"],
           hasWithdrawalReadyToFinalize: null,
           recipients: [],
         };

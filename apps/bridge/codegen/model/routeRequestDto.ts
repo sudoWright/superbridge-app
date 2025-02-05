@@ -17,16 +17,13 @@ export interface RouteRequestDto {
   fromChainId: string;
   fromGasPrice: string;
   fromTokenAddress: string;
-  fromTokenDecimals?: number;
+  fromTokenDecimals: number;
   fromTokenIsSpl2022?: boolean;
   graffiti: string;
   host: string;
   hyperlane?: HyperlaneRouteRequestDto;
   hyperlaneCustomRoutesId?: string;
-  hyperlaneFromTokenRouterAddress?: string;
-  hyperlaneToTokenRouterAddress?: string;
   lz?: LzRouteRequestDto;
-  lzAdapter?: string;
   lzV2?: LzRouteRequestV2Dto;
   opBridgedUsdcAdapter?: string;
   recipient: string;
@@ -36,6 +33,6 @@ export interface RouteRequestDto {
   toChainId: string;
   toGasPrice: string;
   toTokenAddress: string;
-  toTokenDecimals?: number;
+  toTokenDecimals: number;
   toTokenIsSpl2022?: boolean;
 }

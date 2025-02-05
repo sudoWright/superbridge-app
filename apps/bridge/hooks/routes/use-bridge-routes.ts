@@ -109,8 +109,8 @@ export const useBridgeRoutes = () => {
         toChainId: to?.id.toString() ?? "",
         fromTokenAddress: fromTokenAddress ?? "",
         toTokenAddress: toTokenAddress ?? "",
-        fromTokenDecimals,
-        toTokenDecimals,
+        fromTokenDecimals: fromTokenDecimals ?? 0,
+        toTokenDecimals: toTokenDecimals ?? 0,
         fromTokenIsSpl2022,
         toTokenIsSpl2022,
         fromGasPrice: arbitrumFromGasPrice.toString(),
@@ -121,9 +121,6 @@ export const useBridgeRoutes = () => {
         slippage: hasSlippageSetting ? slippage : undefined,
         forceViaL1,
 
-        hyperlaneFromTokenRouterAddress: fromToken?.hyperlane?.router,
-        hyperlaneToTokenRouterAddress: toToken?.hyperlane?.router,
-
         hyperlane:
           fromToken?.hyperlane && toToken?.hyperlane
             ? {
@@ -131,9 +128,7 @@ export const useBridgeRoutes = () => {
                 to: toToken.hyperlane,
               }
             : undefined,
-
         opBridgedUsdcAdapter: fromToken?.opBridgedUsdcV2?.[to?.id ?? 0],
-        lzAdapter: fromToken?.lz?.adapter,
         skyBridge: fromToken?.sky?.bridge,
         ccip:
           fromToken?.ccip && toToken?.ccip

@@ -27,7 +27,6 @@ import type {
 import type {
   AcrossDomainDto,
   ActivityDto,
-  ActivityV3Dto,
   ActivityV5Dto,
   BoolDto,
   BridgeConfigDto,
@@ -44,9 +43,6 @@ import type {
   EstimateGasDto,
   EstimateGasResponseDto,
   FiatPricesDto,
-  GetActivityDto,
-  GetActivityV3Dto,
-  GetActivityV4Dto,
   GetActivityV5Dto,
   GetBridgeConfigV3Dto,
   HyperlaneCustomWarpRouteFileRequestDto,
@@ -128,153 +124,6 @@ export const useBridgeControllerGetActivity = <TData = Awaited<ReturnType<typeof
 
 
 
-export const bridgeControllerGetActivityV2 = (
-    getActivityDto: GetActivityDto, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ActivityDto>> => {
-    
-    return axios.post(
-      `/api/bridge/activity`,
-      getActivityDto,options
-    );
-  }
-
-
-
-export const getBridgeControllerGetActivityV2MutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetActivityV2>>, TError,{data: GetActivityDto}, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetActivityV2>>, TError,{data: GetActivityDto}, TContext> => {
-const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bridgeControllerGetActivityV2>>, {data: GetActivityDto}> = (props) => {
-          const {data} = props ?? {};
-
-          return  bridgeControllerGetActivityV2(data,axiosOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type BridgeControllerGetActivityV2MutationResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetActivityV2>>>
-    export type BridgeControllerGetActivityV2MutationBody = GetActivityDto
-    export type BridgeControllerGetActivityV2MutationError = AxiosError<unknown>
-
-    export const useBridgeControllerGetActivityV2 = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetActivityV2>>, TError,{data: GetActivityDto}, TContext>, axios?: AxiosRequestConfig}
-): UseMutationResult<
-        Awaited<ReturnType<typeof bridgeControllerGetActivityV2>>,
-        TError,
-        {data: GetActivityDto},
-        TContext
-      > => {
-
-      const mutationOptions = getBridgeControllerGetActivityV2MutationOptions(options);
-
-      return useMutation(mutationOptions);
-    }
-    
-export const bridgeControllerGetActivityV3 = (
-    getActivityV3Dto: GetActivityV3Dto, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ActivityV3Dto>> => {
-    
-    return axios.post(
-      `/api/v3/bridge/activity`,
-      getActivityV3Dto,options
-    );
-  }
-
-
-
-export const getBridgeControllerGetActivityV3MutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetActivityV3>>, TError,{data: GetActivityV3Dto}, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetActivityV3>>, TError,{data: GetActivityV3Dto}, TContext> => {
-const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bridgeControllerGetActivityV3>>, {data: GetActivityV3Dto}> = (props) => {
-          const {data} = props ?? {};
-
-          return  bridgeControllerGetActivityV3(data,axiosOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type BridgeControllerGetActivityV3MutationResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetActivityV3>>>
-    export type BridgeControllerGetActivityV3MutationBody = GetActivityV3Dto
-    export type BridgeControllerGetActivityV3MutationError = AxiosError<unknown>
-
-    export const useBridgeControllerGetActivityV3 = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetActivityV3>>, TError,{data: GetActivityV3Dto}, TContext>, axios?: AxiosRequestConfig}
-): UseMutationResult<
-        Awaited<ReturnType<typeof bridgeControllerGetActivityV3>>,
-        TError,
-        {data: GetActivityV3Dto},
-        TContext
-      > => {
-
-      const mutationOptions = getBridgeControllerGetActivityV3MutationOptions(options);
-
-      return useMutation(mutationOptions);
-    }
-    
-export const bridgeControllerGetActivityV4 = (
-    getActivityV4Dto: GetActivityV4Dto, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ActivityV3Dto>> => {
-    
-    return axios.post(
-      `/api/v4/bridge/activity`,
-      getActivityV4Dto,options
-    );
-  }
-
-
-
-export const getBridgeControllerGetActivityV4MutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetActivityV4>>, TError,{data: GetActivityV4Dto}, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetActivityV4>>, TError,{data: GetActivityV4Dto}, TContext> => {
-const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bridgeControllerGetActivityV4>>, {data: GetActivityV4Dto}> = (props) => {
-          const {data} = props ?? {};
-
-          return  bridgeControllerGetActivityV4(data,axiosOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type BridgeControllerGetActivityV4MutationResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetActivityV4>>>
-    export type BridgeControllerGetActivityV4MutationBody = GetActivityV4Dto
-    export type BridgeControllerGetActivityV4MutationError = AxiosError<unknown>
-
-    export const useBridgeControllerGetActivityV4 = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetActivityV4>>, TError,{data: GetActivityV4Dto}, TContext>, axios?: AxiosRequestConfig}
-): UseMutationResult<
-        Awaited<ReturnType<typeof bridgeControllerGetActivityV4>>,
-        TError,
-        {data: GetActivityV4Dto},
-        TContext
-      > => {
-
-      const mutationOptions = getBridgeControllerGetActivityV4MutationOptions(options);
-
-      return useMutation(mutationOptions);
-    }
-    
 export const bridgeControllerGetActivityV5 = (
     getActivityV5Dto: GetActivityV5Dto, options?: AxiosRequestConfig
  ): Promise<AxiosResponse<ActivityV5Dto>> => {
@@ -1260,55 +1109,6 @@ export const useBridgeControllerGetSuperbridgeConfig = <TData = Awaited<ReturnTy
 
 
 
-export const bridgeControllerGetBridgeRoutes = (
-    routeRequestDto: RouteRequestDto, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<RouteResponseDto>> => {
-    
-    return axios.post(
-      `/api/bridge/routes`,
-      routeRequestDto,options
-    );
-  }
-
-
-
-export const getBridgeControllerGetBridgeRoutesMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetBridgeRoutes>>, TError,{data: RouteRequestDto}, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetBridgeRoutes>>, TError,{data: RouteRequestDto}, TContext> => {
-const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bridgeControllerGetBridgeRoutes>>, {data: RouteRequestDto}> = (props) => {
-          const {data} = props ?? {};
-
-          return  bridgeControllerGetBridgeRoutes(data,axiosOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type BridgeControllerGetBridgeRoutesMutationResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetBridgeRoutes>>>
-    export type BridgeControllerGetBridgeRoutesMutationBody = RouteRequestDto
-    export type BridgeControllerGetBridgeRoutesMutationError = AxiosError<unknown>
-
-    export const useBridgeControllerGetBridgeRoutes = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetBridgeRoutes>>, TError,{data: RouteRequestDto}, TContext>, axios?: AxiosRequestConfig}
-): UseMutationResult<
-        Awaited<ReturnType<typeof bridgeControllerGetBridgeRoutes>>,
-        TError,
-        {data: RouteRequestDto},
-        TContext
-      > => {
-
-      const mutationOptions = getBridgeControllerGetBridgeRoutesMutationOptions(options);
-
-      return useMutation(mutationOptions);
-    }
-    
 export const bridgeControllerGetBridgeRoutesV2 = (
     routeRequestDto: RouteRequestDto, options?: AxiosRequestConfig
  ): Promise<AxiosResponse<RouteResponseDto>> => {

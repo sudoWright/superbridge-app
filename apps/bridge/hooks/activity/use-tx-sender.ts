@@ -1,6 +1,3 @@
-import { PublicKey } from "@solana/web3.js";
-import { isAddress } from "viem";
-
 import { Transaction } from "@/types/transaction";
 import {
   isCcipBridge,
@@ -12,25 +9,15 @@ import {
 } from "@/utils/guards";
 
 import { useTxFromTo } from "./use-tx-from-to";
+import { parseEncodedAddress } from "./use-tx-recipient";
 
 export const useTxSender = (tx: Transaction | null | undefined) => {
   const chains = useTxFromTo(tx);
 
-  if (!tx) return null;
+  if (!tx || !chains) return null;
 
-  if (isLzBridge(tx)) {
-    if (chains?.from.solana) {
-      return new PublicKey(Buffer.from(tx.from.slice(2), "hex")).toBase58();
-    }
-    return "0x" + tx.from.slice(-40);
-  }
-
-  if (isHyperlaneBridge(tx)) {
-    if (chains?.from.solana) {
-      return new PublicKey(Buffer.from(tx.from.slice(2), "hex")).toBase58();
-    }
-
-    return isAddress(tx.from) ? tx.from : "0x" + tx.from.slice(-40);
+  if (isLzBridge(tx) || isHyperlaneBridge(tx)) {
+    return parseEncodedAddress(tx.from, chains?.from);
   }
 
   if (isCcipBridge(tx) || isOpInteropBridge(tx)) return tx.from;
