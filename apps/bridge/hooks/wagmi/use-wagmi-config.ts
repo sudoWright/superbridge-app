@@ -83,7 +83,7 @@ export function useWagmiConfig() {
     if (isTester) {
       wallets[0].wallets.push(
         toPrivyWallet({
-          id: "cm05ia6tm013rsf2ievnurxcy",
+          id: "cm6s34lv10204zstljk9fbzry",
           name: "Privy wallet",
           iconUrl: metadata.head.favicon,
         })
