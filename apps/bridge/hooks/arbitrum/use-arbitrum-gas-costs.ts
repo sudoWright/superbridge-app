@@ -16,7 +16,7 @@ export const useArbitrumGasCostsInWei = () => {
   const l1FeeData = useArbitrumDepositGasPrice(from);
   const l2FeeData = useArbitrumDepositGasPrice(to);
 
-  const l1GasLimit = BigInt(100_000);
+  const l1GasLimit = BigInt(300_000);
   const l2GasLimit = BigInt(300_000);
   const l1GasCost = l1FeeData + l1FeeData / BigInt(20);
 
