@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { isPresent } from "ts-is-present";
-import { useAccount } from "wagmi";
 
 import { bridgeControllerGetGasEstimate } from "@/codegen/index";
 import { RouteResultDto } from "@/codegen/model";
@@ -14,18 +13,19 @@ import { useIsCctpRoute } from "../cctp/use-is-cctp-route";
 import { useEstimateFeesPerGas } from "../gas/use-estimate-fees-per-gas";
 import { useIsHyperlaneRoute } from "../hyperlane/use-is-hyperlane-route";
 import { useIsLzRoute } from "../lz/use-is-lz-route";
-import { useInitiatingChainId } from "../use-initiating-chain-id";
+import { useSender } from "../recipient/use-recipient";
+import { useInitiatingChain } from "../use-initiating-chain-id";
 import { useHost } from "../use-metadata";
 
 const useTenderlyGasPrice = () => {
-  const gasPrice = useEstimateFeesPerGas(useInitiatingChainId());
+  const gasPrice = useEstimateFeesPerGas(useInitiatingChain());
 
   if (gasPrice.data?.gasPrice) {
     return { gasPrice: gasPrice.data.gasPrice.toString() };
   }
 
-  if (gasPrice.data?.maxFeePerGas) {
-    return { gasPrice: gasPrice.data.maxFeePerGas.toString() };
+  if (gasPrice.data && "maxFeePerGas" in gasPrice.data) {
+    return { gasPrice: gasPrice.data.maxFeePerGas!.toString() };
   }
 
   return {};
@@ -49,7 +49,7 @@ export const useRouteGasEstimate = (route: RouteResultDto | null) => {
 
   const gasPrice = useTenderlyGasPrice();
 
-  const account = useAccount();
+  const sender = useSender();
 
   const a = useQuery({
     queryKey: [
@@ -68,7 +68,7 @@ export const useRouteGasEstimate = (route: RouteResultDto | null) => {
       initiatingTransaction?.value,
       gasPrice.gasPrice,
       hasInsufficientBalance,
-      account.address,
+      sender,
     ],
     queryFn: async () => {
       if (!initiatingTransaction) return null;
@@ -93,7 +93,7 @@ export const useRouteGasEstimate = (route: RouteResultDto | null) => {
         },
       ].filter(isPresent);
 
-      if (hasInsufficientBalance || !account.address) {
+      if (hasInsufficientBalance || !sender) {
         return {
           success: false,
           needsRefreshAfterApprove: false,
@@ -116,7 +116,7 @@ export const useRouteGasEstimate = (route: RouteResultDto | null) => {
       }
 
       const result = await bridgeControllerGetGasEstimate({
-        from: account.address,
+        from: sender,
         domain: host,
         transactions,
       });

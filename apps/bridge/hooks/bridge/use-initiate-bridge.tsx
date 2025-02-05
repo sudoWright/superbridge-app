@@ -1,8 +1,11 @@
+import { useConnection } from "@solana/wallet-adapter-react";
 import { waitForTransactionReceipt } from "@wagmi/core";
-import { zeroAddress } from "viem";
-import { useAccount, useConfig, useWalletClient } from "wagmi";
+import { Hex, zeroAddress } from "viem";
+import { useConfig } from "wagmi";
 
 import { RouteProvider } from "@/codegen/model";
+import { ToastAction } from "@/components/ui/toast";
+import { useToast } from "@/components/ui/use-toast";
 import { useAllowance } from "@/hooks/approvals/use-allowance";
 import {
   useDestinationToken,
@@ -10,7 +13,6 @@ import {
 } from "@/hooks/tokens/use-token";
 import { useChain, useFromChain, useToChain } from "@/hooks/use-chain";
 import { useStatusCheck } from "@/hooks/use-status-check";
-import { useSwitchChain } from "@/hooks/use-switch-chain";
 import { useTrackEvent } from "@/hooks/use-track-event";
 import { useBridgeState } from "@/state/bridge";
 import { useConfigState } from "@/state/config";
@@ -20,13 +22,14 @@ import { isRouteQuote } from "@/utils/guards";
 import { nativeTokenDecimalsTo18Decimals } from "@/utils/native-token-scaling";
 
 import { useAllowanceGasToken } from "../approvals/use-allowance-gas-token";
+import { useTokenBalances } from "../balances/use-token-balances";
 import { useCcipDomains } from "../ccip/use-ccip-domains";
 import { useDeployment } from "../deployments/use-deployment";
 import { useHyperlaneMailboxes } from "../hyperlane/use-hyperlane-mailboxes";
 import { useLzDomains } from "../lz/use-lz-domains";
+import { useRecipient, useSender } from "../recipient/use-recipient";
 import { useSelectedBridgeRoute } from "../routes/use-selected-bridge-route";
 import { useNativeToken } from "../tokens/use-native-token";
-import { useTokenBalances } from "../use-balances";
 import { useInitiatingChainId } from "../use-initiating-chain-id";
 import {
   SMART_WALLET_CHAIN_IDS,
@@ -39,13 +42,12 @@ import { useBridge } from "./use-bridge";
 
 export const useInitiateBridge = () => {
   const bridge = useBridge();
-  const wallet = useWalletClient();
-  const account = useAccount();
   const from = useFromChain();
   const to = useToChain();
-  const switchChain = useSwitchChain();
   const token = useSelectedToken();
   const trackEvent = useTrackEvent();
+  const sender = useSender();
+  const recipient = useRecipient();
 
   const weiAmount = useWeiAmount();
   const deployment = useDeployment();
@@ -54,7 +56,6 @@ export const useInitiateBridge = () => {
   const toToken = useDestinationToken();
   const forceViaL1 = useConfigState.useForceViaL1();
   const rawAmount = useConfigState.useRawAmount();
-  const recipient = useConfigState.useRecipientAddress();
   const setSubmittedHash = useBridgeState.useSetBridgeTransactionHash();
   const setWaitingForBridgeSignature =
     useBridgeState.useSetWaitingForBridgeSignature();
@@ -71,6 +72,7 @@ export const useInitiateBridge = () => {
   const isSmartWallet = useIsSmartWallet();
 
   const gasToken = useNativeToken();
+  const { connection } = useConnection();
 
   const initiatingChainId = useInitiatingChainId();
   const initiatingChain = useChain(initiatingChainId);
@@ -79,15 +81,15 @@ export const useInitiateBridge = () => {
 
   const allowance = useAllowance();
   const gasTokenAllowance = useAllowanceGasToken();
+  const { toast } = useToast();
 
-  return async () => {
+  const fn = async () => {
     if (
-      !account.address ||
-      !wallet.data ||
+      !sender ||
+      !initiatingChain ||
       !bridge.valid ||
       !recipient ||
       statusCheck ||
-      !initiatingChain ||
       !isRouteQuote(route.data?.result)
     ) {
       return;
@@ -100,15 +102,13 @@ export const useInitiateBridge = () => {
 
     try {
       setWaitingForBridgeSignature(true);
-      if (
-        initiatingChain.id !== account.chainId ||
-        initiatingChain.id !== wallet.data.chain.id
-      ) {
-        await switchChain(initiatingChain);
-      }
 
-      const hash = await bridge.write!();
+      const response = await bridge.write!();
 
+      const hash =
+        typeof response === "object" && "signature" in response
+          ? response.signature
+          : response;
       setSubmittedHash(hash);
 
       const type =
@@ -137,7 +137,7 @@ export const useInitiateBridge = () => {
       });
 
       const inputAmount =
-        fromToken?.address === zeroAddress
+        !from?.solana && fromToken?.address === zeroAddress
           ? nativeTokenDecimalsTo18Decimals({
               amount: weiAmount,
               decimals: gasToken?.decimals ?? 18,
@@ -146,7 +146,7 @@ export const useInitiateBridge = () => {
 
       const pending = buildPendingTx(
         deployment,
-        account.address,
+        sender,
         recipient,
         inputAmount,
         BigInt(receive.data?.token.raw ?? "0"),
@@ -163,17 +163,34 @@ export const useInitiateBridge = () => {
       );
       if (pending) addPendingTransaction(pending);
 
-      await waitForTransactionReceipt(wagmiConfig, {
-        hash,
-        chainId: initiatingChain.id,
-        onReplaced: ({ replacedTransaction, transaction }) => {
-          updatePendingTransactionHash(
-            replacedTransaction.hash,
-            transaction.hash
-          );
-          setSubmittedHash(transaction.hash);
-        },
-      });
+      if (typeof response == "object") {
+        try {
+          await connection.confirmTransaction(response);
+        } catch {
+          toast({
+            title: "Transaction expired",
+            description: "Please try again",
+            action: (
+              <ToastAction altText="Try again" onClick={fn}>
+                Try again
+              </ToastAction>
+            ),
+          });
+          throw new Error("Transaction expired");
+        }
+      } else {
+        await waitForTransactionReceipt(wagmiConfig, {
+          hash: hash as Hex,
+          chainId: initiatingChain.id,
+          onReplaced: ({ replacedTransaction, transaction }) => {
+            updatePendingTransactionHash(
+              replacedTransaction.hash,
+              transaction.hash
+            );
+            setSubmittedHash(transaction.hash);
+          },
+        });
+      }
     } catch (e: any) {
       setWaitingForBridgeSignature(false);
       // todo: when something goes wrong we should toast an error
@@ -186,4 +203,6 @@ export const useInitiateBridge = () => {
       balances.refetch();
     }
   };
+
+  return fn;
 };

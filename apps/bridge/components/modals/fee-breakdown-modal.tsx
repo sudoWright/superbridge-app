@@ -3,6 +3,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { useIsAcrossRoute } from "@/hooks/across/use-is-across-route";
 import { useFees } from "@/hooks/fees/use-fees";
 import { useIsHyperlaneRoute } from "@/hooks/hyperlane/use-is-hyperlane-route";
+import { useIsLzRoute } from "@/hooks/lz/use-is-lz-route";
 import { useProviderName } from "@/hooks/providers/use-provider-name";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
 import { useSelectedToken } from "@/hooks/tokens";
@@ -30,6 +31,7 @@ export const FeeBreakdownModal = () => {
 
   const isAcross = useIsAcrossRoute();
   const isHyperlane = useIsHyperlaneRoute();
+  const isLz = useIsLzRoute();
   const selectedToken = useSelectedToken();
   const provider = useProviderName(route.data?.id ?? null, selectedToken);
 
@@ -65,6 +67,19 @@ export const FeeBreakdownModal = () => {
                       key="name"
                       className="underline"
                       href="https://hyperlane.xyz"
+                      target="_blank"
+                    />,
+                  ]}
+                />
+              )}
+              {isLz && (
+                <Trans
+                  i18nKey={"feeModal.lzFeeBreakdownDescription"}
+                  components={[
+                    <a
+                      key="name"
+                      className="underline"
+                      href="https://layerzero.network"
                       target="_blank"
                     />,
                   ]}

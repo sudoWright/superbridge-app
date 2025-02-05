@@ -1,10 +1,8 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { useAccount } from "wagmi";
 
-import { bridgeControllerGetActivityV4 } from "@/codegen";
+import { bridgeControllerGetActivityV5 } from "@/codegen";
 import { ActivityV3Dto } from "@/codegen/model";
-import { useInjectedStore } from "@/state/injected";
 
 import { useAcrossDomains } from "./across/use-across-domains";
 import { useCcipDomains } from "./ccip/use-ccip-domains";
@@ -12,20 +10,21 @@ import { useCctpDomains } from "./cctp/use-cctp-domains";
 import { useDeployments } from "./deployments/use-deployments";
 import { useHyperlaneActivityRequest } from "./hyperlane/use-hyperlane-activity-request";
 import { useLzActivityRequest } from "./lz/use-lz-activity-request";
+import { useOptimismInteropDomains } from "./optimism/use-optimism-interop-domains";
+import { useEvmAddress } from "./wallets/use-evm-address";
+import { useSvmAddress } from "./wallets/use-svm-address";
 
 export const useTransactions = () => {
-  const account = useAccount();
+  const evmAddress = useEvmAddress();
+  const svmAddress = useSvmAddress();
   const deployments = useDeployments();
   const hyperlane = useHyperlaneActivityRequest();
   const lz = useLzActivityRequest();
-  const superbridgeTestnetsEnabled = useInjectedStore(
-    (s) => s.superbridgeTestnets
-  );
   const acrossDomains = useAcrossDomains();
   const cctpDomains = useCctpDomains();
   const ccipDomains = useCcipDomains();
+  const opInteropDomains = useOptimismInteropDomains();
 
-  const address = account.address;
   const {
     data,
     isLoading,
@@ -37,7 +36,8 @@ export const useTransactions = () => {
   } = useInfiniteQuery({
     queryKey: [
       "activity",
-      address,
+      evmAddress,
+      svmAddress,
       deployments.map((x) => x.id),
       acrossDomains.map((x) => x.id),
       cctpDomains.map((x) => x.id),
@@ -46,34 +46,39 @@ export const useTransactions = () => {
       hyperlane.routers,
       lz.domainIds,
       lz.adapters,
+      opInteropDomains.map((x) => x.id),
     ],
     queryFn: async ({ pageParam }) => {
-      if (!address) {
+      if (!evmAddress && !svmAddress) {
         return {
           actionRequiredCount: 0,
           inProgressCount: 0,
           total: 0,
           transactions: [] as ActivityV3Dto["transactions"],
           hasWithdrawalReadyToFinalize: null,
+          recipients: [],
         };
       }
 
-      return await bridgeControllerGetActivityV4({
-        address,
+      return await bridgeControllerGetActivityV5({
+        evmAddress,
+        svmAddress,
+
         acrossDomains: acrossDomains.map((x) => x.id),
         cctpDomains: cctpDomains.map((x) => x.id),
         ccipDomains: ccipDomains.map((x) => x.id),
         deploymentIds: deployments.map((d) => d.id),
-        cursor: pageParam || null,
-
+        opInteropDomains: opInteropDomains.map((x) => x.id),
         hyperlane,
         lz,
+
+        cursor: pageParam || null,
       }).then((x) => x.data);
     },
     initialPageParam: "",
     getNextPageParam: (lastPage) =>
       lastPage?.transactions?.[lastPage.transactions.length - 1]?.id,
-    enabled: !!address,
+    enabled: !!(evmAddress || svmAddress),
     refetchInterval: 10_000,
   });
 
@@ -96,5 +101,6 @@ export const useTransactions = () => {
     inProgressCount: data?.pages?.[0].inProgressCount ?? 0,
     hasWithdrawalReadyToFinalize:
       data?.pages?.[0]?.hasWithdrawalReadyToFinalize ?? null,
+    recipients: data?.pages?.[0]?.recipients ?? [],
   };
 };

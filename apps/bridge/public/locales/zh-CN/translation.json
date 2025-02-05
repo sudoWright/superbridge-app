@@ -2,6 +2,8 @@
   "reviewBridge": "审核桥接",
   "bridging": "正在桥接",
   "connectWallet": "连接钱包",
+  "connectChainWallet": "连接 {{chain}} 钱包",
+  "orAddChainRecipient": "或添加 {{to}} 接收地址",
   "switchToApprove": "切换",
   "approve": "批准",
   "insufficientFunds": "资金不足",
@@ -38,7 +40,10 @@
   "ok": "确定",
 
   "general": {
-    "needHelp": "需要帮助？查看常见问题"
+    "needHelp": "需要帮助？查看常见问题",
+    "learnMore": "了解更多",
+    "bridgeAmount": "跨链金额",
+    "fee": "手续费"
   },
 
   "settings": {
@@ -142,6 +147,9 @@
     "mint": "铸造",
     "get": "获取",
     "continue": "继续",
+    "connect": "连接",
+    "completeCheck": "完成检查",
+    "completeChecks": "完成所有检查",
     "approve": "批准",
     "approved": "已批准",
     "approving": "正在批准",
@@ -173,59 +181,58 @@
   },
 
   "confirmationModal": {
-    "startBridgeOn": "在 {{from}} 上开始",
-    "forceStartBridgeOn": "在 {{from}} 上强制开始",
-    "bridgeFrom": "从 {{from}} 桥接",
-    "proveOn": "在 {{to}} 上证明",
-    "getOn": "在 {{to}} 上获取",
-    "getAmountOn": "在 {{to}} 上获取 {{formatted}}",
-    "waitSeconds_one": "等待约 ~{{count}} 秒",
-    "waitSeconds_other": "等待约 ~{{count}} 秒",
-    "waitMinutes_one": "等待约 ~{{count}} 分钟",
-    "waitMinutes_other": "等待约 ~{{count}} 分钟",
-    "waitHours_one": "等待约 ~{{count}} 小时",
-    "waitHours_other": "等待约 ~{{count}} 小时",
-    "waitDays_one": "等待约 ~{{count}} 天",
-    "waitDays_other": "等待约 ~{{count}} 天",
-    "prove": "在 {{base}} 上证明",
-    "finalize": "在 {{to}} 上领取",
-    "receiveAmountOnChain": "在 {{to}} 上接收 {{receiveAmount}} {{receiveSymbol}}",
-    "receiveAmount": "接收 {{formatted}}",
-    "approve": "批准 {{symbol}}",
-    "approveGasToken": "批准 gas 代币",
+    "goBack": "返回",
+    "proceedAnyway": "仍然继续",
 
-    "checkbox1Deposit": "我了解资金抵达 {{rollup}} 大约需要 ~{{mins}} 分钟",
-    "checkbox1Cctp": "我了解资金可在 {{to}} 上领取大约需要 ~{{mins}} 分钟",
-    "checkbox1BridgeSeconds_one": "我了解资金抵达 {{to}} 大约需要 ~{{count}} 秒",
-    "checkbox1BridgeSeconds_other": "我了解资金抵达 {{to}} 大约需要 ~{{count}} 秒",
-    "checkbox1BridgeMinutes_one": "我了解资金抵达 {{to}} 大约需要 ~{{count}} 分钟",
-    "checkbox1BridgeMinutes_other": "我了解资金抵达 {{to}} 大约需要 ~{{count}} 分钟",
-    "checkbox1BridgeHours_one": "我了解资金抵达 {{to}} 大约需要 ~{{count}} 小时",
-    "checkbox1BridgeHours_other": "我了解资金抵达 {{to}} 大约需要 ~{{count}} 小时",
-    "checkbox1BridgeDays_one": "我了解资金抵达 {{to}} 大约需要 ~{{count}} 天",
-    "checkbox1BridgeDays_other": "我了解资金抵达 {{to}} 大约需要 ~{{count}} 天",
-    "opCheckbox1WithdrawalMinutes_one": "我了解在我证明提现后，大约需要 ~{{count}} 分钟才能在 {{base}} 上领取资金",
-    "opCheckbox1WithdrawalMinutes_other": "我了解在我证明提现后，大约需要 ~{{count}} 分钟才能在 {{base}} 上领取资金",
-    "opCheckbox1WithdrawalHours_one": "我了解在我证明提现后，大约需要 ~{{count}} 小时才能在 {{base}} 上领取资金",
-    "opCheckbox1WithdrawalHours_other": "我了解在我证明提现后，大约需要 ~{{count}} 小时才能在 {{base}} 上领取资金",
-    "opCheckbox1WithdrawalDays_one": "我了解在我证明提现后，大约需要 ~{{count}} 天才能在 {{base}} 上领取资金",
-    "opCheckbox1WithdrawalDays_other": "我了解在我证明提现后，大约需要 ~{{count}} 天才能在 {{base}} 上领取资金",
-    "arbCheckbox1WithdrawalMinutes_one": "我了解资金在 {{base}} 上可领取大约需要 ~{{count}} 分钟",
-    "arbCheckbox1WithdrawalMinutes_other": "我了解资金在 {{base}} 上可领取大约需要 ~{{count}} 分钟",
-    "arbCheckbox1WithdrawalHours_one": "我了解资金在 {{base}} 上可领取大约需要 ~{{count}} 小时",
-    "arbCheckbox1WithdrawalHours_other": "我了解资金在 {{base}} 上可领取大约需要 ~{{count}} 小时",
-    "arbCheckbox1WithdrawalDays_one": "我了解资金在 {{base}} 上可领取大约需要 ~{{count}} 天",
-    "arbCheckbox1WithdrawalDays_other": "我了解资金在 {{base}} 上可领取大约需要 ~{{count}} 天",
-    "checkbox2": "我了解，一旦桥接开始，就无法加速或取消",
-    "checkbox3": "我了解网络费用是预估值，并会有所变动",
-    "checkbox4": "我确认我的钱包支持 {{to}}",
+    "noGas": {
+      "youNeedGasOn": "你需要在 {{to}} 上有足够的 Gas",
+      "needHelp": "需要帮助？查看常见问题",
+      "cctp": "跨链 {{symbol}} 需要在 {{to}} 进行额外交易。请充值 {{gas}} 以完成跨链。",
+      "opWithdrawing": "提现需要在 {{to}} 进行 2 笔额外交易。请充值 {{gas}} 以完成提现。",
+      "arbWithdrawing": "提现 {{token}} 需要在 {{to}} 进行额外交易。请充值 {{gas}} 以完成提现。",
+      "depositing": "如果没有足够的 Gas，你将无法在 {{to}} 进行交易。请先充值 {{gas}} 再尝试跨链。"
+    },
 
-    "review": "审阅",
+    "extraTransactions": {
+      "title": "交易次数与等待时间",
+      "checkboxTitle": "我理解并确认以下内容:",
+
+      "cctpDescriptionSeconds_one": "通过 CCTP 跨链需要在 {{to}} 进行额外交易，并大约需要等待 {{count}} 秒。",
+      "cctpDescriptionSeconds_other": "通过 CCTP 跨链需要在 {{to}} 进行额外交易，并大约需要等待 {{count}} 秒。",
+      "cctpDescriptionMinutes_one": "通过 CCTP 跨链需要在 {{to}} 进行额外交易，并大约需要等待 {{count}} 分钟。",
+      "cctpDescriptionMinutes_other": "通过 CCTP 跨链需要在 {{to}} 进行额外交易，并大约需要等待 {{count}} 分钟。",
+      "cctpDescriptionHours_one": "通过 CCTP 跨链需要在 {{to}} 进行额外交易，并大约需要等待 {{count}} 小时。",
+      "cctpDescriptionHours_other": "通过 CCTP 跨链需要在 {{to}} 进行额外交易，并大约需要等待 {{count}} 小时。",
+      "cctpDescriptionDays_one": "通过 CCTP 跨链需要在 {{to}} 进行额外交易，并大约需要等待 {{count}} 天。",
+      "cctpDescriptionDays_other": "通过 CCTP 跨链需要在 {{to}} 进行额外交易，并大约需要等待 {{count}} 天。",
+
+      "checkbox1_one": "我需要在 {{to}} 进行一笔额外交易",
+      "checkbox1_other": "我需要在 {{to}} 进行 2 笔额外交易",
+      "checkbox2": "Gas 价格可能在等待时间和交易期间波动",
+      "checkbox3": "一旦跨链开始，无法加速或取消"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "确保你要跨链到的钱包支持 {{to}}",
+      "description": "在跨链前请检查 {{to}} 是否支持，否则你可能会丢失加密资产。不要跨链到交易所。",
+      "checkboxOwnWallet": "我的钱包支持 {{to}}",
+      "checkboxNotOwnWallet": "我发送的地址支持 {{to}}"
+    },
+
+    "expensiveGas": {
+      "title": "高额 Gas 费用",
+      "description": "这笔跨链交易的 Gas 费用可能高于代币的价值。建议等待 Gas 价格降低，或选择其他跨链方式。"
+    },
+
+    "review": "审核",
     "gasCosts": "Gas 费用",
-    "fees": "费用",
+    "fees": "手续费"
+  },
 
-    "acceptTerms": "接受条款",
-    "agreeToTerms": "在继续之前，请阅读并同意以下条款"
+  "walletsDrawer": {
+    "title": "钱包",
+    "evmDescription": "连接 {{chain}} 或兼容 EVM 的钱包",
+    "svmDescription": "连接兼容 Solana 或 SVM 的钱包"
   },
 
   "tos": {
@@ -252,27 +259,6 @@
     "dedicatedPrivacy": "{{name}} 隐私政策"
   },
 
-  "noGasModal": {
-    "youNeedGasOn": "您需要在 {{to}} 上有足够的 Gas",
-    "needHelp": "需要帮助？查看常见问题",
-    "cctp": "桥接 {{symbol}} 需要在 {{to}} 上进行额外的交易。请在 {{to}} 上充值 {{gas}} 以完成此次桥接。",
-    "opWithdrawing": "取款需要在 {{to}} 上进行 2 次额外交易。请在 {{to}} 上充值 {{gas}} 以完成此次取款。",
-    "arbWithdrawing": "取款 {{token}} 需要在 {{to}} 上进行额外的交易。请在 {{to}} 上充值 {{gas}} 以完成此次取款。",
-    "depositing": "如果 {{to}} 上没有 Gas，您将无法进行任何交易。在尝试桥接之前，请在 {{to}} 上充值 {{gas}}。",
-    "topup": "在 {{to}} 上充值 Gas",
-    "goBack": "返回",
-    "proceedAnyway": "继续进行"
-  },
-
-  "expensiveGasModal": {
-    "title": "网络费用将高于代币价值",
-    "notBestOption": "Superbridge 可能不是该桥接金额的最佳选择。请考虑 <0>这些替代桥接</0>。",
-    "bridgeAmount": "桥接金额",
-    "networkFees": "网络费用",
-    "goBack": "返回",
-    "proceedAnyway": "继续进行"
-  },
-
   "feeModal": {
     "providerFees": "{{provider}} 费用",
     "acrossFeeBreakdownDescription": "支付给 <0>Across</0> 及其流动性提供商和中继者的费用",
@@ -294,15 +280,6 @@
 
   "routeSelectorModal": {
     "title": "选择路线"
-  },
-
-  "across": {
-    "transferTimeTitle": "超快速传输时间",
-    "transferTimeDescription": "根据桥接规模，超快速传输时间可能会有所不同。时间仅为估计值。",
-    "timeTo": "到 {{to}} 的时间",
-    "feeBreakdownTitle": "Across 费用",
-    "feeBreakdownDescription": "支付给 <0>Across</0> 及其流动性提供商和中继者的费用",
-    "acrossFee": "Across 费用"
   },
 
   "header": {

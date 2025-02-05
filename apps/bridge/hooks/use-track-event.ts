@@ -1,5 +1,4 @@
 import { sendGAEvent } from "@next/third-parties/google";
-import posthog from "posthog-js";
 
 import { useMetadata } from "@/hooks/use-metadata";
 
@@ -134,7 +133,9 @@ export const useTrackEvent = () => {
       sendGAEvent("event", args.event, args);
     }
     if (metadata.postHogHost && metadata.postHogKey) {
-      posthog.capture(args.event, { ...args });
+      import("posthog-js").then(({ posthog }) =>
+        posthog.capture(args.event, { ...args })
+      );
     }
   };
 };

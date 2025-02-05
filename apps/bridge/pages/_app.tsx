@@ -1,7 +1,6 @@
 import { AppProps } from "next/app";
 
 import "@/services/i18n";
-import "@/services/sentry";
 
 import "../styles/base.css";
 

@@ -6,6 +6,7 @@ import {
   isForcedWithdrawal,
   isHyperlaneBridge,
   isLzBridge,
+  isOpInteropBridge,
 } from "@/utils/guards";
 
 import { useDeploymentById } from "../deployments/use-deployment-by-id";
@@ -18,6 +19,7 @@ export const useTxDeployment = (tx: Transaction | undefined | null) => {
         isCctpBridge(tx) ||
         isHyperlaneBridge(tx) ||
         isLzBridge(tx) ||
+        isOpInteropBridge(tx) ||
         isCcipBridge(tx)
         ? ""
         : isForcedWithdrawal(tx)

@@ -1,42 +1,69 @@
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useDebounce } from "use-debounce";
-import { isAddress } from "viem";
-import { useAccount } from "wagmi";
 
+import { ChainDto } from "@/codegen/model";
+import * as defaultAddresses from "@/constants/default-addresses";
 import { useConfigState } from "@/state/config";
 import { useHyperlaneState } from "@/state/hyperlane";
 import { useSettingsState } from "@/state/settings";
-import { deadAddress } from "@/utils/tokens/is-eth";
 
-import { bridgeControllerGetBridgeRoutes } from "../../codegen";
+import { bridgeControllerGetBridgeRoutesV2 } from "../../codegen";
 import { useArbitrumDepositGasPrice } from "../arbitrum/use-arbitrum-gas-costs";
+import { useRecipient, useSender } from "../recipient/use-recipient";
 import { useDestinationToken, useSelectedToken } from "../tokens/use-token";
 import { useFromChain, useToChain } from "../use-chain";
 import { useGraffiti } from "../use-graffiti";
 import { useHasSlippageSetting } from "../use-has-slippage-setting";
 import { useHost } from "../use-metadata";
 import { useWeiAmount } from "../use-wei-amount";
+import { useSvmAddress } from "../wallets/use-svm-address";
+
+const useDefaultAddress = (chain: ChainDto | null) => {
+  if (!chain) return "";
+  if (chain.solana) return defaultAddresses.svm;
+  return defaultAddresses.evm;
+};
+
+const useSenderAddress = () => {
+  const sender = useSender();
+  const defaultSender = useDefaultAddress(useFromChain());
+
+  return sender || defaultSender;
+};
+
+const useRecipientAddress = () => {
+  const recipient = useRecipient();
+  const defaultRecipient = useDefaultAddress(useToChain());
+
+  return recipient || defaultRecipient;
+};
 
 export const useBridgeRoutes = () => {
   const from = useFromChain();
   const to = useToChain();
-  const account = useAccount();
+  const solanaAccount = useSvmAddress();
   const host = useHost();
   const router = useRouter();
 
+  const recipient = useRecipientAddress();
+  const sender = useSenderAddress();
+
   const fromToken = useSelectedToken();
   const toToken = useDestinationToken();
-  const recipientAddress = useConfigState.useRecipientAddress();
   const forceViaL1 = useConfigState.useForceViaL1();
   const hyperlaneCustomRoutesId = useHyperlaneState.useCustomRoutesId();
   const hasSlippageSetting = useHasSlippageSetting();
   const slippage = useSettingsState.useSlippage();
-  const arbitrumFromGasPrice = useArbitrumDepositGasPrice(from?.id);
-  const arbitrumToGasPrice = useArbitrumDepositGasPrice(to?.id);
+  const arbitrumFromGasPrice = useArbitrumDepositGasPrice(from);
+  const arbitrumToGasPrice = useArbitrumDepositGasPrice(to);
 
   const fromTokenAddress = fromToken?.address;
   const toTokenAddress = toToken?.address;
+  const fromTokenDecimals = fromToken?.decimals;
+  const toTokenDecimals = toToken?.decimals;
+  const toTokenIsSpl2022 = toToken?.isSpl2022;
+  const fromTokenIsSpl2022 = fromToken?.isSpl2022;
   const graffiti = useGraffiti();
 
   const [weiAmount] = useDebounce(useWeiAmount(), 300);
@@ -49,12 +76,17 @@ export const useBridgeRoutes = () => {
       to?.id.toString() ?? "",
       fromTokenAddress ?? "",
       toTokenAddress ?? "",
+      fromTokenDecimals,
+      toTokenDecimals,
+      fromTokenIsSpl2022,
+      toTokenIsSpl2022,
+      recipient,
+      sender,
       arbitrumFromGasPrice.toString(),
       arbitrumToGasPrice.toString(),
-      recipientAddress || deadAddress,
-      account.address ?? deadAddress,
       graffiti,
       forceViaL1,
+      solanaAccount,
       host,
       hyperlaneCustomRoutesId,
       router.query.hyperlaneWarpRoutes,
@@ -67,7 +99,7 @@ export const useBridgeRoutes = () => {
       fromToken?.sky?.bridge,
     ],
     queryFn: () => {
-      return bridgeControllerGetBridgeRoutes({
+      return bridgeControllerGetBridgeRoutesV2({
         host,
         hyperlaneCustomRoutesId:
           hyperlaneCustomRoutesId ||
@@ -77,11 +109,15 @@ export const useBridgeRoutes = () => {
         toChainId: to?.id.toString() ?? "",
         fromTokenAddress: fromTokenAddress ?? "",
         toTokenAddress: toTokenAddress ?? "",
+        fromTokenDecimals,
+        toTokenDecimals,
+        fromTokenIsSpl2022,
+        toTokenIsSpl2022,
         fromGasPrice: arbitrumFromGasPrice.toString(),
         toGasPrice: arbitrumToGasPrice.toString(),
         graffiti,
-        recipient: recipientAddress || deadAddress,
-        sender: account.address ?? deadAddress,
+        recipient,
+        sender,
         slippage: hasSlippageSetting ? slippage : undefined,
         forceViaL1,
 
@@ -114,15 +150,18 @@ export const useBridgeRoutes = () => {
                 toAdapter: toToken.lz.adapter,
               }
             : undefined,
+        lzV2:
+          fromToken?.lzV2 && toToken?.lzV2
+            ? {
+                from: fromToken.lzV2,
+                to: toToken.lzV2,
+              }
+            : undefined,
       });
     },
     enabled:
-      !!weiAmount &&
-      !!from &&
-      !!to &&
-      !!fromTokenAddress &&
-      !!toTokenAddress &&
-      (recipientAddress ? isAddress(recipientAddress) : true),
+      !!weiAmount && !!from && !!to && !!fromTokenAddress && !!toTokenAddress,
+    placeholderData: (previousData) => previousData,
   });
 
   return {

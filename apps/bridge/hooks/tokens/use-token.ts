@@ -1,6 +1,5 @@
-import { Address, isAddressEqual } from "viem";
-
 import { useConfigState } from "@/state/config";
+import { isAddressEqual } from "@/utils/is-address-equal";
 import { isEth } from "@/utils/tokens/is-eth";
 
 import { useFromChain, useToChain } from "../use-chain";
@@ -25,8 +24,10 @@ export const useMultichainToken = () => {
           x[defaultRoute.fromChainId] &&
           x[defaultRoute.toChainId] &&
           isAddressEqual(
-            x[defaultRoute.fromChainId]!.address as Address,
-            defaultRoute.tokenAddress as Address
+            from,
+            x[defaultRoute.fromChainId]!.address,
+            from,
+            defaultRoute.tokenAddress
           )
       );
       if (t) return t;
@@ -54,8 +55,8 @@ export const useMultichainToken = () => {
       selectedTo &&
       potentialFrom &&
       potentialTo &&
-      isAddressEqual(potentialFrom as Address, selectedFrom as Address) &&
-      isAddressEqual(potentialTo as Address, selectedTo as Address)
+      isAddressEqual(from, potentialFrom, from, selectedFrom) &&
+      isAddressEqual(to, potentialTo, to, selectedTo)
     ) {
       return x;
     }
@@ -78,7 +79,7 @@ export const useMultichainToken = () => {
       potentialFrom &&
       selectedTo &&
       potentialTo &&
-      isAddressEqual(potentialFrom as Address, selectedFrom as Address)
+      isAddressEqual(from, potentialFrom, from, selectedFrom)
     ) {
       return x;
     }

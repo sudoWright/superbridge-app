@@ -14,4 +14,5 @@ export const OptimismTransactionType = {
   withdrawal: 'withdrawal',
   deposit: 'deposit',
   'forced-withdrawal': 'forced-withdrawal',
+  interop: 'interop',
 } as const;

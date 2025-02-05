@@ -1,5 +1,4 @@
 import { createSelectorHooks } from "auto-zustand-selectors-hook";
-import { Address } from "viem";
 import { create } from "zustand";
 
 import { RouteProvider } from "@/codegen/model";
@@ -8,9 +7,6 @@ import { MultiChainToken } from "@/types/token";
 interface ConfigState {
   fiatOnramp: boolean;
   setFiatOnramp: (x: boolean) => void;
-
-  displayConfirmationModal: boolean;
-  setDisplayConfirmationModal: (x: boolean) => void;
 
   forceViaL1: boolean;
   toggleForceViaL1: () => void;
@@ -26,10 +22,8 @@ interface ConfigState {
   rawAmount: string;
   setRawAmount: (raw: string) => void;
 
-  recipientName: string;
-  recipientAddress: Address | "";
-  setRecipientName: (r: string) => void;
-  setRecipientAddress: (r: Address | "") => void;
+  recipientAddress: string;
+  setRecipientAddress: (r: string) => void;
 
   displayTransactions: boolean;
   setDisplayTransactions: (b: boolean) => void;
@@ -45,6 +39,9 @@ interface ConfigState {
 
   routeId: RouteProvider | null;
   setRouteId: (n: RouteProvider | null) => void;
+
+  walletDrawer: boolean;
+  setWalletDrawer: (b: boolean) => void;
 }
 
 const ConfigState = create<ConfigState>()((set, get) => ({
@@ -65,17 +62,11 @@ const ConfigState = create<ConfigState>()((set, get) => ({
   rawAmount: "",
   setRawAmount: (rawAmount) => set({ rawAmount }),
 
-  recipientName: "",
   recipientAddress: "",
-  setRecipientName: (recipientName) => set({ recipientName }),
   setRecipientAddress: (recipientAddress) => set({ recipientAddress }),
 
   displayTransactions: false,
   setDisplayTransactions: (displayTransactions) => set({ displayTransactions }),
-
-  displayConfirmationModal: false,
-  setDisplayConfirmationModal: (displayConfirmationModal) =>
-    set({ displayConfirmationModal }),
 
   displayTokenNetworkSelector: false,
   setDisplayTokenNetworkSelector: (displayTokenNetworkSelector) =>
@@ -91,6 +82,9 @@ const ConfigState = create<ConfigState>()((set, get) => ({
 
   routeId: null,
   setRouteId: (routeId) => set({ routeId }),
+
+  walletDrawer: false,
+  setWalletDrawer: (walletDrawer) => set({ walletDrawer }),
 }));
 
 export const useConfigState = createSelectorHooks(ConfigState);

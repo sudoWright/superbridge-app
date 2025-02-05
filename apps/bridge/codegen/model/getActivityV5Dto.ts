@@ -18,5 +18,6 @@ export interface GetActivityV5Dto {
   evmAddress?: string;
   hyperlane?: GetHyperlaneActivityDto;
   lz?: GetLzActivityDto;
+  opInteropDomains?: string[];
   svmAddress?: string;
 }

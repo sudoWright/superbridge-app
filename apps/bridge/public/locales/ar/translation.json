@@ -2,6 +2,8 @@
   "reviewBridge": "مراجعة الجسر",
   "bridging": "جاري الجسر",
   "connectWallet": "اتصل بالمحفظة",
+  "connectChainWallet": "اتصل بمحفظة {{chain}}",
+  "orAddChainRecipient": "أو أضف عنوان مستلم {{to}}",
   "switchToApprove": "تبديل",
   "approve": "موافقة",
   "insufficientFunds": "الأموال غير كافية",
@@ -37,9 +39,12 @@
   "support": "الدعم",
   "ok": "حسنًا",
 
-  "general": {
-    "needHelp": "تحتاج مساعدة؟ عرض الأسئلة الشائعة"
-  },
+"general": {
+  "needHelp": "هل تحتاج إلى مساعدة؟ عرض الأسئلة الشائعة",
+  "learnMore": "تعلم المزيد",
+  "bridgeAmount": "مبلغ الجسر",
+  "fee": "الرسوم"
+},
 
   "settings": {
     "settings": "الإعدادات",
@@ -142,6 +147,9 @@
     "mint": "سك",
     "get": "احصل على",
     "continue": "متابعة",
+    "connect": "اتصل",
+    "completeCheck": "أكمل الفحص",
+    "completeChecks": "أكمل الفحوصات",
     "approve": "موافقة",
     "approved": "تمت الموافقة",
     "approving": "جاري الموافقة",
@@ -173,59 +181,58 @@
   },
 
   "confirmationModal": {
-    "startBridgeOn": "ابدأ على {{from}}",
-    "forceStartBridgeOn": "ابدأ بالقوة على {{from}}",
-    "bridgeFrom": "جسر من {{from}}",
-    "proveOn": "أثبت على {{to}}",
-    "getOn": "احصل على {{to}}",
-    "getAmountOn": "احصل على {{formatted}} على {{to}}",
-    "waitSeconds_one": "انتظر ~{{count}} ثانية",
-    "waitSeconds_other": "انتظر ~{{count}} ثواني",
-    "waitMinutes_one": "انتظر ~{{count}} دقيقة",
-    "waitMinutes_other": "انتظر ~{{count}} دقائق",
-    "waitHours_one": "انتظر ~{{count}} ساعة",
-    "waitHours_other": "انتظر ~{{count}} ساعات",
-    "waitDays_one": "انتظر ~{{count}} يوم",
-    "waitDays_other": "انتظر ~{{count}} أيام",
-    "prove": "أثبت على {{base}}",
-    "finalize": "اطلب على {{to}}",
-    "receiveAmountOnChain": "استلم {{receiveAmount}} {{receiveSymbol}} على {{to}}",
-    "receiveAmount": "استلم {{formatted}}",
-    "approve": "الموافقة على {{symbol}}",
-    "approveGasToken": "الموافقة على رمز الغاز",
+    "goBack": "العودة",
+    "proceedAnyway": "المتابعة على أي حال",
 
-    "checkbox1Deposit": "أفهم أن وصول أموالي إلى {{rollup}} سيستغرق حوالي ~{{mins}} دقيقة",
-    "checkbox1Cctp": "أفهم أنه سيستغرق حوالي ~{{mins}} دقيقة حتى تتم المطالبة بأموالي على {{to}}",
-    "checkbox1BridgeSeconds_one": "أفهم أنه سيستغرق حوالي ~{{count}} ثانية حتى تصل أموالي إلى {{to}}",
-    "checkbox1BridgeSeconds_other": "أفهم أنه سيستغرق حوالي ~{{count}} ثواني حتى تصل أموالي إلى {{to}}",
-    "checkbox1BridgeMinutes_one": "أفهم أنه سيستغرق حوالي ~{{count}} دقيقة حتى تصل أموالي إلى {{to}}",
-    "checkbox1BridgeMinutes_other": "أفهم أنه سيستغرق حوالي ~{{count}} دقائق حتى تصل أموالي إلى {{to}}",
-    "checkbox1BridgeHours_one": "أفهم أنه سيستغرق حوالي ~{{count}} ساعة حتى تصل أموالي إلى {{to}}",
-    "checkbox1BridgeHours_other": "أفهم أنه سيستغرق حوالي ~{{count}} ساعات حتى تصل أموالي إلى {{to}}",
-    "checkbox1BridgeDays_one": "أفهم أنه سيستغرق حوالي ~{{count}} يوم حتى تصل أموالي إلى {{to}}",
-    "checkbox1BridgeDays_other": "أفهم أنه سيستغرق حوالي ~{{count}} أيام حتى تصل أموالي إلى {{to}}",
-    "opCheckbox1WithdrawalMinutes_one": "أفهم أنه سيستغرق حوالي ~{{count}} دقيقة حتى يمكنني المطالبة بأموالي على {{base}} بعد إثبات عملية السحب",
-    "opCheckbox1WithdrawalMinutes_other": "أفهم أنه سيستغرق حوالي ~{{count}} دقائق حتى يمكنني المطالبة بأموالي على {{base}} بعد إثبات عملية السحب",
-    "opCheckbox1WithdrawalHours_one": "أفهم أنه سيستغرق حوالي ~{{count}} ساعة حتى يمكنني المطالبة بأموالي على {{base}} بعد إثبات عملية السحب",
-    "opCheckbox1WithdrawalHours_other": "أفهم أنه سيستغرق حوالي ~{{count}} ساعات حتى يمكنني المطالبة بأموالي على {{base}} بعد إثبات عملية السحب",
-    "opCheckbox1WithdrawalDays_one": "أفهم أنه سيستغرق حوالي ~{{count}} يوم حتى يمكنني المطالبة بأموالي على {{base}} بعد إثبات عملية السحب",
-    "opCheckbox1WithdrawalDays_other": "أفهم أنه سيستغرق حوالي ~{{count}} أيام حتى يمكنني المطالبة بأموالي على {{base}} بعد إثبات عملية السحب",
-    "arbCheckbox1WithdrawalMinutes_one": "أفهم أنه سيستغرق حوالي ~{{count}} دقيقة حتى يمكنني المطالبة بأموالي على {{base}}",
-    "arbCheckbox1WithdrawalMinutes_other": "أفهم أنه سيستغرق حوالي ~{{count}} دقائق حتى يمكنني المطالبة بأموالي على {{base}}",
-    "arbCheckbox1WithdrawalHours_one": "أفهم أنه سيستغرق حوالي ~{{count}} ساعة حتى يمكنني المطالبة بأموالي على {{base}}",
-    "arbCheckbox1WithdrawalHours_other": "أفهم أنه سيستغرق حوالي ~{{count}} ساعات حتى يمكنني المطالبة بأموالي على {{base}}",
-    "arbCheckbox1WithdrawalDays_one": "أفهم أنه سيستغرق حوالي ~{{count}} يوم حتى يمكنني المطالبة بأموالي على {{base}}",
-    "arbCheckbox1WithdrawalDays_other": "أفهم أنه سيستغرق حوالي ~{{count}} أيام حتى يمكنني المطالبة بأموالي على {{base}}",
-    "checkbox2": "أفهم أنه بمجرد بدء الجسر لا يمكن تسريعه أو إلغاؤه",
-    "checkbox3": "أفهم أن رسوم الشبكة تقديرية ويمكن أن تتغير",
-    "checkbox4": "أؤكد أن محفظتي تدعم {{to}}",
+    "noGas": {
+      "youNeedGasOn": "تحتاج إلى غاز على {{to}}",
+      "needHelp": "هل تحتاج إلى مساعدة؟ عرض الأسئلة الشائعة",
+      "cctp": "يتطلب الجسر عبر CCTP معاملة إضافية على {{to}}. يرجى تعبئة {{gas}} على {{to}} لإكمال هذا الجسر.",
+      "opWithdrawing": "يتطلب السحب عبر الجسر معاملتين إضافيتين على {{to}}. يرجى تعبئة {{gas}} على {{to}} لإكمال هذا السحب.",
+      "arbWithdrawing": "يتطلب سحب {{token}} معاملة إضافية على {{to}}. يرجى تعبئة {{gas}} على {{to}} لإكمال هذا السحب.",
+      "depositing": "بدون الغاز على {{to}}، لن تتمكن من تنفيذ أي معاملات. يرجى تعبئة {{gas}} على {{to}} قبل محاولة الجسر."
+    },
+
+    "extraTransactions": {
+      "title": "المعاملات وأوقات الانتظار",
+      "checkboxTitle": "أفهم وأقر بما يلي:",
+      
+      "cctpDescriptionSeconds_one": "يتطلب الجسر عبر CCTP معاملة إضافية على {{to}} وزمن انتظار ~{{count}} ثانية.",
+      "cctpDescriptionSeconds_other": "يتطلب الجسر عبر CCTP معاملة إضافية على {{to}} وزمن انتظار ~{{count}} ثوانٍ.",
+      "cctpDescriptionMinutes_one": "يتطلب الجسر عبر CCTP معاملة إضافية على {{to}} وزمن انتظار ~{{count}} دقيقة.",
+      "cctpDescriptionMinutes_other": "يتطلب الجسر عبر CCTP معاملة إضافية على {{to}} وزمن انتظار ~{{count}} دقائق.",
+      "cctpDescriptionHours_one": "يتطلب الجسر عبر CCTP معاملة إضافية على {{to}} وزمن انتظار ~{{count}} ساعة.",
+      "cctpDescriptionHours_other": "يتطلب الجسر عبر CCTP معاملة إضافية على {{to}} وزمن انتظار ~{{count}} ساعات.",
+      "cctpDescriptionDays_one": "يتطلب الجسر عبر CCTP معاملة إضافية على {{to}} وزمن انتظار ~{{count}} يوم.",
+      "cctpDescriptionDays_other": "يتطلب الجسر عبر CCTP معاملة إضافية على {{to}} وزمن انتظار ~{{count}} أيام.",
+
+      "checkbox1_one": "يجب أن أكمل معاملة إضافية على {{to}}",
+      "checkbox1_other": "يجب أن أكمل معاملتين إضافيتين على {{to}}",
+      "checkbox2": "قد تتغير أسعار الغاز بشكل كبير بين أوقات الانتظار والمعاملات",
+      "checkbox3": "لا يمكن تسريع الجسر أو إلغاؤه بمجرد بدئه"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "تأكد من أن المحفظة التي ترسل إليها تدعم {{to}}",
+      "description": "تحقق من دعم {{to}} قبل تنفيذ الجسر وإلا قد تفقد أصولك. لا تقم بالجسر إلى منصة تداول.",
+      "checkboxOwnWallet": "محفظتي تدعم {{to}}",
+      "checkboxNotOwnWallet": "العنوان الذي أرسل إليه يدعم {{to}}"
+    },
+
+    "expensiveGas": {
+      "title": "جسر مكلف",
+      "description": "من المحتمل أن يكلف هذا الجسر أكثر من قيمة العملة المشفرة التي يتم جسرها. ضع في اعتبارك الانتظار حتى تصبح رسوم الغاز أرخص أو اختر طريقًا آخر."
+    },
 
     "review": "مراجعة",
     "gasCosts": "تكاليف الغاز",
-    "fees": "الرسوم",
+    "fees": "الرسوم"
+  },
 
-    "acceptTerms": "قبول الشروط",
-    "agreeToTerms": "يرجى قراءة الشروط التالية والموافقة عليها قبل المتابعة"
+  "walletsDrawer": {
+    "title": "المحافظ",
+    "evmDescription": "اتصل بمحفظة {{chain}} أو محفظة متوافقة مع EVM",
+    "svmDescription": "اتصل بمحفظة Solana أو محفظة متوافقة مع SVM"
   },
 
   "tos": {
@@ -252,27 +259,6 @@
     "dedicatedPrivacy": "سياسة خصوصية {{name}}"
   },
 
-  "noGasModal": {
-    "youNeedGasOn": "أنت بحاجة إلى غاز على {{to}}",
-    "needHelp": "تحتاج مساعدة؟ عرض الأسئلة الشائعة",
-    "cctp": "يتطلب الجسر {{symbol}} معاملة إضافية على {{to}}. يرجى تعبئة {{gas}} على {{to}} لإكمال هذا الجسر.",
-    "opWithdrawing": "يتطلب السحب معاملة إضافية على {{to}}. يرجى تعبئة {{gas}} على {{to}} لإكمال هذا السحب.",
-    "arbWithdrawing": "يتطلب سحب {{token}} معاملة إضافية على {{to}}. يرجى تعبئة {{gas}} على {{to}} لإكمال هذا السحب.",
-    "depositing": "بدون غاز على {{to}} لن تتمكن من إجراء أي معاملات. يرجى تعبئة {{gas}} على {{to}} قبل محاولة هذا الجسر.",
-    "topup": "تعبئة غاز على {{to}}",
-    "goBack": "ارجع",
-    "proceedAnyway": "المتابعة على أي حال"
-  },
-
-  "expensiveGasModal": {
-    "title": "رسوم الشبكة ستكون أعلى من قيمة التوكن",
-    "notBestOption": "قد لا يكون Superbridge هو الخيار الأفضل لهذا المبلغ من الجسر. يرجى النظر في <0>الجسور البديلة</0>.",
-    "bridgeAmount": "مبلغ الجسر",
-    "networkFees": "رسوم الشبكة",
-    "goBack": "ارجع",
-    "proceedAnyway": "المتابعة على أي حال"
-  },
-
   "feeModal": {
     "providerFees": "رسوم {{provider}}",
     "acrossFeeBreakdownDescription": "الرسوم المدفوعة إلى <0>Across</0> ومزودي السيولة والمرسلين الخاصين بهم",
@@ -294,15 +280,6 @@
 
   "routeSelectorModal": {
     "title": "اختر مسارًا"
-  },
-
-  "across": {
-    "transferTimeTitle": "وقت التحويل السريع جدًا",
-    "transferTimeDescription": "اعتمادًا على حجم الجسر، يمكن أن يختلف وقت التحويل السريع جدًا. الأوقات تقديرية فقط.",
-    "timeTo": "الوقت إلى {{to}}",
-    "feeBreakdownTitle": "رسوم Across",
-    "feeBreakdownDescription": "الرسوم المدفوعة إلى <0>Across</0> ومزودي السيولة والمرسلين الخاصين بهم",
-    "acrossFee": "رسوم Across"
   },
 
   "header": {

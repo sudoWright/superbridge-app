@@ -12,6 +12,7 @@ import { useAcrossProgressRows } from "./across";
 import { useCcipProgressRows } from "./ccip";
 import { useHyperlaneProgressRows } from "./hyperlane";
 import { useLzProgressRows } from "./lz";
+import { useOpInteropProgressRows } from "./op-interop";
 
 export const useProgressRows = (tx: Transaction | null) => {
   const deployment = useTxDeployment(tx);
@@ -32,6 +33,7 @@ export const useProgressRows = (tx: Transaction | null) => {
   const hyperlaneProgressRows = useHyperlaneProgressRows(tx);
   const lzProgressRows = useLzProgressRows(tx);
   const ccipProgressRows = useCcipProgressRows(tx);
+  const opInteropProgressRows = useOpInteropProgressRows(tx);
 
   return (
     arbitrumDeposit ||
@@ -43,6 +45,7 @@ export const useProgressRows = (tx: Transaction | null) => {
     across ||
     hyperlaneProgressRows ||
     lzProgressRows ||
-    ccipProgressRows
+    ccipProgressRows ||
+    opInteropProgressRows
   );
 };

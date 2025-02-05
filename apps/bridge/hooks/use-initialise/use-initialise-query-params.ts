@@ -11,7 +11,7 @@ import { useFromChain, useToChain } from "../use-chain";
 
 /**
  * // legacy & new
- * ?recipient - handled in useInitialiseRecipient
+ * ?recipient - handled here
  * ?amount - handled here
  *
  * // legacy
@@ -29,6 +29,7 @@ export const useInitialiseQueryParams = () => {
 
   const setToken = useConfigState.useSetToken();
   const setRawAmount = useConfigState.useSetRawAmount();
+  const setRecipientAddress = useConfigState.useSetRecipientAddress();
   const deployment = useDeployment();
   const from = useFromChain();
   const to = useToChain();
@@ -42,6 +43,11 @@ export const useInitialiseQueryParams = () => {
     const amount = router.query.amount as string | undefined;
     if (amount && parseFloat(amount)) {
       setRawAmount(amount);
+    }
+
+    const recipient = router.query.recipient as string | undefined;
+    if (recipient) {
+      setRecipientAddress(recipient);
     }
 
     const [deploymentTokenUndefined, tokenUndefined]: (string | undefined)[] =

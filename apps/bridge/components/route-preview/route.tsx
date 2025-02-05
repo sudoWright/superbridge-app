@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { useTranslation } from "react-i18next";
 
 import {
   RouteProvider,
@@ -13,8 +14,8 @@ import {
   useSelectedToken,
 } from "@/hooks/tokens/use-token";
 import { useToChain } from "@/hooks/use-chain";
-import { useGetFormattedAmount } from "@/hooks/use-get-formatted-amount";
 import { useModal } from "@/hooks/use-modal";
+import { useReceiveAmountForRoute } from "@/hooks/use-receive-amount";
 import { useApproxTotalBridgeTimeTextForRoute } from "@/hooks/use-transfer-time";
 import { isRouteTransactionStep } from "@/utils/guards";
 
@@ -40,14 +41,17 @@ export const Route = ({
   onRoutesClick?: () => void;
   allowDetailClicks?: boolean;
 }) => {
+  const { t } = useTranslation();
   const selectedToken = useSelectedToken();
   const token = useDestinationToken();
   const to = useToChain();
-  const getFormattedAmount = useGetFormattedAmount(token);
   const feeBreakdownModal = useModal("FeeBreakdown");
   const gasInfoModal = useModal("GasInfo");
 
-  const receive = getFormattedAmount(quote.receive);
+  const receive = useReceiveAmountForRoute({
+    id: provider,
+    result: quote,
+  });
 
   const gasEstimate = useBridgeGasEstimateForRoute({
     id: provider,
@@ -76,7 +80,7 @@ export const Route = ({
     <div className="flex flex-col gap-2">
       <div className="flex justify-between items-center gap-1">
         <h3 className="text-xs font-heading leading-none">
-          Get on {to?.name}{" "}
+          {t("confirmationModal.getOn", { to: to?.name })}
         </h3>
         {allowDetailClicks && onRoutesClick ? (
           <button
@@ -126,11 +130,11 @@ export const Route = ({
         </div>
         <div className="flex flex-col gap-1">
           <span className="text-2xl leading-none">
-            {receive.token.formatted}
+            {receive.data?.token.formatted}
           </span>
-          {receive.fiat && (
+          {receive.data?.fiat && (
             <span className="text-xs leading-none text-muted-foreground">
-              {receive.fiat.formatted}
+              {receive.data.fiat.formatted}
             </span>
           )}
         </div>
@@ -163,7 +167,7 @@ export const Route = ({
             <span className="text-xs leading-none text-muted-foreground group-hover:text-foreground">
               {fees.data?.totals.fiatFormatted ??
                 fees.data?.totals.tokenFormatted}{" "}
-              Fee
+              {t("general.fee")}
             </span>
           )}
         </div>

@@ -9,6 +9,7 @@ const names = {
   [RouteProvider.OptimismDeposit]: "Native Bridge",
   [RouteProvider.OptimismWithdrawal]: "Native Bridge",
   [RouteProvider.OptimismForcedWithdrawal]: "Native Bridge",
+  [RouteProvider.OptimismInterop]: "Native Bridge",
   [RouteProvider.Hyperlane]: "Hyperlane",
   [RouteProvider.Lz]: "LayerZero",
   [RouteProvider.Ccip]: "CCIP",

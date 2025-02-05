@@ -2,6 +2,8 @@
   "reviewBridge": "Przegląd mostu",
   "bridging": "Mostkowanie",
   "connectWallet": "Podłącz portfel",
+  "connectChainWallet": "Połącz portfel {{chain}}",
+  "orAddChainRecipient": "Lub dodaj adres odbiorcy {{to}}",
   "switchToApprove": "Przełącz",
   "approve": "Zatwierdź",
   "insufficientFunds": "Niewystarczające środki",
@@ -38,7 +40,10 @@
   "ok": "OK",
 
   "general": {
-    "needHelp": "Potrzebujesz pomocy? Sprawdź FAQ"
+    "needHelp": "Potrzebujesz pomocy? Zobacz FAQ",
+    "learnMore": "Dowiedz się więcej",
+    "bridgeAmount": "Kwota mostu",
+    "fee": "opłata"
   },
 
   "settings": {
@@ -142,6 +147,9 @@
     "mint": "Wybicie monet",
     "get": "Uzyskaj",
     "continue": "Kontynuuj",
+    "connect": "Połącz",
+    "completeCheck": "Zakończ sprawdzanie",
+    "completeChecks": "Zakończ wszystkie sprawdzenia",
     "approve": "Zatwierdź",
     "approved": "Zatwierdzono",
     "approving": "Zatwierdzanie",
@@ -173,59 +181,58 @@
   },
 
   "confirmationModal": {
-    "startBridgeOn": "Rozpocznij na {{from}}",
-    "forceStartBridgeOn": "Wymuś rozpoczęcie na {{from}}",
-    "bridgeFrom": "Most z {{from}}",
-    "proveOn": "Udowodnij na {{to}}",
-    "getOn": "Odbierz na {{to}}",
-    "getAmountOn": "Odbierz {{formatted}} na {{to}}",
-    "waitSeconds_one": "Poczekaj ~{{count}} sekundę",
-    "waitSeconds_other": "Poczekaj ~{{count}} sekund",
-    "waitMinutes_one": "Poczekaj ~{{count}} minutę",
-    "waitMinutes_other": "Poczekaj ~{{count}} minut",
-    "waitHours_one": "Poczekaj ~{{count}} godzinę",
-    "waitHours_other": "Poczekaj ~{{count}} godzin",
-    "waitDays_one": "Poczekaj ~{{count}} dzień",
-    "waitDays_other": "Poczekaj ~{{count}} dni",
-    "prove": "Udowodnij na {{base}}",
-    "finalize": "Zgłoś na {{to}}",
-    "receiveAmountOnChain": "Odbierz {{receiveAmount}} {{receiveSymbol}} na {{to}}",
-    "receiveAmount": "Odbierz {{formatted}}",
-    "approve": "Zatwierdź {{symbol}}",
-    "approveGasToken": "Zatwierdź token gas",
+    "goBack": "Wróć",
+    "proceedAnyway": "Kontynuuj mimo wszystko",
 
-    "checkbox1Deposit": "Rozumiem, że zajmie to około ~{{mins}} minut, aby moje środki dotarły do {{rollup}}",
-    "checkbox1Cctp": "Rozumiem, że zajmie to około ~{{mins}} minut, zanim będę mógł odebrać środki na {{to}}",
-    "checkbox1BridgeSeconds_one": "Rozumiem, że zajmie to około ~{{count}} sekundę, aby moje środki dotarły do {{to}}",
-    "checkbox1BridgeSeconds_other": "Rozumiem, że zajmie to około ~{{count}} sekund, aby moje środki dotarły do {{to}}",
-    "checkbox1BridgeMinutes_one": "Rozumiem, że zajmie to około ~{{count}} minutę, aby moje środki dotarły do {{to}}",
-    "checkbox1BridgeMinutes_other": "Rozumiem, że zajmie to około ~{{count}} minut, aby moje środki dotarły do {{to}}",
-    "checkbox1BridgeHours_one": "Rozumiem, że zajmie to około ~{{count}} godzinę, aby moje środki dotarły do {{to}}",
-    "checkbox1BridgeHours_other": "Rozumiem, że zajmie to około ~{{count}} godzin, aby moje środki dotarły do {{to}}",
-    "checkbox1BridgeDays_one": "Rozumiem, że zajmie to około ~{{count}} dzień, aby moje środki dotarły do {{to}}",
-    "checkbox1BridgeDays_other": "Rozumiem, że zajmie to około ~{{count}} dni, aby moje środki dotarły do {{to}}",
-    "opCheckbox1WithdrawalMinutes_one": "Rozumiem, że po udowodnieniu wypłaty zajmie to około ~{{count}} minutę, aby moje środki były możliwe do odebrania na {{base}}",
-    "opCheckbox1WithdrawalMinutes_other": "Rozumiem, że po udowodnieniu wypłaty zajmie to około ~{{count}} minut, aby moje środki były możliwe do odebrania na {{base}}",
-    "opCheckbox1WithdrawalHours_one": "Rozumiem, że po udowodnieniu wypłaty zajmie to około ~{{count}} godzinę, aby moje środki były możliwe do odebrania na {{base}}",
-    "opCheckbox1WithdrawalHours_other": "Rozumiem, że po udowodnieniu wypłaty zajmie to około ~{{count}} godzin, aby moje środki były możliwe do odebrania na {{base}}",
-    "opCheckbox1WithdrawalDays_one": "Rozumiem, że po udowodnieniu wypłaty zajmie to około ~{{count}} dzień, aby moje środki były możliwe do odebrania na {{base}}",
-    "opCheckbox1WithdrawalDays_other": "Rozumiem, że po udowodnieniu wypłaty zajmie to około ~{{count}} dni, aby moje środki były możliwe do odebrania na {{base}}",
-    "arbCheckbox1WithdrawalMinutes_one": "Rozumiem, że zajmie to około ~{{count}} minutę, aby moje środki były możliwe do odebrania na {{base}}",
-    "arbCheckbox1WithdrawalMinutes_other": "Rozumiem, że zajmie to około ~{{count}} minut, aby moje środki były możliwe do odebrania na {{base}}",
-    "arbCheckbox1WithdrawalHours_one": "Rozumiem, że zajmie to około ~{{count}} godzinę, aby moje środki były możliwe do odebrania na {{base}}",
-    "arbCheckbox1WithdrawalHours_other": "Rozumiem, że zajmie to około ~{{count}} godzin, aby moje środki były możliwe do odebrania na {{base}}",
-    "arbCheckbox1WithdrawalDays_one": "Rozumiem, że zajmie to około ~{{count}} dzień, aby moje środki były możliwe do odebrania na {{base}}",
-    "arbCheckbox1WithdrawalDays_other": "Rozumiem, że zajmie to około ~{{count}} dni, aby moje środki były możliwe do odebrania na {{base}}",
-    "checkbox2": "Rozumiem, że po zainicjowaniu mostkowania nie można go przyspieszyć ani anulować",
-    "checkbox3": "Rozumiem, że opłaty sieciowe są przybliżone i mogą się zmieniać",
-    "checkbox4": "Potwierdzam, że mój portfel obsługuje {{to}}",
+    "noGas": {
+      "youNeedGasOn": "Potrzebujesz gazu na {{to}}",
+      "needHelp": "Potrzebujesz pomocy? Zobacz FAQ",
+      "cctp": "Mostkowanie {{symbol}} wymaga dodatkowej transakcji na {{to}}. Uzupełnij {{gas}}, aby zakończyć mostkowanie.",
+      "opWithdrawing": "Wypłata wymaga 2 dodatkowych transakcji na {{to}}. Uzupełnij {{gas}}, aby zakończyć wypłatę.",
+      "arbWithdrawing": "Wypłata {{token}} wymaga dodatkowej transakcji na {{to}}. Uzupełnij {{gas}}, aby zakończyć wypłatę.",
+      "depositing": "Bez gazu na {{to}} nie możesz wykonać żadnej transakcji. Uzupełnij {{gas}} przed próbą mostkowania."
+    },
+
+    "extraTransactions": {
+      "title": "Transakcje i czas oczekiwania",
+      "checkboxTitle": "Rozumiem i akceptuję następujące:",
+
+      "cctpDescriptionSeconds_one": "Mostkowanie przez CCTP wymaga dodatkowej transakcji na {{to}} i czasu oczekiwania około {{count}} sekundy.",
+      "cctpDescriptionSeconds_other": "Mostkowanie przez CCTP wymaga dodatkowej transakcji na {{to}} i czasu oczekiwania około {{count}} sekund.",
+      "cctpDescriptionMinutes_one": "Mostkowanie przez CCTP wymaga dodatkowej transakcji na {{to}} i czasu oczekiwania około {{count}} minuty.",
+      "cctpDescriptionMinutes_other": "Mostkowanie przez CCTP wymaga dodatkowej transakcji na {{to}} i czasu oczekiwania około {{count}} minut.",
+      "cctpDescriptionHours_one": "Mostkowanie przez CCTP wymaga dodatkowej transakcji na {{to}} i czasu oczekiwania około {{count}} godziny.",
+      "cctpDescriptionHours_other": "Mostkowanie przez CCTP wymaga dodatkowej transakcji na {{to}} i czasu oczekiwania około {{count}} godzin.",
+      "cctpDescriptionDays_one": "Mostkowanie przez CCTP wymaga dodatkowej transakcji na {{to}} i czasu oczekiwania około {{count}} dnia.",
+      "cctpDescriptionDays_other": "Mostkowanie przez CCTP wymaga dodatkowej transakcji na {{to}} i czasu oczekiwania około {{count}} dni.",
+
+      "checkbox1_one": "Muszę wykonać dodatkową transakcję na {{to}}",
+      "checkbox1_other": "Muszę wykonać 2 dodatkowe transakcje na {{to}}",
+      "checkbox2": "Ceny gazu mogą się znacznie zmieniać między czasem oczekiwania a transakcjami",
+      "checkbox3": "Po rozpoczęciu mostkowania nie można go przyspieszyć ani anulować"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "Upewnij się, że portfel docelowy obsługuje {{to}}",
+      "description": "Sprawdź obsługę {{to}} przed mostkowaniem, w przeciwnym razie możesz stracić swoje środki. Nie mostkuj na giełdę.",
+      "checkboxOwnWallet": "Mój portfel obsługuje {{to}}",
+      "checkboxNotOwnWallet": "Adres, na który wysyłam, obsługuje {{to}}"
+    },
+
+    "expensiveGas": {
+      "title": "Drogi most",
+      "description": "Mostkowanie może kosztować więcej w gazie i opłatach niż wartość przesyłanego tokena. Rozważ poczekanie na niższe opłaty lub wybór innej trasy."
+    },
 
     "review": "Przegląd",
     "gasCosts": "Koszty gazu",
-    "fees": "Opłaty",
+    "fees": "Opłaty"
+  },
 
-    "acceptTerms": "Akceptuj warunki",
-    "agreeToTerms": "Przed kontynuacją proszę przeczytać i zaakceptować poniższe warunki"
+  "walletsDrawer": {
+    "title": "Portfele",
+    "evmDescription": "Połącz portfel {{chain}} lub kompatybilny z EVM",
+    "svmDescription": "Połącz portfel kompatybilny z Solana lub SVM"
   },
 
   "tos": {
@@ -252,27 +259,6 @@
     "dedicatedPrivacy": "Polityka Prywatności {{name}}"
   },
 
-  "noGasModal": {
-    "youNeedGasOn": "Potrzebujesz gazu na {{to}}",
-    "needHelp": "Potrzebujesz pomocy? Sprawdź FAQ",
-    "cctp": "Mostkowanie {{symbol}} wymaga dodatkowej transakcji na {{to}}. Dopełnij {{gas}} na {{to}} aby zakończyć mostkowanie.",
-    "opWithdrawing": "Wypłata wymaga 2 dodatkowych transakcji na {{to}}. Dopełnij {{gas}} na {{to}} aby zakończyć wypłatę.",
-    "arbWithdrawing": "Wypłata {{token}} wymaga dodatkowej transakcji na {{to}}. Dopełnij {{gas}} na {{to}} aby zakończyć wypłatę.",
-    "depositing": "Bez gazu na {{to}} nie będziesz w stanie wykonać żadnych transakcji. Dopełnij {{gas}} na {{to}} przed próbą mostkowania.",
-    "topup": "Dopełnij gaz na {{to}}",
-    "goBack": "Wróć",
-    "proceedAnyway": "Kontynuuj mimo to"
-  },
-
-  "expensiveGasModal": {
-    "title": "Opłaty sieciowe będą wyższe niż wartość tokena",
-    "notBestOption": "Superbridge może nie być najlepszą opcją dla tej kwoty mostkowania. Rozważ <0>te alternatywne mosty</0>.",
-    "bridgeAmount": "Kwota mostkowania",
-    "networkFees": "Opłaty sieciowe",
-    "goBack": "Wróć",
-    "proceedAnyway": "Kontynuuj mimo to"
-  },
-
   "feeModal": {
     "providerFees": "Opłaty {{provider}}",
     "acrossFeeBreakdownDescription": "Opłaty płatne <0>Across</0> i ich dostawcom płynności oraz relayerom",
@@ -294,15 +280,6 @@
 
   "routeSelectorModal": {
     "title": "Wybierz trasę"
-  },
-
-  "across": {
-    "transferTimeTitle": "Super szybki czas transferu",
-    "transferTimeDescription": "W zależności od wielkości mostu, super szybki czas transferu może się różnić. Czas to tylko szacunkowa wartość.",
-    "timeTo": "Czas do {{to}}",
-    "feeBreakdownTitle": "Opłaty Across",
-    "feeBreakdownDescription": "Opłaty płatne <0>Across</0> i ich dostawcom płynności oraz relayerom",
-    "acrossFee": "Opłaty Across"
   },
 
   "header": {

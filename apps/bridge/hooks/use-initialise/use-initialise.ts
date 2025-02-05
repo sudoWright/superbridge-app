@@ -10,7 +10,6 @@ import { useDeployment } from "../deployments/use-deployment";
 import { useActivityEffects } from "../use-activity-effects";
 import { useIsContractAccount } from "../use-is-contract-account";
 import { useInitialiseQueryParams } from "./use-initialise-query-params";
-import { useInitialiseRecipient } from "./use-initialise-recipient";
 
 export const useInitialise = () => {
   const isContractAccount = useIsContractAccount();
@@ -20,7 +19,6 @@ export const useInitialise = () => {
   const setForceViaL1 = useConfigState.useSetForceViaL1();
   const clearPendingTransactionsStorage = usePendingTransactions.useLogout();
 
-  useInitialiseRecipient();
   useActivityEffects();
   useInitialiseQueryParams();
   useInitialiseBridgeState();

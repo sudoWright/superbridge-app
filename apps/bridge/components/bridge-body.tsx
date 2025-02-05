@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 
+import { useRecipient } from "@/hooks/recipient/use-recipient";
+import { useToChain } from "@/hooks/use-chain";
 import { useIsWidget } from "@/hooks/use-is-widget";
 import { useConfigState } from "@/state/config";
 
@@ -15,6 +17,8 @@ export const BridgeBody = () => {
   const { t } = useTranslation();
   const isWidget = useIsWidget();
   const fiatOnramp = useConfigState.useFiatOnramp();
+  const recipient = useRecipient();
+  const to = useToChain();
 
   if (fiatOnramp) {
     return <FiatOnramp />;
@@ -30,9 +34,9 @@ export const BridgeBody = () => {
       <AnimateChangeInHeight>
         <RoutePreview key={"route-preview"} />
       </AnimateChangeInHeight>
-      <div className="flex flex-col pb-0.5">
-        <BridgeButton />
-      </div>
+
+      <BridgeButton />
+
       {isWidget && (
         <div className="flex items-center justify-center p-3 h-auto w-full absolute bottom-0 left-0">
           <a

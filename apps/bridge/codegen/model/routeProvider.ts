@@ -14,6 +14,7 @@ export const RouteProvider = {
   OptimismDeposit: 'OptimismDeposit',
   OptimismWithdrawal: 'OptimismWithdrawal',
   OptimismForcedWithdrawal: 'OptimismForcedWithdrawal',
+  OptimismInterop: 'OptimismInterop',
   ArbitrumDeposit: 'ArbitrumDeposit',
   ArbitrumWithdrawal: 'ArbitrumWithdrawal',
   Cctp: 'Cctp',

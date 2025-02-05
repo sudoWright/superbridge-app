@@ -24,7 +24,7 @@ export const Bridge = () => {
           "w-full",
           isWidget
             ? "absolute inset-0 h-full"
-            : "relative px-2 md:px-0  md:w-[468px] mb-24 mt-24 2xl:mt-32"
+            : "relative px-2 md:px-0 md:w-[468px] mb-24 mt-24 2xl:mt-32"
         )}
       >
         <div className="flex flex-col gap-2 items-center h-full">

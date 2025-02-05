@@ -2,6 +2,8 @@
   "reviewBridge": "Tinjau jembatan",
   "bridging": "Menjembatani",
   "connectWallet": "Hubungkan dompet",
+  "connectChainWallet": "Hubungkan dompet {{chain}}",
+  "orAddChainRecipient": "Atau tambahkan alamat penerima {{to}}",
   "switchToApprove": "Beralih",
   "approve": "Setujui",
   "insufficientFunds": "Dana tidak mencukupi",
@@ -38,7 +40,10 @@
   "ok": "Oke",
 
   "general": {
-    "needHelp": "Butuh bantuan? Lihat FAQ"
+    "needHelp": "Butuh bantuan? Lihat FAQ",
+    "learnMore": "Pelajari lebih lanjut",
+    "bridgeAmount": "Jumlah jembatan",
+    "fee": "biaya"
   },
 
   "settings": {
@@ -142,6 +147,9 @@
     "mint": "Mencetak",
     "get": "Dapatkan",
     "continue": "Lanjutkan",
+    "connect": "Hubungkan",
+    "completeCheck": "Selesaikan pemeriksaan",
+    "completeChecks": "Selesaikan semua pemeriksaan",
     "approve": "Setujui",
     "approved": "Disetujui",
     "approving": "Menyetujui",
@@ -173,59 +181,58 @@
   },
 
   "confirmationModal": {
-    "startBridgeOn": "Mulai di {{from}}",
-    "forceStartBridgeOn": "Paksa mulai di {{from}}",
-    "bridgeFrom": "Jembatani dari {{from}}",
-    "proveOn": "Buktikan di {{to}}",
-    "getOn": "Dapatkan di {{to}}",
-    "getAmountOn": "Dapatkan {{formatted}} di {{to}}",
-    "waitSeconds_one": "Tunggu ~{{count}} detik",
-    "waitSeconds_other": "Tunggu ~{{count}} detik",
-    "waitMinutes_one": "Tunggu ~{{count}} menit",
-    "waitMinutes_other": "Tunggu ~{{count}} menit",
-    "waitHours_one": "Tunggu ~{{count}} jam",
-    "waitHours_other": "Tunggu ~{{count}} jam",
-    "waitDays_one": "Tunggu ~{{count}} hari",
-    "waitDays_other": "Tunggu ~{{count}} hari",
-    "prove": "Buktikan di {{base}}",
-    "finalize": "Klaim di {{to}}",
-    "receiveAmountOnChain": "Terima {{receiveAmount}} {{receiveSymbol}} di {{to}}",
-    "receiveAmount": "Terima {{formatted}}",
-    "approve": "Setujui {{symbol}}",
-    "approveGasToken": "Setujui token gas",
+    "goBack": "Kembali",
+    "proceedAnyway": "Lanjutkan tetap",
 
-    "checkbox1Deposit": "Saya mengerti bahwa dibutuhkan ~{{mins}} menit agar dana saya tiba di {{rollup}}",
-    "checkbox1Cctp": "Saya mengerti bahwa dibutuhkan ~{{mins}} menit hingga dana saya dapat diklaim di {{to}}",
-    "checkbox1BridgeSeconds_one": "Saya mengerti bahwa dibutuhkan ~{{count}} detik agar dana saya tiba di {{to}}",
-    "checkbox1BridgeSeconds_other": "Saya mengerti bahwa dibutuhkan ~{{count}} detik agar dana saya tiba di {{to}}",
-    "checkbox1BridgeMinutes_one": "Saya mengerti bahwa dibutuhkan ~{{count}} menit agar dana saya tiba di {{to}}",
-    "checkbox1BridgeMinutes_other": "Saya mengerti bahwa dibutuhkan ~{{count}} menit agar dana saya tiba di {{to}}",
-    "checkbox1BridgeHours_one": "Saya mengerti bahwa dibutuhkan ~{{count}} jam agar dana saya tiba di {{to}}",
-    "checkbox1BridgeHours_other": "Saya mengerti bahwa dibutuhkan ~{{count}} jam agar dana saya tiba di {{to}}",
-    "checkbox1BridgeDays_one": "Saya mengerti bahwa dibutuhkan ~{{count}} hari agar dana saya tiba di {{to}}",
-    "checkbox1BridgeDays_other": "Saya mengerti bahwa dibutuhkan ~{{count}} hari agar dana saya tiba di {{to}}",
-    "opCheckbox1WithdrawalMinutes_one": "Saya mengerti bahwa dibutuhkan ~{{count}} menit sampai dana saya dapat diklaim di {{base}} setelah saya membuktikan penarikan",
-    "opCheckbox1WithdrawalMinutes_other": "Saya mengerti bahwa dibutuhkan ~{{count}} menit sampai dana saya dapat diklaim di {{base}} setelah saya membuktikan penarikan",
-    "opCheckbox1WithdrawalHours_one": "Saya mengerti bahwa dibutuhkan ~{{count}} jam sampai dana saya dapat diklaim di {{base}} setelah saya membuktikan penarikan",
-    "opCheckbox1WithdrawalHours_other": "Saya mengerti bahwa dibutuhkan ~{{count}} jam sampai dana saya dapat diklaim di {{base}} setelah saya membuktikan penarikan",
-    "opCheckbox1WithdrawalDays_one": "Saya mengerti bahwa dibutuhkan ~{{count}} hari sampai dana saya dapat diklaim di {{base}} setelah saya membuktikan penarikan",
-    "opCheckbox1WithdrawalDays_other": "Saya mengerti bahwa dibutuhkan ~{{count}} hari sampai dana saya dapat diklaim di {{base}} setelah saya membuktikan penarikan",
-    "arbCheckbox1WithdrawalMinutes_one": "Saya mengerti bahwa dibutuhkan ~{{count}} menit sampai dana saya dapat diklaim di {{base}}",
-    "arbCheckbox1WithdrawalMinutes_other": "Saya mengerti bahwa dibutuhkan ~{{count}} menit sampai dana saya dapat diklaim di {{base}}",
-    "arbCheckbox1WithdrawalHours_one": "Saya mengerti bahwa dibutuhkan ~{{count}} jam sampai dana saya dapat diklaim di {{base}}",
-    "arbCheckbox1WithdrawalHours_other": "Saya mengerti bahwa dibutuhkan ~{{count}} jam sampai dana saya dapat diklaim di {{base}}",
-    "arbCheckbox1WithdrawalDays_one": "Saya mengerti bahwa dibutuhkan ~{{count}} hari sampai dana saya dapat diklaim di {{base}}",
-    "arbCheckbox1WithdrawalDays_other": "Saya mengerti bahwa dibutuhkan ~{{count}} hari sampai dana saya dapat diklaim di {{base}}",
-    "checkbox2": "Saya mengerti setelah jembatan dimulai, tidak dapat dipercepat atau dibatalkan",
-    "checkbox3": "Saya mengerti biaya jaringan hanya perkiraan dan dapat berubah",
-    "checkbox4": "Saya mengonfirmasi bahwa dompet saya mendukung {{to}}",
+    "noGas": {
+      "youNeedGasOn": "Anda memerlukan gas di {{to}}",
+      "needHelp": "Butuh bantuan? Lihat FAQ",
+      "cctp": "Menjembatani {{symbol}} memerlukan transaksi tambahan di {{to}}. Harap isi {{gas}} untuk menyelesaikan jembatan ini.",
+      "opWithdrawing": "Penarikan memerlukan 2 transaksi tambahan di {{to}}. Harap isi {{gas}} untuk menyelesaikan penarikan ini.",
+      "arbWithdrawing": "Penarikan {{token}} memerlukan transaksi tambahan di {{to}}. Harap isi {{gas}} untuk menyelesaikan penarikan ini.",
+      "depositing": "Tanpa gas di {{to}}, Anda tidak dapat melakukan transaksi apa pun. Harap isi {{gas}} sebelum mencoba menjembatani."
+    },
+
+    "extraTransactions": {
+      "title": "Transaksi dan waktu tunggu",
+      "checkboxTitle": "Saya memahami dan mengakui hal berikut:",
+
+      "cctpDescriptionSeconds_one": "Menjembatani melalui CCTP memerlukan transaksi tambahan di {{to}} dan waktu tunggu sekitar ~{{count}} detik.",
+      "cctpDescriptionSeconds_other": "Menjembatani melalui CCTP memerlukan transaksi tambahan di {{to}} dan waktu tunggu sekitar ~{{count}} detik.",
+      "cctpDescriptionMinutes_one": "Menjembatani melalui CCTP memerlukan transaksi tambahan di {{to}} dan waktu tunggu sekitar ~{{count}} menit.",
+      "cctpDescriptionMinutes_other": "Menjembatani melalui CCTP memerlukan transaksi tambahan di {{to}} dan waktu tunggu sekitar ~{{count}} menit.",
+      "cctpDescriptionHours_one": "Menjembatani melalui CCTP memerlukan transaksi tambahan di {{to}} dan waktu tunggu sekitar ~{{count}} jam.",
+      "cctpDescriptionHours_other": "Menjembatani melalui CCTP memerlukan transaksi tambahan di {{to}} dan waktu tunggu sekitar ~{{count}} jam.",
+      "cctpDescriptionDays_one": "Menjembatani melalui CCTP memerlukan transaksi tambahan di {{to}} dan waktu tunggu sekitar ~{{count}} hari.",
+      "cctpDescriptionDays_other": "Menjembatani melalui CCTP memerlukan transaksi tambahan di {{to}} dan waktu tunggu sekitar ~{{count}} hari.",
+
+      "checkbox1_one": "Saya harus menyelesaikan satu transaksi tambahan di {{to}}",
+      "checkbox1_other": "Saya harus menyelesaikan 2 transaksi tambahan di {{to}}",
+      "checkbox2": "Harga gas dapat berfluktuasi secara signifikan antara waktu tunggu dan transaksi",
+      "checkbox3": "Jembatan tidak dapat dipercepat atau dibatalkan setelah dimulai"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "Pastikan dompet yang Anda gunakan mendukung {{to}}",
+      "description": "Periksa dukungan {{to}} sebelum menjembatani, atau Anda bisa kehilangan kripto Anda. Jangan menjembatani ke bursa.",
+      "checkboxOwnWallet": "Dompet saya mendukung {{to}}",
+      "checkboxNotOwnWallet": "Alamat tujuan mendukung {{to}}"
+    },
+
+    "expensiveGas": {
+      "title": "Jembatan mahal",
+      "description": "Jembatan ini kemungkinan akan memakan biaya lebih tinggi dalam gas atau biaya daripada nilai token yang dijembatani. Pertimbangkan untuk menunggu hingga gas lebih murah atau pilih rute lain."
+    },
 
     "review": "Tinjau",
     "gasCosts": "Biaya gas",
-    "fees": "Biaya",
+    "fees": "Biaya"
+  },
 
-    "acceptTerms": "Terima syarat",
-    "agreeToTerms": "Harap baca dan setujui syarat di bawah ini sebelum melanjutkan"
+  "walletsDrawer": {
+    "title": "Dompet",
+    "evmDescription": "Hubungkan dompet {{chain}} atau yang kompatibel dengan EVM",
+    "svmDescription": "Hubungkan dompet yang kompatibel dengan Solana atau SVM"
   },
 
   "tos": {
@@ -252,27 +259,6 @@
     "dedicatedPrivacy": "Kebijakan Privasi {{name}}"
   },
 
-  "noGasModal": {
-    "youNeedGasOn": "Anda membutuhkan gas di {{to}}",
-    "needHelp": "Butuh bantuan? Lihat FAQ",
-    "cctp": "Menjembatani {{symbol}} memerlukan transaksi tambahan di {{to}}. Silakan isi {{gas}} di {{to}} untuk menyelesaikan jembatan ini.",
-    "opWithdrawing": "Penarikan memerlukan 2 transaksi tambahan di {{to}}. Silakan isi {{gas}} di {{to}} untuk menyelesaikan penarikan ini.",
-    "arbWithdrawing": "Penarikan {{token}} memerlukan transaksi tambahan di {{to}}. Silakan isi {{gas}} di {{to}} untuk menyelesaikan penarikan ini.",
-    "depositing": "Tanpa gas di {{to}}, Anda tidak akan dapat melakukan transaksi apa pun. Silakan isi {{gas}} di {{to}} sebelum mencoba menjembatani ini.",
-    "topup": "Isi gas di {{to}}",
-    "goBack": "Kembali",
-    "proceedAnyway": "Lanjutkan tetap"
-  },
-
-  "expensiveGasModal": {
-    "title": "Biaya jaringan lebih tinggi daripada nilai token",
-    "notBestOption": "Superbridge mungkin bukan pilihan terbaik untuk jumlah ini. Pertimbangkan <0>jembatan alternatif ini</0>.",
-    "bridgeAmount": "Jumlah jembatan",
-    "networkFees": "Biaya jaringan",
-    "goBack": "Kembali",
-    "proceedAnyway": "Lanjutkan tetap"
-  },
-
   "feeModal": {
     "providerFees": "Biaya {{provider}}",
     "acrossFeeBreakdownDescription": "Biaya dibayarkan kepada <0>Across</0> dan penyedia likuiditas serta relay mereka",
@@ -294,15 +280,6 @@
 
   "routeSelectorModal": {
     "title": "Pilih rute"
-  },
-
-  "across": {
-    "transferTimeTitle": "Waktu transfer sangat cepat",
-    "transferTimeDescription": "Bergantung pada ukuran jembatan, waktu transfer sangat cepat bisa bervariasi. Waktu adalah perkiraan saja.",
-    "timeTo": "Waktu ke {{to}}",
-    "feeBreakdownTitle": "Biaya Across",
-    "feeBreakdownDescription": "Biaya dibayarkan kepada <0>Across</0> dan penyedia likuiditas serta relay mereka",
-    "acrossFee": "Biaya Across"
   },
 
   "header": {

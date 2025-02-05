@@ -19,7 +19,7 @@ export function useSendTransactionDto(
   const wallet = useWalletClient({ chainId: chain?.id });
   const client = usePublicClient({ chainId: chain?.id });
   const switchChain = useSwitchChain();
-  const fees = useEstimateFeesPerGas(chain?.id);
+  const fees = useEstimateFeesPerGas(chain);
 
   const [loading, setLoading] = useState(false);
 

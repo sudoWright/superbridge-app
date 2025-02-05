@@ -2,6 +2,8 @@
   "reviewBridge": "브릿지 검토",
   "bridging": "브릿징 중",
   "connectWallet": "지갑 연결",
+  "connectChainWallet": "{{chain}} 지갑 연결",
+  "orAddChainRecipient": "또는 {{to}} 수신자 주소 추가",
   "switchToApprove": "전환",
   "approve": "승인",
   "insufficientFunds": "잔액 부족",
@@ -38,7 +40,10 @@
   "ok": "확인",
 
   "general": {
-    "needHelp": "도움이 필요하신가요? FAQ를 확인하세요"
+    "needHelp": "도움이 필요하신가요? FAQ 보기",
+    "learnMore": "자세히 알아보기",
+    "bridgeAmount": "브리지 금액",
+    "fee": "수수료"
   },
 
   "settings": {
@@ -142,6 +147,9 @@
     "mint": "발행",
     "get": "획득",
     "continue": "계속",
+    "connect": "연결",
+    "completeCheck": "확인 완료",
+    "completeChecks": "모든 확인 완료",
     "approve": "승인",
     "approved": "승인 완료",
     "approving": "승인 중",
@@ -173,59 +181,58 @@
   },
 
   "confirmationModal": {
-    "startBridgeOn": "{{from}}에서 시작",
-    "forceStartBridgeOn": "{{from}}에서 강제 시작",
-    "bridgeFrom": "{{from}}에서 브릿지",
-    "proveOn": "{{to}}에서 증명",
-    "getOn": "{{to}}에서 획득",
-    "getAmountOn": "{{to}}에서 {{formatted}} 획득",
-    "waitSeconds_one": "약 ~{{count}}초 대기",
-    "waitSeconds_other": "약 ~{{count}}초 대기",
-    "waitMinutes_one": "약 ~{{count}}분 대기",
-    "waitMinutes_other": "약 ~{{count}}분 대기",
-    "waitHours_one": "약 ~{{count}}시간 대기",
-    "waitHours_other": "약 ~{{count}}시간 대기",
-    "waitDays_one": "약 ~{{count}}일 대기",
-    "waitDays_other": "약 ~{{count}}일 대기",
-    "prove": "{{base}}에서 증명",
-    "finalize": "{{to}}에서 청구",
-    "receiveAmountOnChain": "{{to}}에서 {{receiveAmount}} {{receiveSymbol}} 받기",
-    "receiveAmount": "{{formatted}} 받기",
-    "approve": "{{symbol}} 승인",
-    "approveGasToken": "가스 토큰 승인",
+    "goBack": "뒤로 가기",
+    "proceedAnyway": "계속 진행",
 
-    "checkbox1Deposit": "제 자금이 {{rollup}}에 도착하기까지 약 ~{{mins}}분 걸린다는 것을 이해합니다",
-    "checkbox1Cctp": "제 자금이 {{to}}에서 청구 가능해지기까지 약 ~{{mins}}분 걸린다는 것을 이해합니다",
-    "checkbox1BridgeSeconds_one": "제 자금이 {{to}}로 오기까지 약 ~{{count}}초 걸린다는 것을 이해합니다",
-    "checkbox1BridgeSeconds_other": "제 자금이 {{to}}로 오기까지 약 ~{{count}}초 걸린다는 것을 이해합니다",
-    "checkbox1BridgeMinutes_one": "제 자금이 {{to}}로 오기까지 약 ~{{count}}분 걸린다는 것을 이해합니다",
-    "checkbox1BridgeMinutes_other": "제 자금이 {{to}}로 오기까지 약 ~{{count}}분 걸린다는 것을 이해합니다",
-    "checkbox1BridgeHours_one": "제 자금이 {{to}}로 오기까지 약 ~{{count}}시간 걸린다는 것을 이해합니다",
-    "checkbox1BridgeHours_other": "제 자금이 {{to}}로 오기까지 약 ~{{count}}시간 걸린다는 것을 이해합니다",
-    "checkbox1BridgeDays_one": "제 자금이 {{to}}로 오기까지 약 ~{{count}}일 걸린다는 것을 이해합니다",
-    "checkbox1BridgeDays_other": "제 자금이 {{to}}로 오기까지 약 ~{{count}}일 걸린다는 것을 이해합니다",
-    "opCheckbox1WithdrawalMinutes_one": "제가 출금을 증명한 후, 약 ~{{count}}분 후에 제 자금을 {{base}}에서 청구할 수 있게 됨을 이해합니다",
-    "opCheckbox1WithdrawalMinutes_other": "제가 출금을 증명한 후, 약 ~{{count}}분 후에 제 자금을 {{base}}에서 청구할 수 있게 됨을 이해합니다",
-    "opCheckbox1WithdrawalHours_one": "제가 출금을 증명한 후, 약 ~{{count}}시간 후에 제 자금을 {{base}}에서 청구할 수 있게 됨을 이해합니다",
-    "opCheckbox1WithdrawalHours_other": "제가 출금을 증명한 후, 약 ~{{count}}시간 후에 제 자금을 {{base}}에서 청구할 수 있게 됨을 이해합니다",
-    "opCheckbox1WithdrawalDays_one": "제가 출금을 증명한 후, 약 ~{{count}}일 후에 제 자금을 {{base}}에서 청구할 수 있게 됨을 이해합니다",
-    "opCheckbox1WithdrawalDays_other": "제가 출금을 증명한 후, 약 ~{{count}}일 후에 제 자금을 {{base}}에서 청구할 수 있게 됨을 이해합니다",
-    "arbCheckbox1WithdrawalMinutes_one": "제 자금을 {{base}}에서 청구하기까지 약 ~{{count}}분 걸린다는 것을 이해합니다",
-    "arbCheckbox1WithdrawalMinutes_other": "제 자금을 {{base}}에서 청구하기까지 약 ~{{count}}분 걸린다는 것을 이해합니다",
-    "arbCheckbox1WithdrawalHours_one": "제 자금을 {{base}}에서 청구하기까지 약 ~{{count}}시간 걸린다는 것을 이해합니다",
-    "arbCheckbox1WithdrawalHours_other": "제 자금을 {{base}}에서 청구하기까지 약 ~{{count}}시간 걸린다는 것을 이해합니다",
-    "arbCheckbox1WithdrawalDays_one": "제 자금을 {{base}}에서 청구하기까지 약 ~{{count}}일 걸린다는 것을 이해합니다",
-    "arbCheckbox1WithdrawalDays_other": "제 자금을 {{base}}에서 청구하기까지 약 ~{{count}}일 걸린다는 것을 이해합니다",
-    "checkbox2": "브릿지가 시작되면 가속화하거나 취소할 수 없음을 이해합니다",
-    "checkbox3": "네트워크 수수료는 대략적인 추정치이며 변경될 수 있음을 이해합니다",
-    "checkbox4": "제 지갑이 {{to}}를 지원함을 확인합니다",
+    "noGas": {
+      "youNeedGasOn": "{{to}}에서 가스가 필요합니다",
+      "needHelp": "도움이 필요하신가요? FAQ 보기",
+      "cctp": "{{symbol}} 브리징을 위해 {{to}}에서 추가 트랜잭션이 필요합니다. 이 브리지를 완료하려면 {{gas}}을(를) 충전하세요.",
+      "opWithdrawing": "출금을 위해 {{to}}에서 2개의 추가 트랜잭션이 필요합니다. 출금을 완료하려면 {{gas}}을(를) 충전하세요.",
+      "arbWithdrawing": "{{token}} 출금을 위해 {{to}}에서 추가 트랜잭션이 필요합니다. 출금을 완료하려면 {{gas}}을(를) 충전하세요.",
+      "depositing": "{{to}}에서 가스가 없으면 거래를 수행할 수 없습니다. 브리지를 시도하기 전에 {{gas}}을(를) 충전하세요."
+    },
+
+    "extraTransactions": {
+      "title": "트랜잭션 및 대기 시간",
+      "checkboxTitle": "다음 사항을 이해하고 확인합니다:",
+
+      "cctpDescriptionSeconds_one": "CCTP를 통한 브리징은 {{to}}에서 추가 트랜잭션과 약 {{count}}초의 대기 시간이 필요합니다.",
+      "cctpDescriptionSeconds_other": "CCTP를 통한 브리징은 {{to}}에서 추가 트랜잭션과 약 {{count}}초의 대기 시간이 필요합니다.",
+      "cctpDescriptionMinutes_one": "CCTP를 통한 브리징은 {{to}}에서 추가 트랜잭션과 약 {{count}}분의 대기 시간이 필요합니다.",
+      "cctpDescriptionMinutes_other": "CCTP를 통한 브리징은 {{to}}에서 추가 트랜잭션과 약 {{count}}분의 대기 시간이 필요합니다.",
+      "cctpDescriptionHours_one": "CCTP를 통한 브리징은 {{to}}에서 추가 트랜잭션과 약 {{count}}시간의 대기 시간이 필요합니다.",
+      "cctpDescriptionHours_other": "CCTP를 통한 브리징은 {{to}}에서 추가 트랜잭션과 약 {{count}}시간의 대기 시간이 필요합니다.",
+      "cctpDescriptionDays_one": "CCTP를 통한 브리징은 {{to}}에서 추가 트랜잭션과 약 {{count}}일의 대기 시간이 필요합니다.",
+      "cctpDescriptionDays_other": "CCTP를 통한 브리징은 {{to}}에서 추가 트랜잭션과 약 {{count}}일의 대기 시간이 필요합니다.",
+
+      "checkbox1_one": "{{to}}에서 추가 트랜잭션을 완료해야 합니다",
+      "checkbox1_other": "{{to}}에서 2개의 추가 트랜잭션을 완료해야 합니다",
+      "checkbox2": "가스 요금은 대기 시간과 트랜잭션 간에 크게 변동될 수 있습니다",
+      "checkbox3": "브리지가 시작되면 속도를 높이거나 취소할 수 없습니다"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "브리징할 지갑이 {{to}}을(를) 지원하는지 확인하세요",
+      "description": "브리징 전에 {{to}} 지원 여부를 확인하세요. 그렇지 않으면 암호화폐를 잃을 수 있습니다. 거래소로 브리징하지 마세요.",
+      "checkboxOwnWallet": "내 지갑이 {{to}}을(를) 지원합니다",
+      "checkboxNotOwnWallet": "보내는 주소가 {{to}}을(를) 지원합니다"
+    },
+
+    "expensiveGas": {
+      "title": "비싼 브리지 비용",
+      "description": "이 브리지는 가스 또는 수수료가 토큰의 가치보다 더 많이 들 가능성이 높습니다. 가스 비용이 낮아질 때까지 기다리거나 다른 경로를 선택하세요."
+    },
 
     "review": "검토",
     "gasCosts": "가스 비용",
-    "fees": "수수료",
+    "fees": "수수료"
+  },
 
-    "acceptTerms": "약관 동의",
-    "agreeToTerms": "계속하기 전에 아래 약관을 읽고 동의해 주세요"
+  "walletsDrawer": {
+    "title": "지갑",
+    "evmDescription": "{{chain}} 또는 EVM 호환 지갑 연결",
+    "svmDescription": "Solana 또는 SVM 호환 지갑 연결"
   },
 
   "tos": {
@@ -252,27 +259,6 @@
     "dedicatedPrivacy": "{{name}} 개인정보 보호정책"
   },
 
-  "noGasModal": {
-    "youNeedGasOn": "{{to}}에 가스가 필요합니다",
-    "needHelp": "도움이 필요하신가요? FAQ를 확인하세요",
-    "cctp": "{{symbol}}의 브릿징은 {{to}}에서 추가 트랜잭션이 필요합니다. 이 브릿지를 완료하려면 {{to}}에서 {{gas}}을 충전하세요.",
-    "opWithdrawing": "출금에는 {{to}}에서 추가로 2개의 트랜잭션이 필요합니다. 이 출금을 완료하려면 {{to}}에서 {{gas}}을 충전하세요.",
-    "arbWithdrawing": "{{token}} 출금에는 {{to}}에서 추가 트랜잭션이 필요합니다. 이 출금을 완료하려면 {{to}}에서 {{gas}}을 충전하세요.",
-    "depositing": "{{to}}에 가스가 없으면 트랜잭션을 수행할 수 없습니다. 이 브릿지를 시도하기 전에 {{to}}에서 {{gas}}을 충전하세요.",
-    "topup": "{{to}}에 가스 충전",
-    "goBack": "뒤로 가기",
-    "proceedAnyway": "어쨌든 진행"
-  },
-
-  "expensiveGasModal": {
-    "title": "네트워크 수수료가 토큰 가치보다 높습니다",
-    "notBestOption": "Superbridge는 이 브릿지 금액에 적합하지 않을 수 있습니다. <0>이 대체 브릿지</0>를 고려해 주세요.",
-    "bridgeAmount": "브릿지 금액",
-    "networkFees": "네트워크 수수료",
-    "goBack": "뒤로 가기",
-    "proceedAnyway": "어쨌든 진행"
-  },
-
   "feeModal": {
     "providerFees": "{{provider}} 수수료",
     "acrossFeeBreakdownDescription": "<0>Across</0> 및 유동성 공급자 및 중계자에게 지불되는 수수료",
@@ -294,15 +280,6 @@
 
   "routeSelectorModal": {
     "title": "경로 선택"
-  },
-
-  "across": {
-    "transferTimeTitle": "초고속 전송 시간",
-    "transferTimeDescription": "브릿지 규모에 따라 초고속 전송 시간이 다를 수 있습니다. 시간은 추정치일 뿐입니다.",
-    "timeTo": "{{to}}까지의 시간",
-    "feeBreakdownTitle": "Across 수수료",
-    "feeBreakdownDescription": "<0>Across</0> 및 유동성 공급자 및 중계자에게 지불되는 수수료",
-    "acrossFee": "Across 수수료"
   },
 
   "header": {

@@ -7,8 +7,5 @@
  */
 import type { EthDepositDto } from './ethDepositDto';
 import type { TokenDepositDto } from './tokenDepositDto';
-import type { AcrossBridgeMetadataDto } from './acrossBridgeMetadataDto';
-import type { LzBridgeMetadataDto } from './lzBridgeMetadataDto';
-import type { CcipBridgeMetadataDto } from './ccipBridgeMetadataDto';
 
-export type BridgeWithdrawalDtoMetadata = EthDepositDto | TokenDepositDto | AcrossBridgeMetadataDto | LzBridgeMetadataDto | CcipBridgeMetadataDto;
+export type BridgeWithdrawalDtoMetadata = EthDepositDto | TokenDepositDto;

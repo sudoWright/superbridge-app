@@ -3,18 +3,20 @@ import { FeeValuesType, parseUnits } from "viem";
 import { berachainTestnetbArtio, scroll } from "viem/chains";
 import { useEstimateFeesPerGas as useWagmiEstimateFeesPerGas } from "wagmi";
 
+import { ChainDto } from "@/codegen/model";
+
 export const useEstimateFeesPerGas = (
-  chainId: number | undefined | null,
+  chain: ChainDto | null | undefined,
   enabled = true
 ) => {
   const [type, setType] = useState<FeeValuesType>("eip1559");
 
   const fees = useWagmiEstimateFeesPerGas({
-    chainId: chainId || undefined,
+    chainId: chain?.id || undefined,
     type,
     query: {
-      enabled,
-      staleTime: 30_000,
+      enabled: enabled && !chain?.solana,
+      refetchInterval: 120_000,
     },
   });
 
@@ -30,9 +32,9 @@ export const useEstimateFeesPerGas = (
     const copy = { ...fees.data };
 
     if (copy.maxFeePerGas) {
-      if (chainId === scroll.id) {
+      if (chain?.id === scroll.id) {
         copy.maxFeePerGas *= BigInt(10);
-      } else if (chainId === berachainTestnetbArtio.id) {
+      } else if (chain?.id === berachainTestnetbArtio.id) {
         copy.maxFeePerGas =
           copy.maxFeePerGas < parseUnits("0.2", 9)
             ? parseUnits("0.2", 9)
@@ -48,5 +50,5 @@ export const useEstimateFeesPerGas = (
       ...fees,
       data: copy,
     };
-  }, [fees.data, fees.error, fees.isFetching]);
+  }, [fees.data, fees.error, fees.isFetching, fees.isLoading, chain]);
 };

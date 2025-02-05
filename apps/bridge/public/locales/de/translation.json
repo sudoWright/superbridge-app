@@ -2,6 +2,8 @@
   "reviewBridge": "Brücke überprüfen",
   "bridging": "Brücke wird erstellt",
   "connectWallet": "Wallet verbinden",
+  "connectChainWallet": "Verbinde {{chain}}-Wallet",
+  "orAddChainRecipient": "Oder füge eine {{to}}-Empfängeradresse hinzu",
   "switchToApprove": "Wechseln",
   "approve": "Genehmigen",
   "insufficientFunds": "Unzureichende Mittel",
@@ -38,7 +40,10 @@
   "ok": "Ok",
 
   "general": {
-    "needHelp": "Brauchen Sie Hilfe? FAQs anzeigen"
+    "needHelp": "Brauchen Sie Hilfe? FAQs ansehen",
+    "learnMore": "Mehr erfahren",
+    "bridgeAmount": "Brückenbetrag",
+    "fee": "Gebühr"
   },
 
   "settings": {
@@ -142,6 +147,9 @@
     "mint": "Prägen",
     "get": "Holen",
     "continue": "Fortfahren",
+    "connect": "Verbinden",
+    "completeCheck": "Überprüfung abschließen",
+    "completeChecks": "Überprüfungen abschließen",
     "approve": "Genehmigen",
     "approved": "Genehmigt",
     "approving": "Wird genehmigt",
@@ -173,59 +181,58 @@
   },
 
   "confirmationModal": {
-    "startBridgeOn": "Starte auf {{from}}",
-    "forceStartBridgeOn": "Erzwinge Start auf {{from}}",
-    "bridgeFrom": "Bridge von {{from}}",
-    "proveOn": "Beweise auf {{to}}",
-    "getOn": "Erhalte auf {{to}}",
-    "getAmountOn": "Erhalte {{formatted}} auf {{to}}",
-    "waitSeconds_one": "Warte ~{{count}} Sekunde",
-    "waitSeconds_other": "Warte ~{{count}} Sekunden",
-    "waitMinutes_one": "Warte ~{{count}} Minute",
-    "waitMinutes_other": "Warte ~{{count}} Minuten",
-    "waitHours_one": "Warte ~{{count}} Stunde",
-    "waitHours_other": "Warte ~{{count}} Stunden",
-    "waitDays_one": "Warte ~{{count}} Tag",
-    "waitDays_other": "Warte ~{{count}} Tage",
-    "prove": "Beweise auf {{base}}",
-    "finalize": "Beanspruche auf {{to}}",
-    "receiveAmountOnChain": "Erhalte {{receiveAmount}} {{receiveSymbol}} auf {{to}}",
-    "receiveAmount": "Erhalte {{formatted}}",
-    "approve": "{{symbol}} genehmigen",
-    "approveGasToken": "Gas-Token genehmigen",
-  
-    "checkbox1Deposit": "Ich verstehe, dass es etwa ~{{mins}} Minuten dauert, bis meine Gelder auf {{rollup}} sind",
-    "checkbox1Cctp": "Ich verstehe, dass es etwa ~{{mins}} Minuten dauert, bis ich meine Gelder auf {{to}} beanspruchen kann",
-    "checkbox1BridgeSeconds_one": "Ich verstehe, dass es etwa ~{{count}} Sekunde dauert, bis meine Gelder auf {{to}} sind",
-    "checkbox1BridgeSeconds_other": "Ich verstehe, dass es etwa ~{{count}} Sekunden dauert, bis meine Gelder auf {{to}} sind",
-    "checkbox1BridgeMinutes_one": "Ich verstehe, dass es etwa ~{{count}} Minute dauert, bis meine Gelder auf {{to}} sind",
-    "checkbox1BridgeMinutes_other": "Ich verstehe, dass es etwa ~{{count}} Minuten dauert, bis meine Gelder auf {{to}} sind",
-    "checkbox1BridgeHours_one": "Ich verstehe, dass es etwa ~{{count}} Stunde dauert, bis meine Gelder auf {{to}} sind",
-    "checkbox1BridgeHours_other": "Ich verstehe, dass es etwa ~{{count}} Stunden dauert, bis meine Gelder auf {{to}} sind",
-    "checkbox1BridgeDays_one": "Ich verstehe, dass es etwa ~{{count}} Tag dauert, bis meine Gelder auf {{to}} sind",
-    "checkbox1BridgeDays_other": "Ich verstehe, dass es etwa ~{{count}} Tage dauert, bis meine Gelder auf {{to}} sind",
-    "opCheckbox1WithdrawalMinutes_one": "Ich verstehe, dass es nach dem Beweisen meiner Auszahlung etwa ~{{count}} Minute dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "opCheckbox1WithdrawalMinutes_other": "Ich verstehe, dass es nach dem Beweisen meiner Auszahlung etwa ~{{count}} Minuten dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "opCheckbox1WithdrawalHours_one": "Ich verstehe, dass es nach dem Beweisen meiner Auszahlung etwa ~{{count}} Stunde dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "opCheckbox1WithdrawalHours_other": "Ich verstehe, dass es nach dem Beweisen meiner Auszahlung etwa ~{{count}} Stunden dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "opCheckbox1WithdrawalDays_one": "Ich verstehe, dass es nach dem Beweisen meiner Auszahlung etwa ~{{count}} Tag dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "opCheckbox1WithdrawalDays_other": "Ich verstehe, dass es nach dem Beweisen meiner Auszahlung etwa ~{{count}} Tage dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "arbCheckbox1WithdrawalMinutes_one": "Ich verstehe, dass es etwa ~{{count}} Minute dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "arbCheckbox1WithdrawalMinutes_other": "Ich verstehe, dass es etwa ~{{count}} Minuten dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "arbCheckbox1WithdrawalHours_one": "Ich verstehe, dass es etwa ~{{count}} Stunde dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "arbCheckbox1WithdrawalHours_other": "Ich verstehe, dass es etwa ~{{count}} Stunden dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "arbCheckbox1WithdrawalDays_one": "Ich verstehe, dass es etwa ~{{count}} Tag dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "arbCheckbox1WithdrawalDays_other": "Ich verstehe, dass es etwa ~{{count}} Tage dauert, bis meine Gelder auf {{base}} beansprucht werden können",
-    "checkbox2": "Ich verstehe, dass ein gestarteter Bridge-Vorgang nicht beschleunigt oder abgebrochen werden kann",
-    "checkbox3": "Ich verstehe, dass die Netzwerkgebühren geschätzt sind und sich ändern können",
-    "checkbox4": "Ich bestätige, dass mein Wallet {{to}} unterstützt",
-  
-    "review": "Überprüfen",
-    "gasCosts": "Gaskosten",
-    "fees": "Gebühren",
-  
-    "acceptTerms": "Bestimmungen akzeptieren",
-    "agreeToTerms": "Bitte lesen und akzeptieren Sie die folgenden Bedingungen, bevor Sie fortfahren"  
+    "goBack": "Zurückgehen",
+    "proceedAnyway": "Trotzdem fortfahren",
+
+    "noGas": {
+      "youNeedGasOn": "Sie benötigen Gas auf {{to}}",
+      "needHelp": "Brauchen Sie Hilfe? FAQs ansehen",
+      "cctp": "Brücken über CCTP erfordert eine zusätzliche Transaktion auf {{to}}. Bitte füllen Sie {{gas}} auf {{to}} auf, um diese Brücke abzuschließen.",
+      "opWithdrawing": "Auszahlungen erfordern 2 zusätzliche Transaktionen auf {{to}}. Bitte füllen Sie {{gas}} auf {{to}} auf, um diese Auszahlung abzuschließen.",
+      "arbWithdrawing": "Das Abheben von {{token}} erfordert eine zusätzliche Transaktion auf {{to}}. Bitte füllen Sie {{gas}} auf {{to}} auf, um diese Auszahlung abzuschließen.",
+      "depositing": "Ohne Gas auf {{to}} können Sie keine Transaktionen durchführen. Bitte füllen Sie {{gas}} auf {{to}} auf, bevor Sie versuchen, eine Brücke zu schlagen."
+    },
+
+    "extraTransactions": {
+      "title": "Transaktionen und Wartezeiten",
+      "checkboxTitle": "Ich verstehe und bestätige das Folgende:",
+      
+      "cctpDescriptionSeconds_one": "Brücken über CCTP erfordert eine zusätzliche Transaktion auf {{to}} und eine Wartezeit von ~{{count}} Sekunde.",
+      "cctpDescriptionSeconds_other": "Brücken über CCTP erfordert eine zusätzliche Transaktion auf {{to}} und eine Wartezeit von ~{{count}} Sekunden.",
+      "cctpDescriptionMinutes_one": "Brücken über CCTP erfordert eine zusätzliche Transaktion auf {{to}} und eine Wartezeit von ~{{count}} Minute.",
+      "cctpDescriptionMinutes_other": "Brücken über CCTP erfordert eine zusätzliche Transaktion auf {{to}} und eine Wartezeit von ~{{count}} Minuten.",
+      "cctpDescriptionHours_one": "Brücken über CCTP erfordert eine zusätzliche Transaktion auf {{to}} und eine Wartezeit von ~{{count}} Stunde.",
+      "cctpDescriptionHours_other": "Brücken über CCTP erfordert eine zusätzliche Transaktion auf {{to}} und eine Wartezeit von ~{{count}} Stunden.",
+      "cctpDescriptionDays_one": "Brücken über CCTP erfordert eine zusätzliche Transaktion auf {{to}} und eine Wartezeit von ~{{count}} Tag.",
+      "cctpDescriptionDays_other": "Brücken über CCTP erfordert eine zusätzliche Transaktion auf {{to}} und eine Wartezeit von ~{{count}} Tagen.",
+
+      "checkbox1_one": "Ich muss eine zusätzliche Transaktion auf {{to}} durchführen",
+      "checkbox1_other": "Ich muss zwei zusätzliche Transaktionen auf {{to}} durchführen",
+      "checkbox2": "Gaspreise können sich erheblich zwischen Wartezeiten und Transaktionen ändern",
+      "checkbox3": "Eine Brücke kann nicht beschleunigt oder abgebrochen werden, sobald sie gestartet wurde"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "Stellen Sie sicher, dass die Wallet, an die Sie senden, {{to}} unterstützt",
+      "description": "Überprüfen Sie die Unterstützung von {{to}}, bevor Sie eine Brücke schlagen, da Sie sonst Ihre Kryptowährung verlieren könnten. Schlagen Sie keine Brücke zu einer Börse.",
+      "checkboxOwnWallet": "Meine Wallet unterstützt {{to}}",
+      "checkboxNotOwnWallet": "Die Adresse, an die ich sende, unterstützt {{to}}"
+    },
+
+    "expensiveGas": {
+      "title": "Teure Brücke",
+      "description": "Diese Brücke kostet wahrscheinlich mehr an Gas oder Gebühren als der Wert der übertragenen Token. Erwägen Sie, zu warten, bis das Gas günstiger ist, oder wählen Sie eine andere Route."
+    },
+
+    "review": "Überprüfung",
+    "gasCosts": "Gasgebühren",
+    "fees": "Gebühren"
+  },
+
+  "walletsDrawer": {
+    "title": "Wallets",
+    "evmDescription": "Verbinden Sie eine {{chain}}- oder EVM-kompatible Wallet",
+    "svmDescription": "Verbinden Sie eine Solana- oder SVM-kompatible Wallet"
   },
 
   "tos": {
@@ -252,27 +259,6 @@
     "dedicatedPrivacy": "{{name}} Datenschutzrichtlinie"
   },
 
-  "noGasModal": {
-    "youNeedGasOn": "Sie benötigen Gas auf {{to}}",
-    "needHelp": "Brauchen Sie Hilfe? FAQs anzeigen",
-    "cctp": "Das Überbrücken von {{symbol}} erfordert eine zusätzliche Transaktion auf {{to}}. Bitte füllen Sie {{gas}} auf {{to}} auf, um diese Brücke abzuschließen.",
-    "opWithdrawing": "Das Abheben erfordert 2 zusätzliche Transaktionen auf {{to}}. Bitte füllen Sie {{gas}} auf {{to}} auf, um diese Abhebung abzuschließen.",
-    "arbWithdrawing": "Das Abheben von {{token}} erfordert eine zusätzliche Transaktion auf {{to}}. Bitte füllen Sie {{gas}} auf {{to}} auf, um diese Abhebung abzuschließen.",
-    "depositing": "Ohne Gas auf {{to}} können Sie keine Transaktionen durchführen. Bitte füllen Sie {{gas}} auf {{to}} auf, bevor Sie versuchen, diese Brücke zu überqueren.",
-    "topup": "Gas auf {{to}} auffüllen",
-    "goBack": "Zurück",
-    "proceedAnyway": "Trotzdem fortfahren"
-  },
-
-  "expensiveGasModal": {
-    "title": "Netzwerkgebühren sind höher als der Token-Wert",
-    "notBestOption": "Superbridge ist möglicherweise nicht die beste Option für diesen Überbrückungsbetrag. Bitte überlegen Sie <0>diese alternativen Brücken</0>.",
-    "bridgeAmount": "Überbrückungsbetrag",
-    "networkFees": "Netzwerkgebühren",
-    "goBack": "Zurück",
-    "proceedAnyway": "Trotzdem fortfahren"
-  },
-
   "feeModal": {
     "providerFees": "{{provider}} Gebühren",
     "acrossFeeBreakdownDescription": "Gebühren, die an <0>Across</0> und ihre Liquiditätsanbieter und Relayer gezahlt werden",
@@ -294,15 +280,6 @@
 
   "routeSelectorModal": {
     "title": "Route auswählen"
-  },
-
-  "across": {
-    "transferTimeTitle": "Super-schnelle Übertragungszeit",
-    "transferTimeDescription": "Abhängig von der Größe der Brücke kann die Super-schnelle Übertragungszeit variieren. Zeiten sind nur Schätzungen.",
-    "timeTo": "Zeit zu {{to}}",
-    "feeBreakdownTitle": "Across Gebühren",
-    "feeBreakdownDescription": "Gebühren, die an <0>Across</0> und ihre Liquiditätsanbieter und Relayer gezahlt werden",
-    "acrossFee": "Across Gebühr"
   },
 
   "header": {

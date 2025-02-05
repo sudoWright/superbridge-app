@@ -2,6 +2,8 @@
   "reviewBridge": "Revisar puente",
   "bridging": "Estableciendo puente",
   "connectWallet": "Conectar billetera",
+  "connectChainWallet": "Conectar billetera de {{chain}}",
+  "orAddChainRecipient": "O agregar una dirección de destinatario de {{to}}",
   "switchToApprove": "Cambiar",
   "approve": "Aprobar",
   "insufficientFunds": "Fondos insuficientes",
@@ -38,7 +40,10 @@
   "ok": "Aceptar",
 
   "general": {
-    "needHelp": "¿Necesitas ayuda? Ver preguntas frecuentes"
+    "needHelp": "¿Necesitas ayuda? Ver preguntas frecuentes",
+    "learnMore": "Aprender más",
+    "bridgeAmount": "Cantidad del puente",
+    "fee": "Tarifa"
   },
 
   "settings": {
@@ -142,6 +147,9 @@
     "mint": "Acuñar",
     "get": "Obtener",
     "continue": "Continuar",
+    "connect": "Conectar",
+    "completeCheck": "Completar la verificación",
+    "completeChecks": "Completar las verificaciones",
     "approve": "Aprobar",
     "approved": "Aprobado",
     "approving": "Aprobando",
@@ -173,59 +181,58 @@
   },
 
   "confirmationModal": {
-    "startBridgeOn": "Iniciar en {{from}}",
-    "forceStartBridgeOn": "Forzar inicio en {{from}}",
-    "bridgeFrom": "Puente desde {{from}}",
-    "proveOn": "Probar en {{to}}",
-    "getOn": "Obtener en {{to}}",
-    "getAmountOn": "Obtener {{formatted}} en {{to}}",
-    "waitSeconds_one": "Espera ~{{count}} segundo",
-    "waitSeconds_other": "Espera ~{{count}} segundos",
-    "waitMinutes_one": "Espera ~{{count}} minuto",
-    "waitMinutes_other": "Espera ~{{count}} minutos",
-    "waitHours_one": "Espera ~{{count}} hora",
-    "waitHours_other": "Espera ~{{count}} horas",
-    "waitDays_one": "Espera ~{{count}} día",
-    "waitDays_other": "Espera ~{{count}} días",
-    "prove": "Probar en {{base}}",
-    "finalize": "Reclamar en {{to}}",
-    "receiveAmountOnChain": "Recibir {{receiveAmount}} {{receiveSymbol}} en {{to}}",
-    "receiveAmount": "Recibir {{formatted}}",
-    "approve": "Aprobar {{symbol}}",
-    "approveGasToken": "Aprobar token de gas",
+    "goBack": "Volver",
+    "proceedAnyway": "Continuar de todos modos",
 
-    "checkbox1Deposit": "Entiendo que tomará ~{{mins}} minutos para que mis fondos estén en {{rollup}}",
-    "checkbox1Cctp": "Entiendo que tomará ~{{mins}} minutos para que mis fondos puedan ser reclamados en {{to}}",
-    "checkbox1BridgeSeconds_one": "Entiendo que tomará ~{{count}} segundo para que mis fondos lleguen a {{to}}",
-    "checkbox1BridgeSeconds_other": "Entiendo que tomará ~{{count}} segundos para que mis fondos lleguen a {{to}}",
-    "checkbox1BridgeMinutes_one": "Entiendo que tomará ~{{count}} minuto para que mis fondos lleguen a {{to}}",
-    "checkbox1BridgeMinutes_other": "Entiendo que tomará ~{{count}} minutos para que mis fondos lleguen a {{to}}",
-    "checkbox1BridgeHours_one": "Entiendo que tomará ~{{count}} hora para que mis fondos lleguen a {{to}}",
-    "checkbox1BridgeHours_other": "Entiendo que tomará ~{{count}} horas para que mis fondos lleguen a {{to}}",
-    "checkbox1BridgeDays_one": "Entiendo que tomará ~{{count}} día para que mis fondos lleguen a {{to}}",
-    "checkbox1BridgeDays_other": "Entiendo que tomará ~{{count}} días para que mis fondos lleguen a {{to}}",
-    "opCheckbox1WithdrawalMinutes_one": "Entiendo que tomará ~{{count}} minuto para que mis fondos puedan ser reclamados en {{base}} después de probar mi retiro",
-    "opCheckbox1WithdrawalMinutes_other": "Entiendo que tomará ~{{count}} minutos para que mis fondos puedan ser reclamados en {{base}} después de probar mi retiro",
-    "opCheckbox1WithdrawalHours_one": "Entiendo que tomará ~{{count}} hora para que mis fondos puedan ser reclamados en {{base}} después de probar mi retiro",
-    "opCheckbox1WithdrawalHours_other": "Entiendo que tomará ~{{count}} horas para que mis fondos puedan ser reclamados en {{base}} después de probar mi retiro",
-    "opCheckbox1WithdrawalDays_one": "Entiendo que tomará ~{{count}} día para que mis fondos puedan ser reclamados en {{base}} después de probar mi retiro",
-    "opCheckbox1WithdrawalDays_other": "Entiendo que tomará ~{{count}} días para que mis fondos puedan ser reclamados en {{base}} después de probar mi retiro",
-    "arbCheckbox1WithdrawalMinutes_one": "Entiendo que tomará ~{{count}} minuto para que mis fondos puedan ser reclamados en {{base}}",
-    "arbCheckbox1WithdrawalMinutes_other": "Entiendo que tomará ~{{count}} minutos para que mis fondos puedan ser reclamados en {{base}}",
-    "arbCheckbox1WithdrawalHours_one": "Entiendo que tomará ~{{count}} hora para que mis fondos puedan ser reclamados en {{base}}",
-    "arbCheckbox1WithdrawalHours_other": "Entiendo que tomará ~{{count}} horas para que mis fondos puedan ser reclamados en {{base}}",
-    "arbCheckbox1WithdrawalDays_one": "Entiendo que tomará ~{{count}} día para que mis fondos puedan ser reclamados en {{base}}",
-    "arbCheckbox1WithdrawalDays_other": "Entiendo que tomará ~{{count}} días para que mis fondos puedan ser reclamados en {{base}}",
-    "checkbox2": "Entiendo que una vez que se inicie el puente, no se puede acelerar ni cancelar",
-    "checkbox3": "Entiendo que las tarifas de red son aproximadas y cambiarán",
-    "checkbox4": "Confirmo que mi billetera es compatible con {{to}}",
+    "noGas": {
+      "youNeedGasOn": "Necesitas gas en {{to}}",
+      "needHelp": "¿Necesitas ayuda? Ver preguntas frecuentes",
+      "cctp": "El puente a través de CCTP requiere una transacción adicional en {{to}}. Recarga {{gas}} en {{to}} para completar este puente.",
+      "opWithdrawing": "El retiro requiere 2 transacciones adicionales en {{to}}. Recarga {{gas}} en {{to}} para completar este retiro.",
+      "arbWithdrawing": "El retiro de {{token}} requiere una transacción adicional en {{to}}. Recarga {{gas}} en {{to}} para completar este retiro.",
+      "depositing": "Sin gas en {{to}}, no podrás realizar ninguna transacción. Recarga {{gas}} en {{to}} antes de intentar este puente."
+    },
+
+    "extraTransactions": {
+      "title": "Transacciones y tiempos de espera",
+      "checkboxTitle": "Entiendo y reconozco lo siguiente:",
+      
+      "cctpDescriptionSeconds_one": "El puente a través de CCTP requiere una transacción adicional en {{to}} y un tiempo de espera de ~{{count}} segundo.",
+      "cctpDescriptionSeconds_other": "El puente a través de CCTP requiere una transacción adicional en {{to}} y un tiempo de espera de ~{{count}} segundos.",
+      "cctpDescriptionMinutes_one": "El puente a través de CCTP requiere una transacción adicional en {{to}} y un tiempo de espera de ~{{count}} minuto.",
+      "cctpDescriptionMinutes_other": "El puente a través de CCTP requiere una transacción adicional en {{to}} y un tiempo de espera de ~{{count}} minutos.",
+      "cctpDescriptionHours_one": "El puente a través de CCTP requiere una transacción adicional en {{to}} y un tiempo de espera de ~{{count}} hora.",
+      "cctpDescriptionHours_other": "El puente a través de CCTP requiere una transacción adicional en {{to}} y un tiempo de espera de ~{{count}} horas.",
+      "cctpDescriptionDays_one": "El puente a través de CCTP requiere una transacción adicional en {{to}} y un tiempo de espera de ~{{count}} día.",
+      "cctpDescriptionDays_other": "El puente a través de CCTP requiere una transacción adicional en {{to}} y un tiempo de espera de ~{{count}} días.",
+
+      "checkbox1_one": "Debo completar una transacción adicional en {{to}}",
+      "checkbox1_other": "Debo completar 2 transacciones adicionales en {{to}}",
+      "checkbox2": "Los precios del gas pueden fluctuar significativamente entre los tiempos de espera y las transacciones",
+      "checkbox3": "Un puente no puede acelerarse ni cancelarse una vez iniciado"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "Asegúrate de que la billetera a la que envías admite {{to}}",
+      "description": "Verifica el soporte de {{to}} antes de realizar el puente o podrías perder tus criptomonedas. No realices puentes a un exchange.",
+      "checkboxOwnWallet": "Mi billetera admite {{to}}",
+      "checkboxNotOwnWallet": "La dirección a la que envío admite {{to}}"
+    },
+
+    "expensiveGas": {
+      "title": "Puente costoso",
+      "description": "Este puente probablemente costará más en gas o tarifas que el valor de los tokens transferidos. Considera esperar hasta que el gas sea más barato o elige otra ruta."
+    },
 
     "review": "Revisar",
     "gasCosts": "Costos de gas",
-    "fees": "Tarifas",
+    "fees": "Tarifas"
+  },
 
-    "acceptTerms": "Aceptar términos",
-    "agreeToTerms": "Por favor, lea y acepte los siguientes términos antes de continuar"
+  "walletsDrawer": {
+    "title": "Billeteras",
+    "evmDescription": "Conectar billetera {{chain}} o compatible con EVM",
+    "svmDescription": "Conectar billetera de Solana o compatible con SVM"
   },
 
   "tos": {
@@ -252,27 +259,6 @@
     "dedicatedPrivacy": "Política de privacidad de {{name}}"
   },
 
-  "noGasModal": {
-    "youNeedGasOn": "Necesitas gas en {{to}}",
-    "needHelp": "¿Necesitas ayuda? Ver preguntas frecuentes",
-    "cctp": "Establecer puente de {{symbol}} requiere una transacción adicional en {{to}}. Por favor recarga {{gas}} en {{to}} para completar este puente.",
-    "opWithdrawing": "Retirar requiere 2 transacciones adicionales en {{to}}. Por favor recarga {{gas}} en {{to}} para completar este retiro.",
-    "arbWithdrawing": "Retirar {{token}} requiere una transacción adicional en {{to}}. Por favor recarga {{gas}} en {{to}} para completar este retiro.",
-    "depositing": "Sin gas en {{to}} no podrás realizar transacciones. Por favor recarga {{gas}} en {{to}} antes de intentar este puente.",
-    "topup": "Recargar gas en {{to}}",
-    "goBack": "Regresar",
-    "proceedAnyway": "Proceder de todos modos"
-  },
-
-  "expensiveGasModal": {
-    "title": "Las comisiones de la red serán más altas que el valor del token",
-    "notBestOption": "Superbridge puede no ser la mejor opción para esta cantidad. Por favor, considera <0>estas alternativas</0>.",
-    "bridgeAmount": "Cantidad del puente",
-    "networkFees": "Comisiones de red",
-    "goBack": "Regresar",
-    "proceedAnyway": "Proceder de todos modos"
-  },
-
   "feeModal": {
     "providerFees": "Comisiones de {{provider}}",
     "acrossFeeBreakdownDescription": "Comisiones pagadas a <0>Across</0> y sus proveedores de liquidez y retransmisores",
@@ -294,15 +280,6 @@
 
   "routeSelectorModal": {
     "title": "Elige ruta"
-  },
-
-  "across": {
-    "transferTimeTitle": "Tiempo de transferencia súper rápido",
-    "transferTimeDescription": "Dependiendo del tamaño del puente, los tiempos de transferencia súper rápidos pueden variar. Los tiempos son solo estimaciones.",
-    "timeTo": "Tiempo a {{to}}",
-    "feeBreakdownTitle": "Comisiones de Across",
-    "feeBreakdownDescription": "Comisiones pagadas a <0>Across</0> y sus proveedores de liquidez y retransmisores",
-    "acrossFee": "Comisión de Across"
   },
 
   "header": {

@@ -2,6 +2,8 @@
   "reviewBridge": "ब्रिज की समीक्षा करें",
   "bridging": "ब्रिजिंग",
   "connectWallet": "वॉलेट कनेक्ट करें",
+  "connectChainWallet": "{{chain}} वॉलेट कनेक्ट करें",
+  "orAddChainRecipient": "या {{to}} प्राप्तकर्ता पता जोड़ें",
   "switchToApprove": "स्विच करें",
   "approve": "अनुमोदित करें",
   "insufficientFunds": "अपर्याप्त धनराशि",
@@ -38,7 +40,10 @@
   "ok": "ठीक है",
 
   "general": {
-    "needHelp": "मदद चाहिए? FAQs देखें"
+    "needHelp": "सहायता चाहिए? पूछे जाने वाले प्रश्न देखें",
+    "learnMore": "और जानें",
+    "bridgeAmount": "ब्रिज राशि",
+    "fee": "शुल्क"
   },
 
   "settings": {
@@ -142,6 +147,9 @@
     "mint": "मिंट करें",
     "get": "प्राप्त करें",
     "continue": "जारी रखें",
+    "connect": "कनेक्ट करें",
+    "completeCheck": "जांच पूरी करें",
+    "completeChecks": "जांचें पूरी करें",
     "approve": "अनुमोदन करें",
     "approved": "अनुमोदित",
     "approving": "अनुमोदन हो रहा है",
@@ -173,61 +181,59 @@
   },
 
   "confirmationModal": {
-    "startBridgeOn": "{{from}} पर प्रारंभ करें",
-    "forceStartBridgeOn": "{{from}} पर बलपूर्वक प्रारंभ करें",
-    "bridgeFrom": "{{from}} से ब्रिज करें",
-    "proveOn": "{{to}} पर साबित करें",
-    "getOn": "{{to}} पर प्राप्त करें",
-    "getAmountOn": "{{to}} पर {{formatted}} प्राप्त करें",
-    "waitSeconds_one": "~{{count}} सेकंड रुकें",
-    "waitSeconds_other": "~{{count}} सेकंड रुकें",
-    "waitMinutes_one": "~{{count}} मिनट रुकें",
-    "waitMinutes_other": "~{{count}} मिनट रुकें",
-    "waitHours_one": "~{{count}} घंटा रुकें",
-    "waitHours_other": "~{{count}} घंटे रुकें",
-    "waitDays_one": "~{{count}} दिन रुकें",
-    "waitDays_other": "~{{count}} दिन रुकें",
-    "prove": "{{base}} पर साबित करें",
-    "finalize": "{{to}} पर दावा करें",
-    "receiveAmountOnChain": "{{to}} पर {{receiveAmount}} {{receiveSymbol}} प्राप्त करें",
-    "receiveAmount": "{{formatted}} प्राप्त करें",
-    "approve": "{{symbol}} अनुमोदित करें",
-    "approveGasToken": "गैस टोकन अनुमोदित करें",
-  
-    "checkbox1Deposit": "मुझे समझ है कि मेरे फंड्स को {{rollup}} पर आने में लगभग ~{{mins}} मिनट लगेंगे",
-    "checkbox1Cctp": "मुझे समझ है कि मेरे फंड्स को {{to}} पर क्लेम करने योग्य होने में लगभग ~{{mins}} मिनट लगेंगे",
-    "checkbox1BridgeSeconds_one": "मुझे समझ है कि मेरे फंड्स को {{to}} पर आने में लगभग ~{{count}} सेकंड लगेंगे",
-    "checkbox1BridgeSeconds_other": "मुझे समझ है कि मेरे फंड्स को {{to}} पर आने में लगभग ~{{count}} सेकंड लगेंगे",
-    "checkbox1BridgeMinutes_one": "मुझे समझ है कि मेरे फंड्स को {{to}} पर आने में लगभग ~{{count}} मिनट लगेंगे",
-    "checkbox1BridgeMinutes_other": "मुझे समझ है कि मेरे फंड्स को {{to}} पर आने में लगभग ~{{count}} मिनट लगेंगे",
-    "checkbox1BridgeHours_one": "मुझे समझ है कि मेरे फंड्स को {{to}} पर आने में लगभग ~{{count}} घंटा लगेगा",
-    "checkbox1BridgeHours_other": "मुझे समझ है कि मेरे फंड्स को {{to}} पर आने में लगभग ~{{count}} घंटे लगेंगे",
-    "checkbox1BridgeDays_one": "मुझे समझ है कि मेरे फंड्स को {{to}} पर आने में लगभग ~{{count}} दिन लगेगा",
-    "checkbox1BridgeDays_other": "मुझे समझ है कि मेरे फंड्स को {{to}} पर आने में लगभग ~{{count}} दिन लगेंगे",
-    "opCheckbox1WithdrawalMinutes_one": "मुझे समझ है कि निकासी साबित करने के बाद मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} मिनट लगेंगे",
-    "opCheckbox1WithdrawalMinutes_other": "मुझे समझ है कि निकासी साबित करने के बाद मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} मिनट लगेंगे",
-    "opCheckbox1WithdrawalHours_one": "मुझे समझ है कि निकासी साबित करने के बाद मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} घंटा लगेगा",
-    "opCheckbox1WithdrawalHours_other": "मुझे समझ है कि निकासी साबित करने के बाद मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} घंटे लगेंगे",
-    "opCheckbox1WithdrawalDays_one": "मुझे समझ है कि निकासी साबित करने के बाद मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} दिन लगेगा",
-    "opCheckbox1WithdrawalDays_other": "मुझे समझ है कि निकासी साबित करने के बाद मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} दिन लगेंगे",
-    "arbCheckbox1WithdrawalMinutes_one": "मुझे समझ है कि मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} मिनट लगेंगे",
-    "arbCheckbox1WithdrawalMinutes_other": "मुझे समझ है कि मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} मिनट लगेंगे",
-    "arbCheckbox1WithdrawalHours_one": "मुझे समझ है कि मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} घंटा लगेगा",
-    "arbCheckbox1WithdrawalHours_other": "मुझे समझ है कि मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} घंटे लगेंगे",
-    "arbCheckbox1WithdrawalDays_one": "मुझे समझ है कि मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} दिन लगेगा",
-    "arbCheckbox1WithdrawalDays_other": "मुझे समझ है कि मेरे फंड्स को {{base}} पर दावा करने योग्य होने में लगभग ~{{count}} दिन लगेंगे",
-    "checkbox2": "मुझे समझ है कि ब्रिज एक बार शुरू होने पर इसे तेज या रद्द नहीं किया जा सकता",
-    "checkbox3": "मुझे समझ है कि नेटवर्क शुल्क अनुमानित हैं और बदलेंगे",
-    "checkbox4": "मैं पुष्टि करता/करती हूँ कि मेरा वॉलेट {{to}} का समर्थन करता है",
-  
-    "review": "समीक्षा",
-    "gasCosts": "गैस शुल्क",
-    "fees": "शुल्क",
-  
-    "acceptTerms": "शर्तें स्वीकार करें",
-    "agreeToTerms": "कृपया आगे बढ़ने से पहले निम्न शर्तों को पढ़ें और सहमत हों"
+    "goBack": "वापस जाएं",
+    "proceedAnyway": "फिर भी जारी रखें",
+
+    "noGas": {
+      "youNeedGasOn": "आपको {{to}} पर गैस की आवश्यकता है",
+      "needHelp": "सहायता चाहिए? पूछे जाने वाले प्रश्न देखें",
+      "cctp": "{{symbol}} ब्रिजिंग के लिए {{to}} पर एक अतिरिक्त लेन-देन की आवश्यकता होती है। कृपया इस ब्रिज को पूरा करने के लिए {{gas}} भरें।",
+      "opWithdrawing": "निकासी के लिए {{to}} पर 2 अतिरिक्त लेन-देन की आवश्यकता होती है। कृपया इसे पूरा करने के लिए {{gas}} भरें।",
+      "arbWithdrawing": "{{token}} निकालने के लिए {{to}} पर एक अतिरिक्त लेन-देन की आवश्यकता होती है। कृपया इसे पूरा करने के लिए {{gas}} भरें।",
+      "depositing": "बिना गैस के {{to}} पर आप कोई भी लेन-देन नहीं कर पाएंगे। कृपया ब्रिज प्रयास करने से पहले {{gas}} भरें।"
+    },
+
+    "extraTransactions": {
+      "title": "लेन-देन और प्रतीक्षा समय",
+      "checkboxTitle": "मैं निम्नलिखित को समझता और स्वीकार करता हूँ:",
+
+      "cctpDescriptionSeconds_one": "CCTP ब्रिजिंग के लिए {{to}} पर एक अतिरिक्त लेन-देन और ~{{count}} सेकंड का प्रतीक्षा समय आवश्यक है।",
+      "cctpDescriptionSeconds_other": "CCTP ब्रिजिंग के लिए {{to}} पर एक अतिरिक्त लेन-देन और ~{{count}} सेकंड का प्रतीक्षा समय आवश्यक है।",
+      "cctpDescriptionMinutes_one": "CCTP ब्रिजिंग के लिए {{to}} पर एक अतिरिक्त लेन-देन और ~{{count}} मिनट का प्रतीक्षा समय आवश्यक है।",
+      "cctpDescriptionMinutes_other": "CCTP ब्रिजिंग के लिए {{to}} पर एक अतिरिक्त लेन-देन और ~{{count}} मिनट का प्रतीक्षा समय आवश्यक है।",
+      "cctpDescriptionHours_one": "CCTP ब्रिजिंग के लिए {{to}} पर एक अतिरिक्त लेन-देन और ~{{count}} घंटा प्रतीक्षा समय आवश्यक है।",
+      "cctpDescriptionHours_other": "CCTP ब्रिजिंग के लिए {{to}} पर एक अतिरिक्त लेन-देन और ~{{count}} घंटे का प्रतीक्षा समय आवश्यक है।",
+      "cctpDescriptionDays_one": "CCTP ब्रिजिंग के लिए {{to}} पर एक अतिरिक्त लेन-देन और ~{{count}} दिन का प्रतीक्षा समय आवश्यक है।",
+      "cctpDescriptionDays_other": "CCTP ब्रिजिंग के लिए {{to}} पर एक अतिरिक्त लेन-देन और ~{{count}} दिन का प्रतीक्षा समय आवश्यक है।",
+
+      "checkbox1_one": "मुझे {{to}} पर एक अतिरिक्त लेन-देन पूरा करना होगा",
+      "checkbox1_other": "मुझे {{to}} पर 2 अतिरिक्त लेन-देन पूरे करने होंगे",
+      "checkbox2": "गैस की कीमतें प्रतीक्षा समय और लेन-देन के दौरान काफी बदल सकती हैं",
+      "checkbox3": "एक बार ब्रिज शुरू हो जाने के बाद इसे तेज या रद्द नहीं किया जा सकता"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "सुनिश्चित करें कि जिस वॉलेट में आप ब्रिज कर रहे हैं वह {{to}} को सपोर्ट करता है",
+      "description": "ब्रिज करने से पहले {{to}} समर्थन जांचें, अन्यथा आप अपना क्रिप्टो खो सकते हैं। किसी एक्सचेंज पर ब्रिज न करें।",
+      "checkboxOwnWallet": "मेरा वॉलेट {{to}} को सपोर्ट करता है",
+      "checkboxNotOwnWallet": "जिस पते पर मैं भेज रहा हूँ, वह {{to}} को सपोर्ट करता है"
+    },
+
+    "expensiveGas": {
+      "title": "महंगा ब्रिज",
+      "description": "यह ब्रिज संभवतः गैस या शुल्क में अधिक खर्च करेगा, जिससे टोकन की तुलना में लागत अधिक हो सकती है। सस्ते गैस समय का इंतजार करें या दूसरा मार्ग चुनें।"
+    },
+
+    "review": "समीक्षा करें",
+    "gasCosts": "गैस लागत",
+    "fees": "शुल्क"
   },
-  
+
+  "walletsDrawer": {
+    "title": "वॉलेट्स",
+    "evmDescription": "{{chain}} या EVM संगत वॉलेट कनेक्ट करें",
+    "svmDescription": "Solana या SVM संगत वॉलेट कनेक्ट करें"
+  },
 
   "tos": {
     "welcome": "{{name}} में आपका स्वागत है",
@@ -252,28 +258,7 @@
     "dedicatedTerms": "{{name}} सेवा की शर्तें",
     "dedicatedPrivacy": "{{name}} गोपनीयता नीति"
   },
-
-  "noGasModal": {
-    "youNeedGasOn": "{{to}} पर गैस की आवश्यकता है",
-    "needHelp": "मदद चाहिए? FAQs देखें",
-    "cctp": "{{symbol}} के ब्रिज के लिए {{to}} पर एक अतिरिक्त लेन-देन की आवश्यकता है। इस ब्रिज को पूरा करने के लिए कृपया {{to}} पर {{gas}} जोड़ें।",
-    "opWithdrawing": "{{to}} पर निकासी के लिए 2 अतिरिक्त लेन-देन की आवश्यकता होती है। कृपया इस निकासी को पूरा करने के लिए {{to}} पर {{gas}} जोड़ें।",
-    "arbWithdrawing": "{{token}} निकासी के लिए {{to}} पर एक अतिरिक्त लेन-देन की आवश्यकता होती है। कृपया {{to}} पर {{gas}} जोड़ें।",
-    "depositing": "{{to}} पर गैस के बिना आप कोई लेन-देन नहीं कर पाएंगे। कृपया इस ब्रिज का प्रयास करने से पहले {{to}} पर {{gas}} जोड़ें।",
-    "topup": "{{to}} पर गैस टॉप-अप करें",
-    "goBack": "वापस जाएं",
-    "proceedAnyway": "फिर भी जारी रखें"
-  },
-
-  "expensiveGasModal": {
-    "title": "नेटवर्क शुल्क टोकन मूल्य से अधिक होगा",
-    "notBestOption": "Superbridge इस ब्रिज राशि के लिए सबसे अच्छा विकल्प नहीं हो सकता है। कृपया <0>इन वैकल्पिक ब्रिजों</0> पर विचार करें।",
-    "bridgeAmount": "ब्रिज राशि",
-    "networkFees": "नेटवर्क शुल्क",
-    "goBack": "वापस जाएं",
-    "proceedAnyway": "फिर भी जारी रखें"
-  },
-
+  
   "feeModal": {
     "providerFees": "{{provider}} शुल्क",
     "acrossFeeBreakdownDescription": "<0>Across</0> और उनके तरलता प्रदाताओं और रिलेयर्स को भुगतान की गई फीस",
@@ -295,15 +280,6 @@
 
   "routeSelectorModal": {
     "title": "रूट चुनें"
-  },
-
-  "across": {
-    "transferTimeTitle": "सुपरफास्ट स्थानांतरण समय",
-    "transferTimeDescription": "ब्रिज के आकार के आधार पर, सुपरफास्ट स्थानांतरण समय भिन्न हो सकता है। समय केवल अनुमान हैं।",
-    "timeTo": "{{to}} के लिए समय",
-    "feeBreakdownTitle": "Across शुल्क",
-    "feeBreakdownDescription": "<0>Across</0> और उनके तरलता प्रदाताओं और रिलेयर्स को भुगतान की गई फीस",
-    "acrossFee": "Across शुल्क"
   },
 
   "header": {

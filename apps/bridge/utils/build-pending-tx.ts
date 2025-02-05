@@ -1,5 +1,3 @@
-import { Address, Hex } from "viem";
-
 import {
   ArbitrumDepositRetryableDto,
   ArbitrumWithdrawalDto,
@@ -14,6 +12,7 @@ import {
   HyperlaneMailboxDto,
   LzBridgeV2Dto,
   LzDomainDto,
+  OpInteropBridgeDto,
   PortalDepositDto,
   RouteProvider,
 } from "@/codegen/model";
@@ -26,14 +25,14 @@ import { isEth } from "@/utils/tokens/is-eth";
 
 export const buildPendingTx = (
   deployment: DeploymentDto | null,
-  account: Address,
-  recipient: Address,
+  sender: string,
+  recipient: string,
   weiAmount: bigint,
   receiveAmount: bigint,
   fromToken: Token | null,
   toToken: Token | null,
   withdrawing: boolean,
-  hash: Hex,
+  hash: string,
   force: boolean,
   provider: RouteProvider,
   hyperlaneMailboxes: HyperlaneMailboxDto[],
@@ -58,7 +57,7 @@ export const buildPendingTx = (
       updatedAt: new Date().toString(),
       metadata: {
         type: "across-bridge",
-        from: account,
+        from: sender,
         to: recipient,
         data: {
           isEth: isEth(fromToken),
@@ -97,7 +96,7 @@ export const buildPendingTx = (
 
       fromDomain: fromMailbox.domain,
       toDomain: toMailbox.domain,
-      from: account,
+      from: sender,
       to: recipient,
       token: fromToken.hyperlane?.router ?? "",
     };
@@ -125,7 +124,7 @@ export const buildPendingTx = (
       receive: undefined,
       duration: 1000 * 60 * 2,
 
-      from: account,
+      from: sender,
       fromEid: fromDomain.eId,
       toEid: toDomain.eId,
 
@@ -156,7 +155,7 @@ export const buildPendingTx = (
       receive: undefined,
       duration: 1000 * 60 * 25,
 
-      from: account,
+      from: sender,
       fromSelector: fromDomain.selector,
       toSelector: toDomain.selector,
 
@@ -184,7 +183,34 @@ export const buildPendingTx = (
       relay: undefined,
       token: fromToken.address,
       recipient,
-      sender: account,
+      sender: sender,
+      duration: 60_000 * 25,
+    };
+    return b;
+  }
+
+  if (provider === RouteProvider.OptimismInterop) {
+    const b: OpInteropBridgeDto = {
+      id: Math.random().toString(),
+      // @ts-expect-error
+      send: {
+        transactionHash: hash,
+      },
+      createdAt: new Date().toString(),
+      updatedAt: new Date().toString(),
+      fromChainId: from.id,
+      toChainId: to.id,
+      type: "interop",
+      relay: undefined,
+      from: recipient,
+      to: sender,
+      duration: 60_000,
+      metadata: {
+        inputAmount: weiAmount.toString(),
+        inputTokenAddress: fromToken.address,
+        outputAmount: weiAmount.toString(),
+        type: "op-interop-bridge",
+      },
     };
     return b;
   }
@@ -196,7 +222,7 @@ export const buildPendingTx = (
   const metadata = isEth(fromToken)
     ? {
         type: "eth-deposit",
-        from: account,
+        from: sender,
         to: recipient,
         data: {
           amount: weiAmount.toString(),
@@ -204,7 +230,7 @@ export const buildPendingTx = (
       }
     : {
         type: "token-deposit",
-        from: account,
+        from: sender,
         to: recipient,
         data: {
           amount: weiAmount.toString(),
@@ -243,8 +269,8 @@ export const buildPendingTx = (
         updatedAt: new Date().toString(),
         l1ChainId: deployment.l1ChainId,
         l2ChainId: deployment.l2ChainId,
-        from: account,
-        to: account,
+        from: sender,
+        to: recipient,
         // @ts-expect-error
         withdrawal: {
           transactionHash: hash,

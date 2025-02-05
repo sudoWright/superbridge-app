@@ -3,17 +3,19 @@ import { formatUnits } from "viem";
 import { Token } from "@/types/token";
 import { Transaction } from "@/types/transaction";
 import { formatDecimals } from "@/utils/format-decimals";
-import { isAcrossBridge, isLzBridge } from "@/utils/guards";
+import { isAcrossBridge, isHyperlaneBridge, isLzBridge } from "@/utils/guards";
 
 import { useTxAmount } from "./use-tx-amount";
+import { useTxToken } from "./use-tx-token";
 
 export function useTxAmountOutput(
   tx: Transaction | null | undefined,
   token: Token | null | undefined
 ) {
+  const fromToken = useTxToken(tx);
   const inputAmount = useTxAmount(tx, token);
 
-  if (!tx || !token) {
+  if (!tx || !token || !fromToken) {
     return null;
   }
 
@@ -36,12 +38,26 @@ export function useTxAmountOutput(
 
   if (isLzBridge(tx)) {
     const formatted = formatDecimals(
-      parseFloat(formatUnits(BigInt(tx.receiveAmount), token?.decimals ?? 18))
+      parseFloat(
+        formatUnits(BigInt(tx.receiveAmount), fromToken?.decimals ?? 18)
+      )
     );
 
     return {
       formatted,
       raw: tx.receiveAmount,
+      text: `${formatted} ${token?.symbol ?? "ETH"}`,
+    };
+  }
+
+  if (isHyperlaneBridge(tx)) {
+    const formatted = formatDecimals(
+      parseFloat(formatUnits(BigInt(tx.amount), fromToken?.decimals ?? 18))
+    );
+
+    return {
+      formatted,
+      raw: tx.amount,
       text: `${formatted} ${token?.symbol ?? "ETH"}`,
     };
   }

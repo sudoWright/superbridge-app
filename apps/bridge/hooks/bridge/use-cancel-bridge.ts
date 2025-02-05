@@ -1,13 +1,7 @@
-import { useConfigState } from "@/state/config";
-import { useModalsState } from "@/state/modals";
+import { useBridgeState } from "@/state/bridge";
 
 export const useCancelBridge = () => {
-  const setDisplayConfirmationModal =
-    useConfigState.useSetDisplayConfirmationModal();
-  const setAlerts = useModalsState.useSetAlerts();
+  const reset = useBridgeState.useReset();
 
-  return () => {
-    setAlerts([]);
-    setDisplayConfirmationModal(false);
-  };
+  return reset;
 };

@@ -2,17 +2,50 @@ import { ConnectButton } from "@rainbow-me/rainbowkit";
 
 import { useIsSuperbridge } from "@/hooks/apps/use-is-superbridge";
 import { useDeployments } from "@/hooks/deployments/use-deployments";
+import { useHasSvmChain } from "@/hooks/svm/use-has-svm-chain";
 import { useIsWidget } from "@/hooks/use-is-widget";
 import { useNavIcon } from "@/hooks/use-theme";
+import { useEvmAddress } from "@/hooks/wallets/use-evm-address";
+import { useSvmAddress } from "@/hooks/wallets/use-svm-address";
+import { useConfigState } from "@/state/config";
 
 import { TokenBanner } from "./banners/token-banner";
 import { HeaderLinks } from "./header/header-links";
-import { SBLogo, SBLogoSmall } from "./icons";
+import { IconWallet, SBLogo, SBLogoSmall } from "./icons";
+import { Button } from "./ui/button";
+import { EvmWalletAvatar, SvmWalletAvatar } from "./wallets/wallet-avatar";
+
+function WalletDrawerButton() {
+  const setWalletDrawer = useConfigState.useSetWalletDrawer();
+  const evmAddress = useEvmAddress();
+  const svmAddress = useSvmAddress();
+
+  return (
+    <Button
+      onClick={() => {
+        setWalletDrawer(true);
+      }}
+      className="flex items-center gap-2 bg-card text-foreground h-10 px-5 rounded-full transition-all hover:scale-105"
+    >
+      {!svmAddress && !evmAddress ? (
+        <span>Connect</span>
+      ) : (
+        <div className="flex relative -ml-2 [&>*:nth-child(1)]:z-10 [&>*:nth-child(2)]:-translate-x-1">
+          <EvmWalletAvatar className="h-6 w-6 rounded-full" />
+          <SvmWalletAvatar className="h-6 w-6 rounded-full" />
+        </div>
+      )}
+
+      <IconWallet className="w-5 h-5 fill-foreground" />
+    </Button>
+  );
+}
 
 export function Header() {
   const deployments = useDeployments();
   const isSuperbridge = useIsSuperbridge();
   const navIcon = useNavIcon();
+  const hasSvmChain = useHasSvmChain();
 
   const widget = useIsWidget();
 
@@ -43,16 +76,21 @@ export function Header() {
 
       <TokenBanner />
 
-      <div className="flex gap-3">
-        <ConnectButton
-          chainStatus="icon"
-          label="Connect"
-          showBalance={{ smallScreen: false, largeScreen: false }}
-          accountStatus={{
-            smallScreen: "avatar",
-            largeScreen: "avatar",
-          }}
-        />
+      <div className="flex gap-2">
+        {hasSvmChain ? (
+          <WalletDrawerButton />
+        ) : (
+          <ConnectButton
+            chainStatus="icon"
+            label="Connect"
+            showBalance={{ smallScreen: false, largeScreen: false }}
+            accountStatus={{
+              smallScreen: "avatar",
+              largeScreen: "avatar",
+            }}
+          />
+        )}
+
         <HeaderLinks />
       </div>
     </nav>

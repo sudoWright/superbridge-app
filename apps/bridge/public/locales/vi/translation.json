@@ -2,6 +2,8 @@
   "reviewBridge": "Xem lại cầu nối",
   "bridging": "Đang tạo cầu nối",
   "connectWallet": "Kết nối ví",
+  "connectChainWallet": "Kết nối ví {{chain}}",
+  "orAddChainRecipient": "Hoặc thêm địa chỉ người nhận {{to}}",
   "switchToApprove": "Chuyển đổi",
   "approve": "Phê duyệt",
   "insufficientFunds": "Số dư không đủ",
@@ -38,7 +40,10 @@
   "ok": "Ok",
 
   "general": {
-    "needHelp": "Cần giúp đỡ? Xem Câu hỏi thường gặp"
+    "needHelp": "Cần trợ giúp? Xem Câu hỏi thường gặp",
+    "learnMore": "Tìm hiểu thêm",
+    "bridgeAmount": "Số tiền cần chuyển",
+    "fee": "phí"
   },
 
   "settings": {
@@ -142,6 +147,9 @@
     "mint": "Đúc",
     "get": "Nhận",
     "continue": "Tiếp tục",
+    "connect": "Kết nối",
+    "completeCheck": "Hoàn thành kiểm tra",
+    "completeChecks": "Hoàn thành tất cả kiểm tra",
     "approve": "Phê duyệt",
     "approved": "Đã phê duyệt",
     "approving": "Đang phê duyệt",
@@ -173,59 +181,58 @@
   },
 
   "confirmationModal": {
-    "startBridgeOn": "Bắt đầu trên {{from}}",
-    "forceStartBridgeOn": "Bắt đầu cưỡng bức trên {{from}}",
-    "bridgeFrom": "Kết nối từ {{from}}",
-    "proveOn": "Chứng minh trên {{to}}",
-    "getOn": "Nhận trên {{to}}",
-    "getAmountOn": "Nhận {{formatted}} trên {{to}}",
-    "waitSeconds_one": "Đợi khoảng ~{{count}} giây",
-    "waitSeconds_other": "Đợi khoảng ~{{count}} giây",
-    "waitMinutes_one": "Đợi khoảng ~{{count}} phút",
-    "waitMinutes_other": "Đợi khoảng ~{{count}} phút",
-    "waitHours_one": "Đợi khoảng ~{{count}} giờ",
-    "waitHours_other": "Đợi khoảng ~{{count}} giờ",
-    "waitDays_one": "Đợi khoảng ~{{count}} ngày",
-    "waitDays_other": "Đợi khoảng ~{{count}} ngày",
-    "prove": "Chứng minh trên {{base}}",
-    "finalize": "Yêu cầu trên {{to}}",
-    "receiveAmountOnChain": "Nhận {{receiveAmount}} {{receiveSymbol}} trên {{to}}",
-    "receiveAmount": "Nhận {{formatted}}",
-    "approve": "Phê duyệt {{symbol}}",
-    "approveGasToken": "Phê duyệt token gas",
+    "goBack": "Quay lại",
+    "proceedAnyway": "Tiếp tục dù sao",
 
-    "checkbox1Deposit": "Tôi hiểu sẽ mất khoảng ~{{mins}} phút để tiền đến {{rollup}}",
-    "checkbox1Cctp": "Tôi hiểu sẽ mất khoảng ~{{mins}} phút cho đến khi tôi có thể yêu cầu tiền trên {{to}}",
-    "checkbox1BridgeSeconds_one": "Tôi hiểu sẽ mất khoảng ~{{count}} giây để tiền đến {{to}}",
-    "checkbox1BridgeSeconds_other": "Tôi hiểu sẽ mất khoảng ~{{count}} giây để tiền đến {{to}}",
-    "checkbox1BridgeMinutes_one": "Tôi hiểu sẽ mất khoảng ~{{count}} phút để tiền đến {{to}}",
-    "checkbox1BridgeMinutes_other": "Tôi hiểu sẽ mất khoảng ~{{count}} phút để tiền đến {{to}}",
-    "checkbox1BridgeHours_one": "Tôi hiểu sẽ mất khoảng ~{{count}} giờ để tiền đến {{to}}",
-    "checkbox1BridgeHours_other": "Tôi hiểu sẽ mất khoảng ~{{count}} giờ để tiền đến {{to}}",
-    "checkbox1BridgeDays_one": "Tôi hiểu sẽ mất khoảng ~{{count}} ngày để tiền đến {{to}}",
-    "checkbox1BridgeDays_other": "Tôi hiểu sẽ mất khoảng ~{{count}} ngày để tiền đến {{to}}",
-    "opCheckbox1WithdrawalMinutes_one": "Tôi hiểu sẽ mất khoảng ~{{count}} phút cho đến khi tiền có thể được yêu cầu trên {{base}} sau khi tôi chứng minh việc rút tiền",
-    "opCheckbox1WithdrawalMinutes_other": "Tôi hiểu sẽ mất khoảng ~{{count}} phút cho đến khi tiền có thể được yêu cầu trên {{base}} sau khi tôi chứng minh việc rút tiền",
-    "opCheckbox1WithdrawalHours_one": "Tôi hiểu sẽ mất khoảng ~{{count}} giờ cho đến khi tiền có thể được yêu cầu trên {{base}} sau khi tôi chứng minh việc rút tiền",
-    "opCheckbox1WithdrawalHours_other": "Tôi hiểu sẽ mất khoảng ~{{count}} giờ cho đến khi tiền có thể được yêu cầu trên {{base}} sau khi tôi chứng minh việc rút tiền",
-    "opCheckbox1WithdrawalDays_one": "Tôi hiểu sẽ mất khoảng ~{{count}} ngày cho đến khi tiền có thể được yêu cầu trên {{base}} sau khi tôi chứng minh việc rút tiền",
-    "opCheckbox1WithdrawalDays_other": "Tôi hiểu sẽ mất khoảng ~{{count}} ngày cho đến khi tiền có thể được yêu cầu trên {{base}} sau khi tôi chứng minh việc rút tiền",
-    "arbCheckbox1WithdrawalMinutes_one": "Tôi hiểu sẽ mất khoảng ~{{count}} phút cho đến khi tiền của tôi có thể được yêu cầu trên {{base}}",
-    "arbCheckbox1WithdrawalMinutes_other": "Tôi hiểu sẽ mất khoảng ~{{count}} phút cho đến khi tiền của tôi có thể được yêu cầu trên {{base}}",
-    "arbCheckbox1WithdrawalHours_one": "Tôi hiểu sẽ mất khoảng ~{{count}} giờ cho đến khi tiền của tôi có thể được yêu cầu trên {{base}}",
-    "arbCheckbox1WithdrawalHours_other": "Tôi hiểu sẽ mất khoảng ~{{count}} giờ cho đến khi tiền của tôi có thể được yêu cầu trên {{base}}",
-    "arbCheckbox1WithdrawalDays_one": "Tôi hiểu sẽ mất khoảng ~{{count}} ngày cho đến khi tiền của tôi có thể được yêu cầu trên {{base}}",
-    "arbCheckbox1WithdrawalDays_other": "Tôi hiểu sẽ mất khoảng ~{{count}} ngày cho đến khi tiền của tôi có thể được yêu cầu trên {{base}}",
-    "checkbox2": "Tôi hiểu một khi kết nối bắt đầu, không thể tăng tốc hoặc hủy",
-    "checkbox3": "Tôi hiểu phí mạng chỉ là ước tính và sẽ thay đổi",
-    "checkbox4": "Tôi xác nhận ví của tôi hỗ trợ {{to}}",
+    "noGas": {
+      "youNeedGasOn": "Bạn cần gas trên {{to}}",
+      "needHelp": "Cần trợ giúp? Xem Câu hỏi thường gặp",
+      "cctp": "Chuyển {{symbol}} yêu cầu một giao dịch bổ sung trên {{to}}. Vui lòng nạp {{gas}} để hoàn tất giao dịch.",
+      "opWithdrawing": "Rút tiền yêu cầu 2 giao dịch bổ sung trên {{to}}. Vui lòng nạp {{gas}} để hoàn tất rút tiền.",
+      "arbWithdrawing": "Rút {{token}} yêu cầu một giao dịch bổ sung trên {{to}}. Vui lòng nạp {{gas}} để hoàn tất rút tiền.",
+      "depositing": "Không có gas trên {{to}}, bạn sẽ không thể thực hiện bất kỳ giao dịch nào. Vui lòng nạp {{gas}} trước khi thực hiện chuyển khoản."
+    },
+
+    "extraTransactions": {
+      "title": "Giao dịch và thời gian chờ",
+      "checkboxTitle": "Tôi hiểu và xác nhận các điều sau:",
+
+      "cctpDescriptionSeconds_one": "Chuyển qua CCTP yêu cầu một giao dịch bổ sung trên {{to}} và thời gian chờ khoảng {{count}} giây.",
+      "cctpDescriptionSeconds_other": "Chuyển qua CCTP yêu cầu một giao dịch bổ sung trên {{to}} và thời gian chờ khoảng {{count}} giây.",
+      "cctpDescriptionMinutes_one": "Chuyển qua CCTP yêu cầu một giao dịch bổ sung trên {{to}} và thời gian chờ khoảng {{count}} phút.",
+      "cctpDescriptionMinutes_other": "Chuyển qua CCTP yêu cầu một giao dịch bổ sung trên {{to}} và thời gian chờ khoảng {{count}} phút.",
+      "cctpDescriptionHours_one": "Chuyển qua CCTP yêu cầu một giao dịch bổ sung trên {{to}} và thời gian chờ khoảng {{count}} giờ.",
+      "cctpDescriptionHours_other": "Chuyển qua CCTP yêu cầu một giao dịch bổ sung trên {{to}} và thời gian chờ khoảng {{count}} giờ.",
+      "cctpDescriptionDays_one": "Chuyển qua CCTP yêu cầu một giao dịch bổ sung trên {{to}} và thời gian chờ khoảng {{count}} ngày.",
+      "cctpDescriptionDays_other": "Chuyển qua CCTP yêu cầu một giao dịch bổ sung trên {{to}} và thời gian chờ khoảng {{count}} ngày.",
+
+      "checkbox1_one": "Tôi cần thực hiện một giao dịch bổ sung trên {{to}}",
+      "checkbox1_other": "Tôi cần thực hiện 2 giao dịch bổ sung trên {{to}}",
+      "checkbox2": "Giá gas có thể thay đổi đáng kể trong thời gian chờ và giữa các giao dịch",
+      "checkbox3": "Một khi quá trình chuyển khoản bắt đầu, nó không thể được tăng tốc hoặc hủy bỏ"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "Đảm bảo ví nhận của bạn hỗ trợ {{to}}",
+      "description": "Kiểm tra xem {{to}} có được hỗ trợ trước khi chuyển khoản, nếu không bạn có thể mất tiền điện tử. Không chuyển vào sàn giao dịch.",
+      "checkboxOwnWallet": "Ví của tôi hỗ trợ {{to}}",
+      "checkboxNotOwnWallet": "Địa chỉ tôi gửi đến hỗ trợ {{to}}"
+    },
+
+    "expensiveGas": {
+      "title": "Phí gas cao",
+      "description": "Giao dịch này có thể tốn nhiều phí gas hơn giá trị của token được chuyển. Hãy cân nhắc chờ đợi giá gas rẻ hơn hoặc chọn một tuyến đường khác."
+    },
 
     "review": "Xem lại",
     "gasCosts": "Chi phí gas",
-    "fees": "Phí",
+    "fees": "Phí"
+  },
 
-    "acceptTerms": "Chấp nhận điều khoản",
-    "agreeToTerms": "Vui lòng đọc và đồng ý với các điều khoản dưới đây trước khi tiếp tục"
+  "walletsDrawer": {
+    "title": "Ví",
+    "evmDescription": "Kết nối ví {{chain}} hoặc ví tương thích EVM",
+    "svmDescription": "Kết nối ví tương thích với Solana hoặc SVM"
   },
 
   "tos": {
@@ -252,27 +259,6 @@
     "dedicatedPrivacy": "Chính sách Quyền riêng tư của {{name}}"
   },
 
-  "noGasModal": {
-    "youNeedGasOn": "Bạn cần gas trên {{to}}",
-    "needHelp": "Cần giúp đỡ? Xem Câu hỏi thường gặp",
-    "cctp": "Cầu nối {{symbol}} yêu cầu một giao dịch bổ sung trên {{to}}. Vui lòng nạp thêm {{gas}} trên {{to}} để hoàn thành cầu nối này.",
-    "opWithdrawing": "Rút tiền yêu cầu 2 giao dịch bổ sung trên {{to}}. Vui lòng nạp thêm {{gas}} trên {{to}} để hoàn thành giao dịch rút tiền này.",
-    "arbWithdrawing": "Rút {{token}} yêu cầu một giao dịch bổ sung trên {{to}}. Vui lòng nạp thêm {{gas}} trên {{to}} để hoàn thành giao dịch rút tiền này.",
-    "depositing": "Không có gas trên {{to}}, bạn sẽ không thể thực hiện bất kỳ giao dịch nào. Vui lòng nạp thêm {{gas}} trên {{to}} trước khi thử cầu nối này.",
-    "topup": "Nạp gas trên {{to}}",
-    "goBack": "Quay lại",
-    "proceedAnyway": "Tiếp tục dù sao đi nữa"
-  },
-
-  "expensiveGasModal": {
-    "title": "Phí mạng cao hơn giá trị của mã token",
-    "notBestOption": "Superbridge có thể không phải là lựa chọn tốt nhất cho số tiền cầu nối này. Vui lòng xem xét <0>các cầu nối thay thế này</0>.",
-    "bridgeAmount": "Số tiền cầu nối",
-    "networkFees": "Phí mạng",
-    "goBack": "Quay lại",
-    "proceedAnyway": "Tiếp tục dù sao đi nữa"
-  },
-
   "feeModal": {
     "providerFees": "Phí của {{provider}}",
     "acrossFeeBreakdownDescription": "Phí trả cho <0>Across</0> và các nhà cung cấp thanh khoản và tiếp sức của họ",
@@ -294,15 +280,6 @@
 
   "routeSelectorModal": {
     "title": "Chọn lộ trình"
-  },
-
-  "across": {
-    "transferTimeTitle": "Thời gian chuyển siêu nhanh",
-    "transferTimeDescription": "Thời gian chuyển siêu nhanh có thể khác nhau tùy thuộc vào kích thước cầu nối. Thời gian chỉ là ước tính.",
-    "timeTo": "Thời gian đến {{to}}",
-    "feeBreakdownTitle": "Phí Across",
-    "feeBreakdownDescription": "Phí trả cho <0>Across</0> và các nhà cung cấp thanh khoản và tiếp sức của họ",
-    "acrossFee": "Phí Across"
   },
 
   "header": {

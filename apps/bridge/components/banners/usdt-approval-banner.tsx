@@ -1,8 +1,8 @@
 import { Address, checksumAddress, isAddress } from "viem";
 
+import { useTokenBalance } from "@/hooks/balances/use-token-balance";
 import { useBridgeGasEstimateStatus } from "@/hooks/bridge/use-bridge-gas-estimate";
 import { useSelectedToken } from "@/hooks/tokens";
-import { useTokenBalance } from "@/hooks/use-balances";
 import { useWeiAmount } from "@/hooks/use-wei-amount";
 
 import { IconUSDT } from "../icons";

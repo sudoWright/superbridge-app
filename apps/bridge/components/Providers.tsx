@@ -5,14 +5,21 @@ import {
   lightTheme,
 } from "@rainbow-me/rainbowkit";
 import "@rainbow-me/rainbowkit/styles.css";
+import {
+  ConnectionProvider,
+  WalletProvider,
+} from "@solana/wallet-adapter-react";
+import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
+import "@solana/wallet-adapter-react-ui/styles.css";
+import { PhantomWalletAdapter } from "@solana/wallet-adapter-wallets";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useTheme as useNextTheme } from "next-themes";
-import { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Chain } from "viem";
 import { WagmiProvider } from "wagmi";
 
-import { useFromChain } from "@/hooks/use-chain";
+import { useFromChain, useToChain } from "@/hooks/use-chain";
 import { useChains } from "@/hooks/use-chains";
 import { useIsWidget } from "@/hooks/use-is-widget";
 import { useMetadata } from "@/hooks/use-metadata";
@@ -107,8 +114,28 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
-        <Web3Provider>{children}</Web3Provider>
+        <Web3Provider>
+          <SolanaProviders>{children}</SolanaProviders>
+        </Web3Provider>
       </QueryClientProvider>
     </ThemeProvider>
+  );
+}
+
+function SolanaProviders({ children }: { children: React.ReactNode }) {
+  const from = useFromChain();
+
+  const wallets = useMemo(() => [new PhantomWalletAdapter()], []);
+
+  return (
+    <ConnectionProvider
+      endpoint={
+        from?.rpcUrls.default.http[0] ?? "https://api.mainnet-beta.solana.com"
+      }
+    >
+      <WalletProvider wallets={wallets} autoConnect>
+        <WalletModalProvider>{children}</WalletModalProvider>
+      </WalletProvider>
+    </ConnectionProvider>
   );
 }

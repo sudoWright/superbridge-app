@@ -32,12 +32,11 @@ import { useApprove } from "@/hooks/approvals/use-approve";
 import { useApproveGasEstimate } from "@/hooks/approvals/use-approve-gas-estimate";
 import { useApproveGasToken } from "@/hooks/approvals/use-approve-gas-token";
 import { useApproveGasTokenGasEstimate } from "@/hooks/approvals/use-approve-gas-token-gas-estimate";
-import { useBridge } from "@/hooks/bridge/use-bridge";
 import { useBridgeGasEstimate } from "@/hooks/bridge/use-bridge-gas-estimate";
-import { useSubmitBridge } from "@/hooks/bridge/use-submit-bridge";
-import { useCustomGasTokenAddress } from "@/hooks/custom-gas-token/use-custom-gas-token-address";
+import { useInitiateBridge } from "@/hooks/bridge/use-initiate-bridge";
 import { useDeployment } from "@/hooks/deployments/use-deployment";
 import { useHelpCenterLinkByProvider } from "@/hooks/help/use-help-center-link";
+import { useRecipient, useSender } from "@/hooks/recipient/use-recipient";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
 import {
   useDestinationToken,
@@ -75,12 +74,13 @@ import {
 import { isEth } from "@/utils/tokens/is-eth";
 
 const useNeedsApprove = () => {
+  const fromChain = useFromChain();
   const fromToken = useSelectedToken();
   const toToken = useDestinationToken();
   const isArbitrumDeposit = useIsArbitrumDeposit();
   const deployment = useDeployment();
 
-  if (isEth(fromToken)) return false;
+  if (isEth(fromToken) || fromChain?.solana) return false;
   if (isArbitrumDeposit && deployment?.arbitrumNativeToken && isEth(toToken)) {
     // gets handled by gasTokenApproval
     return false;
@@ -150,7 +150,6 @@ const usePreSubmissionProgressRows = () => {
   const fromToken = useSelectedToken();
   const token = useMultichainToken();
   const withdrawing = useIsWithdrawal();
-  const submittedHash = useBridgeState.useBridgeTransactionHash();
   const initiatingChain = useInitiatingChain();
   const isOptimismForcedWithdrawal = useIsOptimismForcedWithdrawal();
 
@@ -160,7 +159,7 @@ const usePreSubmissionProgressRows = () => {
   const receive = useReceiveAmount();
   const route = useSelectedBridgeRoute();
 
-  const onSubmitBridge = useSubmitBridge();
+  const onInitiateBridge = useInitiateBridge();
 
   const needsApprove = useNeedsApprove();
   const approved = useApproved();
@@ -175,6 +174,7 @@ const usePreSubmissionProgressRows = () => {
     approvedGasToken,
     withdrawing,
     waitingForSignature,
+    routeLoading: route.isLoading,
   })
     .with({ waitingForSignature: true }, () => ({
       onSubmit: () => {},
@@ -191,9 +191,9 @@ const usePreSubmissionProgressRows = () => {
       })
     )
     .otherwise(() => ({
-      onSubmit: onSubmitBridge,
+      onSubmit: onInitiateBridge,
       buttonText: t("buttons.start"),
-      disabled: false,
+      disabled: route.isLoading,
     }));
 
   const preSubmissionLineItems: ActivityStep[] =
@@ -313,12 +313,10 @@ const usePreSubmissionProgressRows = () => {
 };
 
 const ApproveButton = () => {
-  const bridge = useBridge();
   const approve = useApprove();
   const { t } = useTranslation();
   const approveGasEstimate = useApproveGasEstimate();
   const fromToken = useSelectedToken();
-  const withdrawing = useIsWithdrawal();
   const from = useFromChain();
   const to = useToChain();
   const account = useAccount();
@@ -345,8 +343,6 @@ const ApproveButton = () => {
   const { onSubmit, buttonText, disabled } = match({
     approved,
     waitingForApproveSignature,
-    bridge,
-    withdrawing,
   })
     .with({ approved: true }, () => ({
       onSubmit: () => {},
@@ -430,11 +426,8 @@ export const ApproveGasTokenButton = () => {
   const { t } = useTranslation();
   const approveGasTokenGasEstimate = useApproveGasTokenGasEstimate();
   const fromToken = useSelectedToken();
-  const withdrawing = useIsWithdrawal();
   const from = useFromChain();
   const account = useAccount();
-  const deployment = useDeployment();
-  const customGasToken = useCustomGasTokenAddress(deployment?.id);
   const approveGasToken = useApproveGasToken();
   const switchChain = useSwitchChain();
   const approved = useApprovedGasToken();
@@ -449,12 +442,8 @@ export const ApproveGasTokenButton = () => {
   }
 
   const { onSubmit, buttonText, disabled } = match({
-    withdrawing,
-    customGasToken,
-    family: deployment?.family,
     approved,
     waitingForSignature,
-    needsApprove,
   })
     .with({ approved: true }, () => ({
       onSubmit: () => {},
@@ -523,12 +512,12 @@ export const ConfirmationModalStartTab = () => {
 
   const from = useFromChain();
   const to = useToChain();
-  const account = useAccount();
+  const sender = useSender();
   const receive = useReceiveAmount();
   const route = useSelectedBridgeRoute();
   const isOptimismForcedWithdrawal = useIsOptimismForcedWithdrawal();
 
-  const recipientAddress = useConfigState.useRecipientAddress();
+  const recipient = useRecipient();
 
   const lastSubmittedTx = useLatestSubmittedTx();
   const submittedLineItems = useProgressRows(lastSubmittedTx) || [];
@@ -602,8 +591,8 @@ export const ConfirmationModalStartTab = () => {
             receivedAmount={receive.data?.token.amount.toString() ?? null}
             token={token}
             provider={route.data?.id ?? null}
-            sender={account.address ?? "0x"}
-            recipient={recipientAddress}
+            sender={sender}
+            recipient={recipient}
             transferTime={transferTime.data ?? ""}
           />
         </div>

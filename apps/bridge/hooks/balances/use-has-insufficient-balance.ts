@@ -1,6 +1,6 @@
 import { useSelectedToken } from "../tokens";
-import { useTokenBalance } from "../use-balances";
 import { useWeiAmount } from "../use-wei-amount";
+import { useTokenBalance } from "./use-token-balance";
 
 export const useHasInsufficientBalance = () => {
   const token = useSelectedToken();

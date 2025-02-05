@@ -1,42 +1,45 @@
 import clsx from "clsx";
-import { isAddressEqual } from "viem";
-import { useAccount } from "wagmi";
 
+import { useAddressProfile } from "@/hooks/profiles/use-address-profile";
+import { useRecipient, useSender } from "@/hooks/recipient/use-recipient";
+import { useFromChain, useToChain } from "@/hooks/use-chain";
 import { useModal } from "@/hooks/use-modal";
-import { useConfigState } from "@/state/config";
+import { isAddressEqual } from "@/utils/is-address-equal";
 
 import { IconWallet } from "../icons";
 
 export const Recipient = () => {
-  const recipientName = useConfigState.useRecipientName();
-  const recipientAddress = useConfigState.useRecipientAddress();
-  const account = useAccount();
+  const sender = useSender();
+  const recipient = useRecipient();
+  const from = useFromChain();
+  const to = useToChain();
   const recipientAddressModal = useModal("RecipientAddress");
+
+  const recipientProfile = useAddressProfile(to, recipient);
 
   return (
     <div
       className="flex items-center justify-between shrink-0"
-      onClick={!account.address ? () => {} : () => recipientAddressModal.open()}
+      onClick={!sender ? () => {} : () => recipientAddressModal.open()}
     >
-      {!account.address ? (
+      {!sender ? (
         <span className={"text-xs text-muted-foreground"}>{/* empty */}</span>
       ) : (
         <div
           className={clsx(
             `h-5 flex justify-center items-center gap-1 px-2 py-1 mr-0.5 rounded-full cursor-pointer hover:scale-105 transition-all bg-card`,
-            recipientAddress &&
-              !isAddressEqual(account.address, recipientAddress) &&
+            recipient &&
+              !isAddressEqual(from, sender, to, recipient) &&
               "bg-card text-foreground"
           )}
         >
-          {recipientAddress &&
-          !isAddressEqual(account.address, recipientAddress) ? (
+          {recipient && !isAddressEqual(from, sender, to, recipient) ? (
             <>
               <span className="text-[10px] font-button leading-none">
-                {recipientName
-                  ? recipientName
-                  : `${recipientAddress.slice(0, 4)}...${recipientAddress.slice(
-                      recipientAddress.length - 4
+                {recipientProfile.data?.name
+                  ? recipientProfile.data?.name
+                  : `${recipient.slice(0, 4)}...${recipient.slice(
+                      recipient.length - 4
                     )}`}
               </span>
               <IconWallet className="w-3 h-3 fill-foreground" />

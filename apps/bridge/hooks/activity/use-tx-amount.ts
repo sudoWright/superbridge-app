@@ -10,6 +10,7 @@ import {
   isForcedWithdrawal,
   isHyperlaneBridge,
   isLzBridge,
+  isOpInteropBridge,
 } from "@/utils/guards";
 
 export function useTxAmount(
@@ -34,6 +35,10 @@ export function useTxAmount(
     symbol = token?.symbol ?? "ETH";
   } else if (isHyperlaneBridge(tx) || isLzBridge(tx) || isCcipBridge(tx)) {
     amount = tx.amount;
+    decimals = token?.decimals ?? 18;
+    symbol = token?.symbol ?? "ETH";
+  } else if (isOpInteropBridge(tx)) {
+    amount = tx.metadata.inputAmount;
     decimals = token?.decimals ?? 18;
     symbol = token?.symbol ?? "ETH";
   } else {

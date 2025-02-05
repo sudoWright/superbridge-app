@@ -5,8 +5,8 @@ import { P, match } from "ts-pattern";
 import { Address, isAddress, isAddressEqual } from "viem";
 
 import { Input } from "@/components/ui/input";
+import { useTokenBalances } from "@/hooks/balances/use-token-balances";
 import { useDeployment } from "@/hooks/deployments/use-deployment";
-import { useTokenBalances } from "@/hooks/use-balances";
 import { useFromChain, useToChain } from "@/hooks/use-chain";
 import { useModal } from "@/hooks/use-modal";
 import { useTrackEvent } from "@/hooks/use-track-event";

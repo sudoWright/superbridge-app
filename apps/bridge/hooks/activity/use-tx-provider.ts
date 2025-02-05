@@ -7,6 +7,7 @@ import {
   isCcipBridge,
   isCctpBridge,
   isLzBridge,
+  isOpInteropBridge,
   isOptimismDeposit,
   isOptimismForcedWithdrawal,
   isOptimismWithdrawal,
@@ -20,6 +21,7 @@ export const useTxProvider = (tx: Transaction | undefined | null) => {
   if (isOptimismWithdrawal(tx)) return RouteProvider.OptimismWithdrawal;
   if (isOptimismForcedWithdrawal(tx))
     return RouteProvider.OptimismForcedWithdrawal;
+  if (isOpInteropBridge(tx)) return RouteProvider.OptimismInterop;
   if (isAcrossBridge(tx)) return RouteProvider.Across;
   if (isCctpBridge(tx)) return RouteProvider.Cctp;
   if (isLzBridge(tx)) return RouteProvider.Lz;

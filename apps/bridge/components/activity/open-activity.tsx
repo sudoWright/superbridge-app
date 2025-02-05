@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { P, match } from "ts-pattern";
-import { useAccount } from "wagmi";
 
 import { useDeployments } from "@/hooks/deployments/use-deployments";
 import { useRecentlyFaultProofUpgradedDeployments } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked";
@@ -12,6 +11,8 @@ import { useInProgressTxCount } from "@/hooks/use-in-progress-tx-count";
 import { useStatusCheck } from "@/hooks/use-status-check";
 import { useTrackEvent } from "@/hooks/use-track-event";
 import { useTransactions } from "@/hooks/use-transactions";
+import { useEvmAddress } from "@/hooks/wallets/use-evm-address";
+import { useSvmAddress } from "@/hooks/wallets/use-svm-address";
 import { useConfigState } from "@/state/config";
 import { usePendingTransactions } from "@/state/pending-txs";
 import { getInitiatingHash } from "@/utils/initiating-tx-hash";
@@ -63,7 +64,8 @@ export const OpenActivity = ({}) => {
     threshold: 0.9,
     delay: 300,
   });
-  const account = useAccount();
+  const evmAddress = useEvmAddress();
+  const svmAddress = useSvmAddress();
   const setDisplayTransactions = useConfigState.useSetDisplayTransactions();
   const pendingTransactions = usePendingTransactions.useTransactions();
   const {
@@ -106,7 +108,7 @@ export const OpenActivity = ({}) => {
 
   return (
     <main
-      className="flex items-start justify-center scroll-smooth overflow-y-scroll w-screen h-dvh fixed inset-0 px-2 md:px-0 py-16 md:py-20 z-[25]"
+      className="flex items-start justify-center scroll-smooth overflow-y-scroll w-screen h-dvh fixed inset-0 px-2 md:px-0 py-20 md:py-20 z-[25]"
       key="bridgeMain"
       onClick={() => {
         setDisplayTransactions(false);
@@ -132,7 +134,7 @@ export const OpenActivity = ({}) => {
       >
         <div
           className={clsx(
-            account.address && "pl-6 pr-3.5",
+            (evmAddress || svmAddress) && "pl-6 pr-3.5",
             "flex items-center gap-3 bg-card px-6 py-3 rounded-full shadow-sm"
           )}
         >
@@ -140,33 +142,33 @@ export const OpenActivity = ({}) => {
             {t("activity.activity")}
           </h1>
 
-          {account.address && (
-            <span className="bg-muted rounded-full text-xs text-muted-foreground px-3 py-1 h-6">
-              {account.address.slice(0, 4)}&hellip;
-              {account.address.slice(account.address.length - 4)}
-            </span>
-          )}
-        </div>
-
-        {/* <div
-              className={`bg-muted flex items-center justify-center w-6 h-6 text-center rounded-full ${
-                inProgressCount <= 0 ? "hidden" : "visible"
-              }`}
-            >
-              <span className="text-xs  text-foreground">
-                {inProgressCount}
+          <div className="flex gap-1 items-center">
+            {evmAddress && (
+              <span className="bg-muted rounded-full text-xs text-muted-foreground px-3 py-1 h-6">
+                {evmAddress.slice(0, 4)}&hellip;
+                {evmAddress.slice(evmAddress.length - 4)}
               </span>
-            </div> */}
+            )}
+
+            {svmAddress && (
+              <span className="bg-muted rounded-full text-xs text-muted-foreground px-3 py-1 h-6">
+                {svmAddress.slice(0, 4)}&hellip;
+                {svmAddress.slice(svmAddress.length - 4)}
+              </span>
+            )}
+          </div>
+        </div>
 
         {match({
           statusCheck,
           isError,
           isLoading,
           transactions,
-          account,
+          evmAddress,
+          svmAddress,
           pendingTransactions,
         })
-          .with({ account: { address: undefined } }, () => (
+          .with({ evmAddress: undefined, svmAddress: undefined }, () => (
             <div className="flex px-6 py-3 shadow-sm rounded-full justify-center items-center h-full bg-card">
               <span className="text-muted-foreground text-sm">
                 {t("activity.connectWallet")}

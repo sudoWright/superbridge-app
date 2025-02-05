@@ -34,17 +34,13 @@ export const useSelectedBridgeRoute = () => {
   const routeId = useConfigState.useRouteId();
   const validRouteIds = useValidRouteIds(routeId);
 
-  if (routes.isLoading) {
-    return { isLoading: true, data: null };
-  }
-
   // take first successful otherwise take first
   if (!routeId) {
     const successful = routes.data?.results.find(
       (x) => !isRouteQuoteError(x.result)
     );
     return {
-      isLoading: false,
+      isLoading: routes.isLoading,
       data: successful ?? routes.data?.results[0] ?? null,
     };
   }
@@ -54,7 +50,7 @@ export const useSelectedBridgeRoute = () => {
   // we switch direction the withdrawal won't render. So ensure
   // we take the opposite
   return {
-    isLoading: false,
+    isLoading: routes.isLoading,
     data:
       routes.data?.results.find((x) => validRouteIds.includes(x.id)) ?? null,
   };

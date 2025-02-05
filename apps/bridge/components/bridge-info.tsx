@@ -1,6 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { Address } from "viem";
-import { useEnsName } from "wagmi";
 
 import { ChainDto, RouteProvider } from "@/codegen/model";
 import {
@@ -15,15 +13,28 @@ import {
   RouteProviderName,
 } from "@/components/route-provider-icon";
 import { TokenIcon } from "@/components/token-icon";
+import { useAddressProfile } from "@/hooks/profiles/use-address-profile";
 import { useModal } from "@/hooks/use-modal";
 import { MultiChainToken } from "@/types/token";
+import { useExplorerLink } from "@/utils/transaction-link";
 
-export const Ens = ({ address }: { address: string | null }) => {
-  const a = useEnsName({ address: address as Address });
+export const useAddressMeta = (
+  chain: ChainDto | null,
+  address: string | null | undefined
+) => {
+  const profile = useAddressProfile(chain, address);
+  const link = useExplorerLink("address", address || "", chain)?.link;
 
-  return (
-    a.data ?? address?.slice(0, 6) + "..." + address?.slice(address.length - 6)
-  );
+  if (!address || !chain) {
+    return null;
+  }
+
+  return {
+    formatted:
+      profile.data?.name ??
+      address?.slice(0, 4) + "..." + address?.slice(address.length - 4),
+    link,
+  };
 };
 
 export const BridgeInfo = ({
@@ -42,8 +53,8 @@ export const BridgeInfo = ({
   to: ChainDto | null;
   provider: RouteProvider | null;
 
-  sender: string | null;
-  recipient: string | null;
+  sender: string | null | undefined;
+  recipient: string | null | undefined;
 
   transferTime: string;
 
@@ -57,6 +68,9 @@ export const BridgeInfo = ({
   const gasInfoModal = useModal("GasInfo");
 
   // const fees = useFeesForRoute(route);
+
+  const fromMeta = useAddressMeta(from, sender);
+  const toMeta = useAddressMeta(to, recipient);
 
   return (
     <div>
@@ -127,9 +141,9 @@ export const BridgeInfo = ({
                 <span>{t("transaction.fromAddress")}</span>
               </div>
             </div>
-            <div className="flex gap-1.5 items-center justify-between ">
-              <Ens address={sender} />
-            </div>
+            <a target="_blank" href={fromMeta?.link ?? ""}>
+              {fromMeta?.formatted}
+            </a>
           </div>
 
           {/* Recipient */}
@@ -140,9 +154,9 @@ export const BridgeInfo = ({
                 <span>{t("transaction.toAddress")}</span>
               </div>
             </div>
-            <div className="flex gap-1.5 items-center justify-between ">
-              <Ens address={recipient} />
-            </div>
+            <a target="_blank" href={toMeta?.link ?? ""}>
+              {toMeta?.formatted}
+            </a>
           </div>
 
           {/* Row 2 */}

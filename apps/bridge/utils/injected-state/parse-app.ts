@@ -22,6 +22,7 @@ export const parseApp = ({
       gId: dto.metadata.googleAnalyticsId ?? "",
       postHogKey: dto.metadata.postHogKey ?? "",
       postHogHost: dto.metadata.postHogHost ?? "",
+      sentryDsn: dto.metadata.sentryDsn ?? "",
     },
   };
 };

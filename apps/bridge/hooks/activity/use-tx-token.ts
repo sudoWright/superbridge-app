@@ -1,7 +1,6 @@
 import { match } from "ts-pattern";
-import { Address, isAddressEqual } from "viem";
 
-import { TokenDepositDto } from "@/codegen/model";
+import { ChainDto, TokenDepositDto } from "@/codegen/model";
 import { useTxFromTo } from "@/hooks/activity/use-tx-from-to";
 import { MultiChainToken } from "@/types/token";
 import { Transaction } from "@/types/transaction";
@@ -13,7 +12,9 @@ import {
   isForcedWithdrawal,
   isHyperlaneBridge,
   isLzBridge,
+  isOpInteropBridge,
 } from "@/utils/guards";
+import { isAddressEqual } from "@/utils/is-address-equal";
 import { isBridgeable } from "@/utils/is-bridgeable";
 import { isNativeToken } from "@/utils/tokens/is-eth";
 
@@ -22,27 +23,32 @@ import { useAllTokens } from "../tokens/use-all-tokens";
 const getToken = (
   tokens: MultiChainToken[],
   {
-    chainId,
+    chain,
     tokenAddress,
   }: {
-    chainId: number;
+    chain: ChainDto;
     tokenAddress: string;
   },
-  destChainId?: number
+  destChain?: ChainDto
 ) => {
   const full = tokens.find(
     (t) =>
-      destChainId &&
-      t[chainId]?.address &&
-      t[destChainId]?.address &&
-      isAddressEqual(t[chainId]!.address as Address, tokenAddress as Address) &&
-      isBridgeable(t[chainId], t[destChainId])
+      destChain &&
+      t[chain.id]?.address &&
+      t[destChain?.id]?.address &&
+      isAddressEqual(
+        chain,
+        t[chain.id]!.address,
+        destChain,
+        t[destChain.id]!.address
+      ) &&
+      isBridgeable(t[chain.id]!, t[destChain.id]!)
   );
 
   const partial = tokens.find(
     (t) =>
-      t[chainId]?.address &&
-      isAddressEqual(t[chainId]!.address as Address, tokenAddress as Address)
+      t[chain.id]?.address &&
+      isAddressEqual(chain, t[chain.id]!.address, chain, tokenAddress)
   );
 
   return full || partial;
@@ -75,10 +81,21 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
     return getToken(
       tokens.data,
       {
-        chainId: chains.from.id,
+        chain: chains.from,
         tokenAddress: tx.token,
       },
-      chains.to.id
+      chains.to
+    );
+  }
+
+  if (isOpInteropBridge(tx)) {
+    return getToken(
+      tokens.data,
+      {
+        chain: chains.from,
+        tokenAddress: tx.metadata.inputTokenAddress,
+      },
+      chains.to
     );
   }
 
@@ -90,10 +107,10 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
     return getToken(
       tokens.data,
       {
-        chainId: from.id,
+        chain: from,
         tokenAddress: tx.metadata.data.inputTokenAddress,
       },
-      to.id
+      to
     );
   }
 
@@ -104,8 +121,8 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
         return false;
       }
       return (
-        isAddressEqual(src.hyperlane.router as Address, tx.token as Address) ||
-        isAddressEqual(src.address as Address, tx.token as Address)
+        isAddressEqual(from, src.hyperlane.router, from, tx.token) ||
+        isAddressEqual(from, src.address, from, tx.token)
       );
     });
 
@@ -115,12 +132,15 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
   if (isLzBridge(tx)) {
     const t = tokens.data.find((x) => {
       const src = x[from.id];
-      if (!src?.lz?.adapter) {
+
+      const adapter = src?.lz?.adapter || src?.lzV2?.adapter;
+      if (!adapter) {
         return false;
       }
+
       return (
-        isAddressEqual(src.lz.adapter as Address, tx.token as Address) ||
-        isAddressEqual(src.address as Address, tx.token as Address)
+        isAddressEqual(from, adapter, from, tx.token) ||
+        isAddressEqual(from, src.address, from, tx.token)
       );
     });
 
@@ -146,10 +166,10 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
       return getToken(
         tokens.data,
         {
-          chainId: from.id,
+          chain: from,
           tokenAddress,
         },
-        to.id
+        to
       );
     })
     .otherwise(() => null);

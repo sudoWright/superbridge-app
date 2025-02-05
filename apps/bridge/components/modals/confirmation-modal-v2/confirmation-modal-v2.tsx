@@ -1,59 +1,135 @@
 import clsx from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { zeroAddress } from "viem";
 
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { parseEncodedAddress } from "@/hooks/activity/use-tx-recipient";
+import { useIsYay } from "@/hooks/apps/use-is-yay";
+import { useGasBalanceWithAddress } from "@/hooks/balances/use-gas-balance";
 import { useCancelBridge } from "@/hooks/bridge/use-cancel-bridge";
-import { useDeploymentChains } from "@/hooks/deployments/use-deployment-chains";
-import { useSelectedToken } from "@/hooks/tokens/use-token";
-import { useFromChain, useToChain } from "@/hooks/use-chain";
-import { useBridgeState } from "@/state/bridge";
-import { useConfigState } from "@/state/config";
+import { useIsCctpRoute } from "@/hooks/cctp/use-is-cctp-route";
+import { useEstimateTotalNetworkFees } from "@/hooks/gas/use-total-network-fees";
+import { useRecipient } from "@/hooks/recipient/use-recipient";
+import { useDestinationToken } from "@/hooks/tokens";
+import { useToChain } from "@/hooks/use-chain";
+import { useSendAmount } from "@/hooks/use-send-amount";
+import { useTransactions } from "@/hooks/use-transactions";
+import {
+  useIsArbitrumWithdrawal,
+  useIsOptimismWithdrawal,
+} from "@/hooks/use-withdrawing";
+import { ConfirmationModalExtraTabs, useBridgeState } from "@/state/bridge";
+import { isAddressEqual } from "@/utils/is-address-equal";
 
+import { ExpensiveGasModal } from "./expensive-gas";
+import { NeedsExtraTransactions } from "./needs-extra-transactions";
+import { NoGasModal } from "./no-gas";
+import { RecipientSupportsNetwork } from "./recipient-supports-network";
 import { ConfirmationModalReviewTab } from "./tab-1-review";
-import { ConfirmationModalTermsTab } from "./tab-2-terms";
 import { ConfirmationModalStartTab } from "./tab-3-start";
 
-export const ConfirmationModalV2 = () => {
-  const open = useConfigState.useDisplayConfirmationModal();
-  const cancel = useCancelBridge();
-  const from = useFromChain();
+const useRecipientHasGas = () => {
+  const destinationToken = useDestinationToken();
+  const balance = useGasBalanceWithAddress(useToChain()?.id, useRecipient());
+
+  if (destinationToken?.address === zeroAddress) return true;
+  return typeof balance.data !== "undefined" && balance.data > BigInt(0);
+};
+
+const useIsGasMoreExpensiveThanBridgeAmount = () => {
+  const sendAmount = useSendAmount();
+  const fiatValueBeingBridged = sendAmount?.fiat?.amount ?? null;
+  const totalNetworkFees = useEstimateTotalNetworkFees();
+
+  return (
+    fiatValueBeingBridged &&
+    totalNetworkFees.data &&
+    totalNetworkFees.data > fiatValueBeingBridged
+  );
+};
+
+const useRequiresRelayTransaction = () => {
+  const isOptimismWithdrawal = useIsOptimismWithdrawal();
+  const isArbitrumWithdrawal = useIsArbitrumWithdrawal();
+  const isCctp = useIsCctpRoute();
+
+  return isOptimismWithdrawal || isArbitrumWithdrawal || isCctp;
+};
+
+const useHasSentToRecipientBefore = () => {
+  const { recipients } = useTransactions();
   const to = useToChain();
-  const token = useSelectedToken();
+  const recipient = useRecipient();
+
+  return !!recipients.find((addressWithChain) => {
+    if (!to) return false;
+    if (to?.id === 1) return true;
+
+    const [_chainId, encodedAddress] = addressWithChain.split(":");
+
+    return (
+      parseInt(_chainId) === to?.id &&
+      isAddressEqual(to, recipient, to, parseEncodedAddress(encodedAddress, to))
+    );
+  });
+};
+
+export const ConfirmationModalV2 = () => {
+  const open = useBridgeState.useConfirmationModalOpen();
+  const cancel = useCancelBridge();
+  const isYay = useIsYay();
 
   const submittedHash = useBridgeState.useBridgeTransactionHash();
   const waitingForBridgeSignature =
     useBridgeState.useWaitingForBridgeSignature();
 
-  const deploymentChains = useDeploymentChains();
+  const onNext = () => setActiveIndex((i) => i + 1);
 
-  const common = {
-    from: from?.name,
-    to: to?.name,
-    base: deploymentChains?.l1.name,
-    rollup: deploymentChains?.l2.name,
-    symbol: token?.symbol,
+  const recipientHasGas = useRecipientHasGas();
+  const gasIsMoreExpensiveThanBridgeAmount =
+    useIsGasMoreExpensiveThanBridgeAmount();
+  const requiresRelayTransaction = useRequiresRelayTransaction();
+  const hasSentToRecipientBefore = useHasSentToRecipientBefore();
+
+  const extraTabs = useBridgeState.useConfirmationModalExtraTabs();
+  const addTab = useBridgeState.useAddConfirmationModalTab();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (activeIndex !== 0 || !open) {
+      return;
+    }
+
+    if (!hasSentToRecipientBefore) addTab("new-recipient");
+    if (!recipientHasGas && !isYay) addTab("no-destination-gas");
+    if (gasIsMoreExpensiveThanBridgeAmount) addTab("expensive-gas");
+    if (requiresRelayTransaction) addTab("extra-transactions");
+  }, [
+    open,
+    activeIndex,
+    recipientHasGas,
+    gasIsMoreExpensiveThanBridgeAmount,
+    requiresRelayTransaction,
+    hasSentToRecipientBefore,
+    isYay,
+  ]);
+
+  const Tabs: {
+    [tab in ConfirmationModalExtraTabs]: JSX.Element;
+  } = {
+    "new-recipient": <RecipientSupportsNetwork onNext={onNext} />,
+    "no-destination-gas": <NoGasModal onNext={onNext} />,
+    "expensive-gas": <ExpensiveGasModal onNext={onNext} />,
+    "extra-transactions": <NeedsExtraTransactions onNext={onNext} />,
   };
 
-  const [activeIndex, setActiveIndex] = useState(0);
   const tabs = [
     {
       name: "review",
-      component: (
-        <ConfirmationModalReviewTab
-          onNext={() => setActiveIndex((i) => i + 1)}
-        />
-      ),
+      component: <ConfirmationModalReviewTab onNext={onNext} />,
     },
-    {
-      name: "terms",
-      component: (
-        <ConfirmationModalTermsTab
-          onNext={() => setActiveIndex((i) => i + 1)}
-          commonTranslationProps={common}
-        />
-      ),
-    },
+    ...extraTabs.map((t) => ({ name: t, component: Tabs[t] })),
     {
       name: "start",
       component: <ConfirmationModalStartTab />,
@@ -97,7 +173,7 @@ export const ConfirmationModalV2 = () => {
               <div
                 key={tab.name}
                 className={clsx(
-                  "w-10 h-1 rounded-full",
+                  "w-4 h-1 rounded-full",
                   index === activeIndex ? "bg-primary" : "bg-muted"
                 )}
               ></div>
@@ -125,30 +201,34 @@ export const ConfirmationModalV2 = () => {
         <div className="overflow-y-auto">
           <AnimatePresence mode="wait">
             <motion.div
-              key={tabs[activeIndex].name}
+              key={tabs[activeIndex]?.name}
+              initial="initial"
               animate="enter"
               exit="exit"
               transition={{
                 duration: 0.3,
+                ease: "easeInOut",
               }}
               variants={{
                 initial: {
-                  y: 10,
                   opacity: 0,
+                  y: 10,
                 },
                 enter: {
-                  y: 0,
                   opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.3, ease: "easeOut" },
                 },
                 exit: {
-                  y: -10,
                   opacity: 0,
+                  y: -10,
+                  transition: { duration: 0.2, ease: "easeIn" },
                 },
               }}
+              layout
+              className="flex flex-col h-full w-full"
             >
-              <div className="flex flex-col h-full">
-                {tabs[activeIndex].component}
-              </div>
+              {tabs[activeIndex]?.component}
             </motion.div>
           </AnimatePresence>
         </div>

@@ -9,6 +9,7 @@ import {
   ForcedWithdrawalDto,
   HyperlaneBridgeDto,
   LzBridgeV2Dto,
+  OpInteropBridgeDto,
   PortalDepositDto,
 } from "@/codegen/model";
 
@@ -22,7 +23,8 @@ export type AbritrumTransaction =
 export type OptimismTransaction =
   | PortalDepositDto
   | BridgeWithdrawalDto
-  | ForcedWithdrawalDto;
+  | ForcedWithdrawalDto
+  | OpInteropBridgeDto;
 
 type All =
   | AbritrumTransaction

@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { Address, formatUnits, isAddressEqual } from "viem";
+import { formatUnits } from "viem";
 
 import { useDestinationToken, useSelectedToken } from "@/hooks/tokens";
 import { useIsCustomToken } from "@/hooks/tokens/use-is-custom-token";
@@ -8,6 +8,7 @@ import { useIsCustomTokenFromList } from "@/hooks/tokens/use-is-custom-token-fro
 import { useFromChain, useToChain } from "@/hooks/use-chain";
 import { MultiChainToken } from "@/types/token";
 import { formatDecimals } from "@/utils/format-decimals";
+import { isAddressEqual } from "@/utils/is-address-equal";
 
 import { TokenIcon } from "../token-icon";
 
@@ -41,13 +42,12 @@ export const TokenItem = ({
           fromToken &&
           toToken &&
           isAddressEqual(
-            selectedToken.address as Address,
-            fromToken.address as Address
+            from,
+            selectedToken.address,
+            from,
+            fromToken.address
           ) &&
-          isAddressEqual(
-            destinationToken.address as Address,
-            toToken.address as Address
-          ) &&
+          isAddressEqual(to, destinationToken.address, to, toToken.address) &&
           "bg-muted"
       )}
       onClick={onClick}

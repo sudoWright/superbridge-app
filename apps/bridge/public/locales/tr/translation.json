@@ -2,6 +2,8 @@
   "reviewBridge": "Köprüyü İncele",
   "bridging": "Köprü kuruluyor",
   "connectWallet": "Cüzdanı bağla",
+  "connectChainWallet": "{{chain}} cüzdanını bağla",
+  "orAddChainRecipient": "Veya {{to}} alıcı adresi ekle",
   "switchToApprove": "Değiştir",
   "approve": "Onayla",
   "insufficientFunds": "Yetersiz bakiye",
@@ -38,7 +40,10 @@
   "ok": "Tamam",
 
   "general": {
-    "needHelp": "Yardıma mı ihtiyacınız var? SSS'ye göz atın"
+    "needHelp": "Yardıma mı ihtiyacınız var? SSS'yi görüntüleyin",
+    "learnMore": "Daha fazla bilgi edinin",
+    "bridgeAmount": "Köprüleme miktarı",
+    "fee": "ücret"
   },
 
   "settings": {
@@ -142,6 +147,9 @@
     "mint": "Bas",
     "get": "Al",
     "continue": "Devam et",
+    "connect": "Bağlan",
+    "completeCheck": "Kontrolü tamamla",
+    "completeChecks": "Tüm kontrolleri tamamla",
     "approve": "Onayla",
     "approved": "Onaylandı",
     "approving": "Onaylanıyor",
@@ -173,59 +181,58 @@
   },
 
   "confirmationModal": {
-    "startBridgeOn": "{{from}} üzerinde başlat",
-    "forceStartBridgeOn": "{{from}} üzerinde zorla başlat",
-    "bridgeFrom": "{{from}} üzerinden köprü",
-    "proveOn": "{{to}} üzerinde kanıtla",
-    "getOn": "{{to}} üzerinde al",
-    "getAmountOn": "{{to}} üzerinde {{formatted}} al",
-    "waitSeconds_one": "Yaklaşık ~{{count}} saniye bekleyin",
-    "waitSeconds_other": "Yaklaşık ~{{count}} saniye bekleyin",
-    "waitMinutes_one": "Yaklaşık ~{{count}} dakika bekleyin",
-    "waitMinutes_other": "Yaklaşık ~{{count}} dakika bekleyin",
-    "waitHours_one": "Yaklaşık ~{{count}} saat bekleyin",
-    "waitHours_other": "Yaklaşık ~{{count}} saat bekleyin",
-    "waitDays_one": "Yaklaşık ~{{count}} gün bekleyin",
-    "waitDays_other": "Yaklaşık ~{{count}} gün bekleyin",
-    "prove": "{{base}} üzerinde kanıtla",
-    "finalize": "{{to}} üzerinde talep et",
-    "receiveAmountOnChain": "{{to}} üzerinde {{receiveAmount}} {{receiveSymbol}} al",
-    "receiveAmount": "{{formatted}} al",
-    "approve": "{{symbol}} onayla",
-    "approveGasToken": "Gaz token onayla",
+    "goBack": "Geri dön",
+    "proceedAnyway": "Yine de devam et",
 
-    "checkbox1Deposit": "{{rollup}} üzerinde paranızın görünmesi yaklaşık ~{{mins}} dakika süreceğini anlıyorum",
-    "checkbox1Cctp": "Paranın {{to}} üzerinde talep edilebilir hale gelmesinin yaklaşık ~{{mins}} dakika süreceğini anlıyorum",
-    "checkbox1BridgeSeconds_one": "Paranın {{to}}'a ulaşmasının yaklaşık ~{{count}} saniye süreceğini anlıyorum",
-    "checkbox1BridgeSeconds_other": "Paranın {{to}}'a ulaşmasının yaklaşık ~{{count}} saniye süreceğini anlıyorum",
-    "checkbox1BridgeMinutes_one": "Paranın {{to}}'a ulaşmasının yaklaşık ~{{count}} dakika süreceğini anlıyorum",
-    "checkbox1BridgeMinutes_other": "Paranın {{to}}'a ulaşmasının yaklaşık ~{{count}} dakika süreceğini anlıyorum",
-    "checkbox1BridgeHours_one": "Paranın {{to}}'a ulaşmasının yaklaşık ~{{count}} saat süreceğini anlıyorum",
-    "checkbox1BridgeHours_other": "Paranın {{to}}'a ulaşmasının yaklaşık ~{{count}} saat süreceğini anlıyorum",
-    "checkbox1BridgeDays_one": "Paranın {{to}}'a ulaşmasının yaklaşık ~{{count}} gün süreceğini anlıyorum",
-    "checkbox1BridgeDays_other": "Paranın {{to}}'a ulaşmasının yaklaşık ~{{count}} gün süreceğini anlıyorum",
-    "opCheckbox1WithdrawalMinutes_one": "Çekim işlemini kanıtladıktan sonra, paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} dakika süreceğini anlıyorum",
-    "opCheckbox1WithdrawalMinutes_other": "Çekim işlemini kanıtladıktan sonra, paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} dakika süreceğini anlıyorum",
-    "opCheckbox1WithdrawalHours_one": "Çekim işlemini kanıtladıktan sonra, paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} saat süreceğini anlıyorum",
-    "opCheckbox1WithdrawalHours_other": "Çekim işlemini kanıtladıktan sonra, paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} saat süreceğini anlıyorum",
-    "opCheckbox1WithdrawalDays_one": "Çekim işlemini kanıtladıktan sonra, paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} gün süreceğini anlıyorum",
-    "opCheckbox1WithdrawalDays_other": "Çekim işlemini kanıtladıktan sonra, paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} gün süreceğini anlıyorum",
-    "arbCheckbox1WithdrawalMinutes_one": "Paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} dakika süreceğini anlıyorum",
-    "arbCheckbox1WithdrawalMinutes_other": "Paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} dakika süreceğini anlıyorum",
-    "arbCheckbox1WithdrawalHours_one": "Paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} saat süreceğini anlıyorum",
-    "arbCheckbox1WithdrawalHours_other": "Paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} saat süreceğini anlıyorum",
-    "arbCheckbox1WithdrawalDays_one": "Paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} gün süreceğini anlıyorum",
-    "arbCheckbox1WithdrawalDays_other": "Paramın {{base}} üzerinde talep edilebilir olmasının yaklaşık ~{{count}} gün süreceğini anlıyorum",
-    "checkbox2": "Köprü başlatıldıktan sonra hızlandırılamayacağını veya iptal edilemeyeceğini anlıyorum",
-    "checkbox3": "Ağ ücretlerinin yaklaşık tahmin olduğunu ve değişebileceğini anlıyorum",
-    "checkbox4": "Cüzdanımın {{to}} desteklediğini onaylıyorum",
+    "noGas": {
+      "youNeedGasOn": "{{to}} üzerinde gaz gerekiyor",
+      "needHelp": "Yardıma mı ihtiyacınız var? SSS'yi görüntüleyin",
+      "cctp": "{{symbol}} köprülemesi için {{to}} üzerinde ek bir işlem gereklidir. Köprüyü tamamlamak için lütfen {{gas}} ekleyin.",
+      "opWithdrawing": "Para çekme işlemi için {{to}} üzerinde 2 ek işlem gereklidir. Lütfen bu işlemi tamamlamak için {{gas}} ekleyin.",
+      "arbWithdrawing": "{{token}} çekimi için {{to}} üzerinde ek bir işlem gereklidir. Lütfen bu işlemi tamamlamak için {{gas}} ekleyin.",
+      "depositing": "{{to}} üzerinde gaz olmadan herhangi bir işlem yapamazsınız. Köprüleme yapmadan önce lütfen {{gas}} ekleyin."
+    },
 
-    "review": "İnceleme",
-    "gasCosts": "Gaz masrafları",
-    "fees": "Ücretler",
+    "extraTransactions": {
+      "title": "İşlemler ve bekleme süreleri",
+      "checkboxTitle": "Aşağıdakileri anlıyor ve kabul ediyorum:",
 
-    "acceptTerms": "Şartları kabul et",
-    "agreeToTerms": "Devam etmeden önce lütfen aşağıdaki şartları okuyun ve kabul edin"
+      "cctpDescriptionSeconds_one": "CCTP aracılığıyla köprüleme, {{to}} üzerinde ek bir işlem ve yaklaşık {{count}} saniye bekleme süresi gerektirir.",
+      "cctpDescriptionSeconds_other": "CCTP aracılığıyla köprüleme, {{to}} üzerinde ek bir işlem ve yaklaşık {{count}} saniye bekleme süresi gerektirir.",
+      "cctpDescriptionMinutes_one": "CCTP aracılığıyla köprüleme, {{to}} üzerinde ek bir işlem ve yaklaşık {{count}} dakika bekleme süresi gerektirir.",
+      "cctpDescriptionMinutes_other": "CCTP aracılığıyla köprüleme, {{to}} üzerinde ek bir işlem ve yaklaşık {{count}} dakika bekleme süresi gerektirir.",
+      "cctpDescriptionHours_one": "CCTP aracılığıyla köprüleme, {{to}} üzerinde ek bir işlem ve yaklaşık {{count}} saat bekleme süresi gerektirir.",
+      "cctpDescriptionHours_other": "CCTP aracılığıyla köprüleme, {{to}} üzerinde ek bir işlem ve yaklaşık {{count}} saat bekleme süresi gerektirir.",
+      "cctpDescriptionDays_one": "CCTP aracılığıyla köprüleme, {{to}} üzerinde ek bir işlem ve yaklaşık {{count}} gün bekleme süresi gerektirir.",
+      "cctpDescriptionDays_other": "CCTP aracılığıyla köprüleme, {{to}} üzerinde ek bir işlem ve yaklaşık {{count}} gün bekleme süresi gerektirir.",
+
+      "checkbox1_one": "{{to}} üzerinde ek bir işlem yapmam gerekiyor",
+      "checkbox1_other": "{{to}} üzerinde 2 ek işlem yapmam gerekiyor",
+      "checkbox2": "Gaz fiyatları bekleme süresi ve işlemler arasında önemli ölçüde değişebilir",
+      "checkbox3": "Bir köprüleme başlatıldıktan sonra hızlandırılamaz veya iptal edilemez"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "Köprüleme yaptığınız cüzdanın {{to}} ağını desteklediğinden emin olun",
+      "description": "Köprüleme yapmadan önce {{to}} desteğini kontrol edin, aksi takdirde kripto paranızı kaybedebilirsiniz. Bir borsaya köprüleme yapmayın.",
+      "checkboxOwnWallet": "Cüzdanım {{to}} ağını destekliyor",
+      "checkboxNotOwnWallet": "Gönderdiğim adres {{to}} ağını destekliyor"
+    },
+
+    "expensiveGas": {
+      "title": "Yüksek gaz ücretli köprü",
+      "description": "Bu köprü, gaz veya ücretlerde köprülenen tokenin değerinden daha fazla maliyet yaratabilir. Gaz fiyatlarının düşmesini beklemeyi veya farklı bir yol seçmeyi düşünün."
+    },
+
+    "review": "İncele",
+    "gasCosts": "Gaz maliyetleri",
+    "fees": "Ücretler"
+  },
+
+  "walletsDrawer": {
+    "title": "Cüzdanlar",
+    "evmDescription": "{{chain}} veya EVM uyumlu bir cüzdan bağlayın",
+    "svmDescription": "Solana veya SVM uyumlu bir cüzdan bağlayın"
   },
 
   "tos": {
@@ -250,27 +257,6 @@
     "superbridgePrivacy": "Superbridge Gizlilik Politikası",
     "dedicatedTerms": "{{name}} Hizmet Şartları",
     "dedicatedPrivacy": "{{name}} Gizlilik Politikası"
-  },
-
-  "noGasModal": {
-    "youNeedGasOn": "{{to}} üzerinde gaza ihtiyacınız var",
-    "needHelp": "Yardıma mı ihtiyacınız var? SSS'ye göz atın",
-    "cctp": "{{symbol}} köprüsü {{to}} üzerinde ek bir işlem gerektirir. Bu köprüyü tamamlamak için {{to}} üzerinde {{gas}} doldurun.",
-    "opWithdrawing": "Çekim işlemi {{to}} üzerinde 2 ek işlem gerektirir. Bu çekimi tamamlamak için {{to}} üzerinde {{gas}} doldurun.",
-    "arbWithdrawing": "{{token}} çekimi {{to}} üzerinde ek bir işlem gerektirir. Bu çekimi tamamlamak için {{to}} üzerinde {{gas}} doldurun.",
-    "depositing": "{{to}} üzerinde gaz olmadan işlem yapamazsınız. Bu köprüyü denemeden önce {{to}} üzerinde {{gas}} doldurun.",
-    "topup": "{{to}} üzerinde gaz doldur",
-    "goBack": "Geri dön",
-    "proceedAnyway": "Yine de devam et"
-  },
-
-  "expensiveGasModal": {
-    "title": "Ağ ücretleri token değerinden yüksek olacak",
-    "notBestOption": "Superbridge bu köprüleme miktarı için en iyi seçenek olmayabilir. Lütfen <0>bu alternatif köprüleri</0> değerlendirin.",
-    "bridgeAmount": "Köprüleme miktarı",
-    "networkFees": "Ağ ücretleri",
-    "goBack": "Geri dön",
-    "proceedAnyway": "Yine de devam et"
   },
 
   "feeModal": {

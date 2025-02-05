@@ -94,6 +94,17 @@ module.exports = {
           "20%,40%": { transform: "rotate(2deg)" },
           "0%, 50%,100%": { transform: "rotate(0deg)" },
         },
+        "confirmation-wiggle": {
+          "10%, 30%": {
+            transform: "rotate(12deg)",
+          },
+          "20%,40%": {
+            transform: "rotate(17deg)",
+          },
+          "0%, 50%,100%": {
+            transform: "rotate(15deg)",
+          },
+        },
         spinner: {
           "0%": { strokeDashoffset: "306" },
           "50%": { strokeDasharray: "40, 134" },
@@ -120,6 +131,7 @@ module.exports = {
         "spin-slow": "spin 8s linear infinite",
         wiggle: "wiggle 1s ease-in-out infinite",
         "wiggle-waggle": "wiggle-waggle 2s ease-in-out infinite",
+        "confirmation-wiggle": "confirmation-wiggle 2s ease-in-out infinite",
         spinner: "spinner 2s linear infinite",
         "sb-grid": "move-grid 2s linear infinite",
         float: "float 4s ease-in-out infinite",

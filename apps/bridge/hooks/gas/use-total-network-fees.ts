@@ -17,8 +17,8 @@ export const useEstimateTotalNetworkFees = () => {
   const from = useFromChain();
   const to = useToChain();
 
-  const fromFeeData = useEstimateFeesPerGas(from?.id);
-  const toFeeData = useEstimateFeesPerGas(to?.id);
+  const fromFeeData = useEstimateFeesPerGas(from);
+  const toFeeData = useEstimateFeesPerGas(to);
 
   const fromNativeToken = useNativeToken();
   const toNativeToken = useToNativeToken();

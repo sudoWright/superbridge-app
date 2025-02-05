@@ -1,16 +1,13 @@
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { isAddressEqual } from "viem";
-import { useAccount } from "wagmi";
 
-import { Ens } from "@/components/bridge-info";
+import { useAddressMeta } from "@/components/bridge-info";
 import {
   IconHelp,
   IconSimpleFees,
   IconSimpleGas,
   IconTime,
   IconVia,
-  IconWallet,
 } from "@/components/icons";
 import { NetworkIcon } from "@/components/network-icon";
 import {
@@ -28,6 +25,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useIsAcrossRoute } from "@/hooks/across/use-is-across-route";
 import { useFeesForRoute } from "@/hooks/fees/use-fees";
 import { useNetworkFee } from "@/hooks/gas/use-network-fee";
+import { useRecipient, useSender } from "@/hooks/recipient/use-recipient";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
 import {
   useDestinationToken,
@@ -45,7 +43,6 @@ export const ConfirmationModalReviewTab = ({
 }: {
   onNext: () => void;
 }) => {
-  const account = useAccount();
   const { t } = useTranslation();
   const from = useFromChain();
   const to = useToChain();
@@ -55,7 +52,12 @@ export const ConfirmationModalReviewTab = ({
   const feeBreakdownModal = useModal("FeeBreakdown");
   const gasInfoModal = useModal("GasInfo");
 
-  const recipient = useConfigState.useRecipientAddress();
+  const recipient = useRecipient();
+  const recipientMeta = useAddressMeta(to, recipient);
+
+  const sender = useSender();
+  const senderMeta = useAddressMeta(from, sender);
+
   const networkFee = useNetworkFee();
   const route = useSelectedBridgeRoute();
   const fees = useFeesForRoute(route);
@@ -65,10 +67,11 @@ export const ConfirmationModalReviewTab = ({
 
   const transformPeriodIntoText = useTransformPeriodText();
 
+  const approxTotalBridgeTime = useApproxTotalBridgeTime();
   const transferTime = transformPeriodIntoText(
     "transferTime",
     {},
-    useApproxTotalBridgeTime().data
+    approxTotalBridgeTime.data
   );
 
   return (
@@ -82,11 +85,20 @@ export const ConfirmationModalReviewTab = ({
         <div className="flex flex-col gap-1">
           {/* Send */}
           <div className="flex flex-col gap-1 p-4 rounded-xl justify-between bg-muted">
-            <div className="flex items-center gap-1.5 shrink-0">
-              <NetworkIcon chain={from} className="h-4 w-4 rounded-xs" />
-              <span className="text-xs font-heading leading-none">
-                {t("confirmationModal.bridgeFrom", { from: from?.name })}
-              </span>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5 shrink-0">
+                <NetworkIcon chain={from} className="h-4 w-4 rounded-xs" />
+                <span className="text-xs font-heading leading-none">
+                  {t("confirmationModal.bridgeFrom", { from: from?.name })}
+                </span>
+              </div>
+              <a
+                target="_blank"
+                href={senderMeta?.link ?? ""}
+                className="text-[10px] leading-none bg-card text-muted-foreground px-2 py-1 rounded-full"
+              >
+                {senderMeta?.formatted}
+              </a>
             </div>
             <div className="flex items-center gap-1 leading-none">
               <TokenIcon
@@ -101,11 +113,20 @@ export const ConfirmationModalReviewTab = ({
 
           {/* Receive */}
           <div className="flex flex-col gap-1 p-4 rounded-xl justify-between bg-muted">
-            <div className="flex items-center gap-1.5 shrink-0">
-              <NetworkIcon chain={to} className="h-4 w-4 rounded-xs" />
-              <span className="text-xs font-heading leading-none">
-                {t("confirmationModal.getOn", { to: to?.name })}
-              </span>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5 shrink-0">
+                <NetworkIcon chain={to} className="h-4 w-4 rounded-xs" />
+                <span className="text-xs font-heading leading-none">
+                  {t("confirmationModal.getOn", { to: to?.name })}
+                </span>
+              </div>
+              <a
+                target="_blank"
+                href={recipientMeta?.link ?? ""}
+                className="text-[10px] leading-none bg-card text-muted-foreground px-2 py-1 rounded-full"
+              >
+                {recipientMeta?.formatted}
+              </a>
             </div>
             <div className="flex items-center gap-1 leading-none">
               <TokenIcon
@@ -158,24 +179,13 @@ export const ConfirmationModalReviewTab = ({
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span>{transferTime}</span>
+              {approxTotalBridgeTime.isLoading ? (
+                <Skeleton className="h-3 w-[60px]" />
+              ) : (
+                <span>{transferTime}</span>
+              )}
             </div>
           </div>
-
-          {/* To Row */}
-          {account.address &&
-            recipient &&
-            !isAddressEqual(account.address, recipient) && (
-              <div className="flex items-start gap-4 py-3 px-3.5 justify-between">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <IconWallet className="w-4 h-auto fill-foreground" />
-                    <span>{t("transaction.toAddress")}</span>
-                  </div>
-                </div>
-                <Ens address={recipient} />
-              </div>
-            )}
 
           {/* Gas Row */}
           <div className="flex items-start gap-4 py-3 px-3.5 justify-between">
@@ -186,7 +196,9 @@ export const ConfirmationModalReviewTab = ({
               </div>
             </div>
             <div className="flex items-center justify-between">
-              {networkFee.data?.token.formatted ? (
+              {route.isLoading || networkFee.isLoading ? (
+                <Skeleton className="h-3 w-[60px]" />
+              ) : (
                 <div
                   className="flex gap-1 items-center cursor-pointer"
                   onClick={() => gasInfoModal.open()}
@@ -201,8 +213,6 @@ export const ConfirmationModalReviewTab = ({
                   </span>
                   <IconHelp className="fill-muted-foreground h-4 w-auto" />
                 </div>
-              ) : (
-                <Skeleton className="h-3 w-[60px]" />
               )}
             </div>
           </div>
@@ -216,40 +226,44 @@ export const ConfirmationModalReviewTab = ({
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <div
-                className={clsx(
-                  "flex gap-1 items-center",
-                  fees.data?.totals.token !== 0 && "cursor-pointer"
-                )}
-                onClick={() =>
-                  fees.data?.totals.token !== 0
-                    ? feeBreakdownModal.open()
-                    : null
-                }
-              >
-                {fees.data?.totals.token === 0 ? (
-                  <span className="text-xs leading-none">0 fees</span>
-                ) : (
-                  <>
-                    {fees.data?.totals.fiatFormatted && (
-                      <span className="text-xs leading-none text-muted-foreground">
-                        {fees.data?.totals.fiatFormatted}{" "}
-                      </span>
-                    )}
-                    <span className="text-xs leading-none text-foreground">
-                      {fees.data?.totals.tokenFormatted}{" "}
-                    </span>
-                    <IconHelp
-                      className={clsx(
-                        fees.data?.totals.token === 0
-                          ? "fill-primary-foreground"
-                          : "fill-muted-foreground",
-                        "h-4 w-auto"
+              {fees.isLoading ? (
+                <Skeleton className="h-3 w-[60px]" />
+              ) : (
+                <div
+                  className={clsx(
+                    "flex gap-1 items-center",
+                    fees.data?.totals.token !== 0 && "cursor-pointer"
+                  )}
+                  onClick={() =>
+                    fees.data?.totals.token !== 0
+                      ? feeBreakdownModal.open()
+                      : null
+                  }
+                >
+                  {fees.data?.totals.token === 0 ? (
+                    <span className="text-xs leading-none">0 fees</span>
+                  ) : (
+                    <>
+                      {fees.data?.totals.fiatFormatted && (
+                        <span className="text-xs leading-none text-muted-foreground">
+                          {fees.data?.totals.fiatFormatted}{" "}
+                        </span>
                       )}
-                    />
-                  </>
-                )}
-              </div>
+                      <span className="text-xs leading-none text-foreground">
+                        {fees.data?.totals.tokenFormatted}{" "}
+                      </span>
+                      <IconHelp
+                        className={clsx(
+                          fees.data?.totals.token === 0
+                            ? "fill-primary-foreground"
+                            : "fill-muted-foreground",
+                          "h-4 w-auto"
+                        )}
+                      />
+                    </>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>

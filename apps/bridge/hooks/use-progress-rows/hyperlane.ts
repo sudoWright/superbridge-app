@@ -7,6 +7,7 @@ import { useChain } from "@/hooks/use-chain";
 import { Transaction } from "@/types/transaction";
 
 import { isHyperlaneBridge } from "../../utils/guards";
+import { useTxAmountOutput } from "../activity/use-tx-amount-output";
 import { ActivityStep, buildWaitStep } from "./common";
 
 export const useHyperlaneProgressRows = (
@@ -27,7 +28,7 @@ export const useHyperlaneProgressRows = (
       : null;
 
   const inputAmount = useTxAmount(tx, token?.[fromMailbox?.chainId ?? 0]);
-  const outputAmount = useTxAmount(tx, token?.[toMailbox?.chainId ?? 0]);
+  const outputAmount = useTxAmountOutput(tx, token?.[toMailbox?.chainId ?? 0]);
 
   const fromChain = useChain(fromMailbox?.chainId);
   const toChain = useChain(toMailbox?.chainId);

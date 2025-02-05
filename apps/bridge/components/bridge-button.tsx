@@ -1,10 +1,10 @@
-import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { useTranslation } from "react-i18next";
 import { P, match } from "ts-pattern";
-import { Address, formatUnits, isAddressEqual } from "viem";
-import { useAccount, useBalance } from "wagmi";
+import { formatUnits } from "viem";
 
+import * as defaultAddresses from "@/constants/default-addresses";
 import { useIsAcrossRoute } from "@/hooks/across/use-is-across-route";
+import { useGasBalance } from "@/hooks/balances/use-gas-balance";
 import { useHasInsufficientBalance } from "@/hooks/balances/use-has-insufficient-balance";
 import { useBridge } from "@/hooks/bridge/use-bridge";
 import { useBridgeDisabled } from "@/hooks/bridge/use-bridge-disabled";
@@ -12,8 +12,11 @@ import { useBridgeGasEstimateStatus } from "@/hooks/bridge/use-bridge-gas-estima
 import { useBridgeMax } from "@/hooks/bridge/use-bridge-max";
 import { useBridgeMin } from "@/hooks/bridge/use-bridge-min";
 import { useBridgePaused } from "@/hooks/bridge/use-bridge-paused";
+import { useDeployment } from "@/hooks/deployments/use-deployment";
+import { useFaultProofsWithdrawingBlocked } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked";
 import { useNetworkFee } from "@/hooks/gas/use-network-fee";
 import { useRouteHasRecipientAddressRestriction } from "@/hooks/recipient/use-has-recipient-address-restriction";
+import { useRecipient, useSender } from "@/hooks/recipient/use-recipient";
 import { useRouteRequest } from "@/hooks/routes/use-route-request";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
 import { useNativeToken } from "@/hooks/tokens/use-native-token";
@@ -29,16 +32,19 @@ import { useModal } from "@/hooks/use-modal";
 import { useRequiredCustomGasTokenBalance } from "@/hooks/use-required-custom-gas-token-balance";
 import { useWeiAmount } from "@/hooks/use-wei-amount";
 import { useIsArbitrumDeposit, useIsWithdrawal } from "@/hooks/use-withdrawing";
-import { useConfigState } from "@/state/config";
+import { useEvmWalletModal } from "@/hooks/wallets/use-evm-wallet-modal";
+import { useSvmWalletModal } from "@/hooks/wallets/use-svm-wallet-modal";
+import { useBridgeState } from "@/state/bridge";
 import { formatDecimals } from "@/utils/format-decimals";
 import { isGenericRouteError, isRouteQuote } from "@/utils/guards";
-import { deadAddress } from "@/utils/tokens/is-eth";
+import { isAddressEqual } from "@/utils/is-address-equal";
 
 import { Button } from "./ui/button";
 
 export const BridgeButton = () => {
-  const { openConnectModal } = useConnectModal();
-  const account = useAccount();
+  const evmWalletModal = useEvmWalletModal();
+  const svmWalletModal = useSvmWalletModal();
+  const sender = useSender();
   const from = useFromChain();
   const to = useToChain();
   const bridge = useBridge();
@@ -47,12 +53,14 @@ export const BridgeButton = () => {
   const { t } = useTranslation();
   const hasRecipientAddressRestriction =
     useRouteHasRecipientAddressRestriction();
+  const faultProofsWithdrawingBlocked =
+    useFaultProofsWithdrawingBlocked(useDeployment());
 
-  const setConfirmationModal = useConfigState.useSetDisplayConfirmationModal();
+  const openConfirmationModal = useBridgeState.useOpenConfirmationModal();
   const withdrawing = useIsWithdrawal();
   const isArbitrumDeposit = useIsArbitrumDeposit();
   const isAcross = useIsAcrossRoute();
-  const recipient = useConfigState.useRecipientAddress();
+  const recipient = useRecipient();
   const nativeToken = useNativeToken();
   const bridgeMax = useBridgeMax();
   const bridgeMin = useBridgeMin();
@@ -65,10 +73,7 @@ export const BridgeButton = () => {
   const isSmartWallet = useIsSmartWallet();
 
   const initiatingChain = useInitiatingChain();
-  const fromEthBalance = useBalance({
-    address: account.address,
-    chainId: initiatingChain?.id || from?.id,
-  });
+  const fromEthBalance = useGasBalance(initiatingChain?.id);
   const baseNativeTokenBalance = useBaseNativeTokenBalance();
 
   const networkFee = useNetworkFee();
@@ -79,11 +84,12 @@ export const BridgeButton = () => {
       !networkFee.data ||
       !fromEthBalance.data ||
       !isRouteQuote(route.data?.result)
-    )
+    ) {
       return false;
+    }
 
     let availableGasBalance =
-      fromEthBalance.data.value -
+      fromEthBalance.data -
       BigInt(route.data.result.initiatingTransaction.value);
 
     return availableGasBalance < BigInt(networkFee.data.token.raw);
@@ -104,15 +110,20 @@ export const BridgeButton = () => {
       return;
     }
 
-    setConfirmationModal(true);
+    openConfirmationModal();
   };
 
-  const submitButton = match({
+  const submitButton: {
+    onSubmit: () => void;
+    buttonText: string;
+    disabled: boolean;
+    extraText?: string;
+  } = match({
     withdrawing,
     isAcross,
     paused,
     isSubmitting: bridge.isLoading,
-    account: account.address,
+    sender,
     hasInsufficientBalance,
     hasInsufficientGas,
     hasInsufficientBaseNativeTokenBalance,
@@ -130,26 +141,34 @@ export const BridgeButton = () => {
     // we allow pulling quotes with no connected wallet, but
     // don't want to allow sending said quote
     zeroRouteAddress:
-      (!!routeRequest?.sender &&
-        isAddressEqual(routeRequest.sender as Address, deadAddress)) ||
-      (!!routeRequest?.sender &&
-        isAddressEqual(routeRequest.recipient as Address, deadAddress)),
-    bridgingIsRestrictedToSameAddress:
-      !!account.address &&
-      !!recipient &&
-      hasRecipientAddressRestriction &&
-      !isAddressEqual(account.address, recipient),
+      !!routeRequest &&
+      (isAddressEqual(
+        from,
+        routeRequest.sender,
+        from,
+        from?.solana ? defaultAddresses.svm : defaultAddresses.evm
+      ) ||
+        isAddressEqual(
+          to,
+          routeRequest?.recipient,
+          to,
+          to?.solana ? defaultAddresses.svm : defaultAddresses.evm
+        )),
     estimateSuccess,
     isArbitrumDeposit,
 
+    hasRecipientAddressRestriction,
     isSmartWallet,
     smartWalletSupportedOnDestination: SMART_WALLET_CHAIN_IDS.includes(
       to?.id ?? 0
     ),
-    isRecipientAddressTheSameAsConnectedAccount:
-      !!account.address &&
-      !!recipient &&
-      isAddressEqual(account.address, recipient),
+    isRecipientAddressTheSameAsConnectedAccount: isAddressEqual(
+      from,
+      sender,
+      to,
+      recipient
+    ),
+    faultProofsWithdrawingBlocked,
   })
     .with(
       {
@@ -163,11 +182,22 @@ export const BridgeButton = () => {
         disabled: true,
       })
     )
-    .with({ bridgingIsRestrictedToSameAddress: true }, () => ({
+    .with({ faultProofsWithdrawingBlocked: true }, () => ({
       onSubmit: () => {},
-      buttonText: t("recipient.checkRecipientAddress"),
+      buttonText: "Withdrawals disabled",
       disabled: true,
     }))
+    .with(
+      {
+        hasRecipientAddressRestriction: true,
+        isRecipientAddressTheSameAsConnectedAccount: false,
+      },
+      () => ({
+        onSubmit: () => {},
+        buttonText: t("recipient.checkRecipientAddress"),
+        disabled: true,
+      })
+    )
     .with({ genericRouteQuoteError: P.string }, (d) => ({
       onSubmit: () => {},
       buttonText: d.genericRouteQuoteError,
@@ -197,15 +227,21 @@ export const BridgeButton = () => {
         disabled: true,
       })
     )
-    .with({ account: undefined }, () => ({
-      onSubmit: () => openConnectModal?.(),
+    .with({ sender: undefined, recipient: undefined }, () => ({
+      onSubmit: from?.solana ? svmWalletModal.open : evmWalletModal.open!,
       buttonText: t("connectWallet"),
       disabled: false,
     }))
-    .with({ recipient: "" }, () => ({
-      onSubmit: () => recipientAddressModal.open(),
-      buttonText: t("recipient.addRecipientAddress"),
+    .with({ sender: undefined }, () => ({
+      onSubmit: from?.solana ? svmWalletModal.open : evmWalletModal.open!,
+      buttonText: t("connectChainWallet", { chain: from?.name }),
       disabled: false,
+    }))
+    .with({ recipient: undefined }, () => ({
+      onSubmit: to?.solana ? svmWalletModal.open : evmWalletModal.open!,
+      buttonText: t("connectChainWallet", { chain: to?.name }),
+      disabled: false,
+      extraText: t("orAddChainRecipient", { to: to?.name }),
     }))
     .with({ weiAmount: BigInt("0") }, () => ({
       onSubmit: () => {},
@@ -269,12 +305,25 @@ export const BridgeButton = () => {
     }));
 
   return (
-    <Button
-      disabled={submitButton.disabled}
-      onClick={submitButton.onSubmit}
-      className="hover:scale-[1.02]"
-    >
-      {submitButton.buttonText}
-    </Button>
+    <div className="flex flex-col gap-1">
+      <Button
+        disabled={submitButton.disabled}
+        onClick={submitButton.onSubmit}
+        className="hover:scale-[1.02]"
+      >
+        {submitButton.buttonText}
+      </Button>
+
+      {!!submitButton.extraText && (
+        <Button
+          onClick={() => recipientAddressModal.open()}
+          size={"xs"}
+          variant={"ghost"}
+          className="text-muted-foreground hover:bg-transparent"
+        >
+          {submitButton.extraText}
+        </Button>
+      )}
+    </div>
   );
 };

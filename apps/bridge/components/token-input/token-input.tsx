@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Address, formatUnits, isAddressEqual } from "viem";
-import { useAccount } from "wagmi";
 
 import { DeploymentFamily } from "@/codegen/model";
 import { useArbitrumGasCostsInWei } from "@/hooks/arbitrum/use-arbitrum-gas-costs";
+import { useTokenBalance } from "@/hooks/balances/use-token-balance";
 import { useCustomGasTokenAddress } from "@/hooks/custom-gas-token/use-custom-gas-token-address";
 import { useDeployment } from "@/hooks/deployments/use-deployment";
+import { useSender } from "@/hooks/recipient/use-recipient";
 import { useActiveTokens } from "@/hooks/tokens";
 import { useIsCustomToken } from "@/hooks/tokens/use-is-custom-token";
 import { useIsCustomTokenFromList } from "@/hooks/tokens/use-is-custom-token-from-list";
 import { useSelectedToken } from "@/hooks/tokens/use-token";
-import { useTokenBalance } from "@/hooks/use-balances";
 import { useModal } from "@/hooks/use-modal";
 import { useSendAmount } from "@/hooks/use-send-amount";
 import { useIsArbitrumDeposit } from "@/hooks/use-withdrawing";
@@ -26,7 +26,7 @@ import { Recipient } from "./recipient";
 
 export const TokenInput = () => {
   const { t } = useTranslation();
-  const account = useAccount();
+  const sender = useSender();
   const token = useSelectedToken();
   const tokens = useActiveTokens();
   const amount = useSendAmount();
@@ -164,7 +164,7 @@ export const TokenInput = () => {
           )}
         </div>
 
-        {account.address && (
+        {sender && (
           <div className="flex flex-wrap items-start justify-end gap-2">
             {tokenBalance.isLoading ? (
               <Skeleton className="h-4 w-[88px] bg-muted-foreground" />

@@ -1,5 +1,8 @@
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useBridgeControllerGetCctpMintTransactionV2 } from "@/codegen/index";
 import { useTxAmount } from "@/hooks/activity/use-tx-amount";
 import { useTxCctpDomains } from "@/hooks/activity/use-tx-cctp-domains";
 import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
@@ -24,6 +27,31 @@ export const useCctpProgressRows = (
   const token = useTxMultichainToken(tx);
   const amount = useTxAmount(tx, token?.[domains?.from.chainId ?? 0]);
   const chains = useTxFromTo(tx);
+  const finaliseTransaction = useBridgeControllerGetCctpMintTransactionV2();
+
+  const [hasMintTransaction, setHasMintTransaction] = useState(false);
+
+  const shouldTryGetMintTransaction =
+    !!tx &&
+    isCctpBridge(tx) &&
+    !tx.relay &&
+    !!domains?.from &&
+    tx.bridge.timestamp + domains.from.duration < Date.now();
+
+  const query = useQuery({
+    queryKey: ["cctp mint", tx?.id],
+    enabled: shouldTryGetMintTransaction && !hasMintTransaction,
+    queryFn: () =>
+      finaliseTransaction.mutateAsync({ data: { id: tx?.id ?? "" } }),
+    refetchInterval:
+      !shouldTryGetMintTransaction || hasMintTransaction ? false : 5_000,
+  });
+
+  useEffect(() => {
+    if (query.data?.data) {
+      setHasMintTransaction(true);
+    }
+  }, [query.data?.data]);
 
   if (!tx || !isCctpBridge(tx) || !domains || !chains) {
     return null;
@@ -43,7 +71,7 @@ export const useCctpProgressRows = (
   };
 
   const mint: TransactionStep =
-    tx.bridge.timestamp + domains.from.duration < Date.now() && !tx.relay
+    hasMintTransaction && !tx.relay
       ? {
           label: t("confirmationModal.getAmountOn", {
             to: chains?.to.name,
@@ -83,9 +111,7 @@ export const useCctpProgressRows = (
       tx.bridge.timestamp,
       tx.relay?.timestamp,
       domains.from.duration,
-      // allow people to finalize because we can't check
-      // whether Circle is ready to go
-      tx.bridge.timestamp + domains.from.duration < Date.now()
+      hasMintTransaction
     ),
     mint,
   ];

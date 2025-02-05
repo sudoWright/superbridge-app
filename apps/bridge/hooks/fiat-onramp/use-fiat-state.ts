@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { isPresent } from "ts-is-present";
-import { Address, isAddressEqual } from "viem";
 
 import { useOnrampControllerGetSupportedAssets } from "@/codegen/index";
 import { BridgeableTokenDto, ChainDto } from "@/codegen/model";
@@ -8,6 +7,7 @@ import { useAllTokens } from "@/hooks/tokens";
 import { useAllChains } from "@/hooks/use-chains";
 import { useHost } from "@/hooks/use-metadata";
 import { useFiatOnrampState } from "@/state/fiat-onramp";
+import { isAddressEqual } from "@/utils/is-address-equal";
 
 const deduplicateChains = (array: ChainDto[]): ChainDto[] => {
   const seen = new Map<string, ChainDto>();
@@ -62,10 +62,7 @@ export const useFiatState = () => {
           const t = tokens.data.find(
             (t) =>
               t[chain.id]?.address &&
-              isAddressEqual(
-                t[chain.id]!.address as Address,
-                a.address as Address
-              )
+              isAddressEqual(chain, t[chain.id]!.address, chain, a.address)
           );
 
           return t?.[chain.id];

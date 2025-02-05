@@ -27,6 +27,9 @@ export const useGetTokenPrice = () => {
       if (t?.name === "Ether") {
         // @ts-expect-error
         tokenPrice = prices.data?.data?.[`coingecko:ethereum`]?.price ?? null;
+      } else if (t?.name === "SOL") {
+        // @ts-expect-error
+        tokenPrice = prices.data?.data?.[`coingecko:solana`]?.price ?? null;
       } else if (t?.coinGeckoId) {
         tokenPrice =
           // @ts-expect-error

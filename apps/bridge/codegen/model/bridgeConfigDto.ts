@@ -17,6 +17,7 @@ import type { HyperlaneMailboxDto } from './hyperlaneMailboxDto';
 import type { LinkDto } from './linkDto';
 import type { LzDomainDto } from './lzDomainDto';
 import type { PaidDeploymentMetadataDto } from './paidDeploymentMetadataDto';
+import type { OpInteropDomainDto } from './opInteropDomainDto';
 import type { BridgeConfigDtoTheme } from './bridgeConfigDtoTheme';
 import type { BridgeConfigDtoTos } from './bridgeConfigDtoTos';
 
@@ -42,6 +43,7 @@ export interface BridgeConfigDto {
   lzDomains: LzDomainDto[];
   metadata: PaidDeploymentMetadataDto;
   name: string;
+  opInteropDomains: OpInteropDomainDto[];
   supportsOnRamp: boolean;
   /** @nullable */
   theme: BridgeConfigDtoTheme;

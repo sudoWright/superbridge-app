@@ -28,13 +28,6 @@ export const useFeesForRoute = (route: {
   const getTokenPrice = useGetTokenPrice();
   const chain = useFromChain();
 
-  if (route.isLoading) {
-    return {
-      isLoading: true,
-      data: null,
-    };
-  }
-
   const fees = isRouteQuote(route.data?.result)
     ? route.data.result.fees
         .map((x) => {
@@ -99,7 +92,7 @@ export const useFeesForRoute = (route: {
   }`;
 
   return {
-    isLoading: false,
+    isLoading: route.isLoading,
     data: {
       fees,
       totals: {

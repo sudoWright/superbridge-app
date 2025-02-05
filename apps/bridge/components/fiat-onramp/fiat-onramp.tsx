@@ -1,7 +1,5 @@
-import { useConnectModal } from "@rainbow-me/rainbowkit";
 import clsx from "clsx";
 import { P, match } from "ts-pattern";
-import { useAccount } from "wagmi";
 
 import { OnrampQuoteProvider } from "@/codegen/model";
 import { currencySymbolMap } from "@/constants/currency-symbol-map";
@@ -10,6 +8,8 @@ import { useFiatState } from "@/hooks/fiat-onramp/use-fiat-state";
 import { useModal } from "@/hooks/use-modal";
 import { useTokenPrice } from "@/hooks/use-prices";
 import { useTrackEvent } from "@/hooks/use-track-event";
+import { useEvmAddress } from "@/hooks/wallets/use-evm-address";
+import { useEvmWalletModal } from "@/hooks/wallets/use-evm-wallet-modal";
 import { useConfigState } from "@/state/config";
 import { useFiatOnrampState } from "@/state/fiat-onramp";
 import { useSettingsState } from "@/state/settings";
@@ -28,8 +28,8 @@ import { Button } from "../ui/button";
 import { FiatOnrampQuotePreview } from "./fiat-onramp-quote-preview";
 
 export const FiatOnramp = () => {
-  const account = useAccount();
-  const connectModal = useConnectModal();
+  const evmAddress = useEvmAddress();
+  const evmWalletModal = useEvmWalletModal();
   const fiatCurrency = useSettingsState.useCurrency();
   const amount = useFiatOnrampState.useAmount();
   const setAmount = useFiatOnrampState.useSetAmount();
@@ -48,8 +48,8 @@ export const FiatOnramp = () => {
   const quote = useFiatOnrampQuote();
 
   const onClick = () => {
-    if (!account.address) {
-      connectModal.openConnectModal?.();
+    if (!evmAddress) {
+      evmWalletModal.open?.();
       return;
     }
 
@@ -77,7 +77,7 @@ export const FiatOnramp = () => {
 
       params.set("currencyCode", quote.data.result.moonPay.currencyCode!);
       params.set("baseCurrencyCode", fiatCurrency);
-      params.set("walletAddress", account.address ?? "");
+      params.set("walletAddress", evmAddress ?? "");
 
       if (fiatInput) {
         params.set("baseCurrencyAmount", quote.data.result.fiatAmount);
@@ -93,14 +93,14 @@ export const FiatOnramp = () => {
   };
 
   const button = match({
-    account: account.address,
+    account: evmAddress,
     quote: quote.data,
     isLoading: quote.isLoading,
     amount,
   })
     .with({ account: undefined }, () => ({
       label: "Connect",
-      onClick: () => connectModal.openConnectModal?.(),
+      onClick: () => evmWalletModal.open?.(),
       disabled: false,
     }))
     .with({ isLoading: true }, { amount: "" }, () => ({

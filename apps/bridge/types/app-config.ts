@@ -17,5 +17,6 @@ export type AppConfig = {
     gId: string;
     postHogKey: string;
     postHogHost: string;
+    sentryDsn: string;
   };
 };

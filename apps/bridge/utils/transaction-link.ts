@@ -33,8 +33,15 @@ const statelessTransactionLink = (
   }
 
   const defaultName = chain?.blockExplorers?.default?.name;
-  const deafultUrl = chain?.blockExplorers?.default?.url;
-  return { name: defaultName, link: `${deafultUrl}/${type}/${payload}` };
+  const defaultUrl = chain?.blockExplorers?.default?.url;
+
+  return {
+    name: defaultName,
+    link: `${defaultUrl}/${
+      // @ts-expect-error
+      chain?.solana && type === "account" ? "account" : type
+    }/${payload}`,
+  };
 };
 
 export const transactionLink = (

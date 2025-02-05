@@ -13,5 +13,6 @@ export interface PaidDeploymentMetadataDto {
   imageOg?: string;
   postHogHost?: string;
   postHogKey?: string;
+  sentryDsn?: string;
   title?: string;
 }

@@ -7,6 +7,7 @@ import {
   isForcedWithdrawal,
   isHyperlaneBridge,
   isLzBridge,
+  isOpInteropBridge,
   isWithdrawal,
 } from "@/utils/guards";
 
@@ -34,6 +35,11 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
   }
 
   if (tx && isCctpBridge(tx)) {
+    fromChainId = tx.fromChainId;
+    toChainId = tx.toChainId;
+  }
+
+  if (tx && isAcrossBridge(tx)) {
     fromChainId = tx.fromChainId;
     toChainId = tx.toChainId;
   }
@@ -72,6 +78,11 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
     const deployment = deployments.find((d) => tx?.deploymentId === d.id);
     fromChainId = deployment?.l2ChainId ?? 0;
     toChainId = deployment?.l1ChainId ?? 0;
+  }
+
+  if (tx && isOpInteropBridge(tx)) {
+    fromChainId = tx.fromChainId;
+    toChainId = tx.toChainId;
   }
 
   const from = useChain(fromChainId);

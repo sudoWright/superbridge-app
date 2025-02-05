@@ -1058,6 +1058,22 @@ const superpositionTheme = {
   },
 };
 
+const solanaTheme = {
+  icon: "/img/solana/icon.svg",
+  card: {
+    className: "bg-gradient-to-t from-[#1A1622] to-[#121212]",
+    title: "text-white",
+  },
+};
+
+const eclipseTheme = {
+  icon: "/img/eclipse/icon.svg",
+  card: {
+    className: "bg-[#A0FDA0]",
+    title: "text-black",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1218,4 +1234,10 @@ export const cardThemes: {
   [64165]: sonicTheme,
   [98985]: superpositionTheme,
   [55244]: superpositionTheme,
+  [30168]: solanaTheme,
+  [1408864445]: eclipseTheme,
+
+  [900]: ethereumTheme,
+  [901]: optimismTheme,
+  [902]: baseTheme,
 };

@@ -4,13 +4,12 @@ import { useConfig, useWalletClient } from "wagmi";
 
 import { useBridgeState } from "@/state/bridge";
 
+import { useTokenBalances } from "../balances/use-token-balances";
 import { useRouteGasEstimate } from "../bridge/use-route-gas-estimate";
 import { useEstimateFeesPerGas } from "../gas/use-estimate-fees-per-gas";
 import { useSelectedBridgeRoute } from "../routes/use-selected-bridge-route";
 import { useSelectedToken } from "../tokens/use-token";
-import { useTokenBalances } from "../use-balances";
-import { useChain, useFromChain, useToChain } from "../use-chain";
-import { useIsOptimismForcedWithdrawal } from "../use-withdrawing";
+import { useInitiatingChain } from "../use-initiating-chain-id";
 import { useAllowance } from "./use-allowance";
 import { useApproveGasEstimate } from "./use-approve-gas-estimate";
 import { useApproveTx } from "./use-approve-tx";
@@ -22,11 +21,8 @@ export function useApprove() {
   const token = useSelectedToken();
   const config = useConfig();
   const wallet = useWalletClient();
-  const from = useFromChain();
-  const to = useToChain();
-  const isOptimismForcedWithdrawal = useIsOptimismForcedWithdrawal();
-  const chain = useChain(isOptimismForcedWithdrawal ? to?.id : from?.id);
-  const fees = useEstimateFeesPerGas(chain?.id);
+  const chain = useInitiatingChain();
+  const fees = useEstimateFeesPerGas(chain);
   const routeGasEstimate = useRouteGasEstimate(route.data);
 
   const setWaitingForApproveSignature =

@@ -24,6 +24,7 @@ const icons = {
   [RouteProvider.OptimismDeposit]: "/img/networks/optimism.svg",
   [RouteProvider.OptimismWithdrawal]: "/img/networks/optimism.svg",
   [RouteProvider.OptimismForcedWithdrawal]: "/img/networks/optimism.svg",
+  [RouteProvider.OptimismInterop]: "/img/networks/optimism.svg",
   [RouteProvider.Hyperlane]: "/img/networks/hyperlane.svg",
   [RouteProvider.Lz]: "/img/lz/icon.png",
   [RouteProvider.Ccip]: "/img/lz/icon.png",
@@ -40,6 +41,8 @@ export const routeProviderToTransactionType = {
   [RouteProvider.OptimismWithdrawal]: OptimismTransactionType.withdrawal,
   [RouteProvider.OptimismForcedWithdrawal]:
     OptimismTransactionType["forced-withdrawal"],
+  [RouteProvider.OptimismInterop]: OptimismTransactionType["interop"],
+
   [RouteProvider.Hyperlane]: HyperlaneTransactionType["hyperlane-bridge"],
   [RouteProvider.Lz]: LzTransactionType["lz-bridge"],
   [RouteProvider.Ccip]: CctpTransactionType["cctp-bridge"],

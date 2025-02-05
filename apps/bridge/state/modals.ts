@@ -2,9 +2,6 @@ import { createSelectorHooks } from "auto-zustand-selectors-hook";
 import { create } from "zustand";
 
 interface ModalsState {
-  alerts: AlertName[];
-  setAlerts: (a: AlertName[]) => void;
-
   modals: {
     [x in ModalName]?: boolean;
   };
@@ -16,7 +13,6 @@ interface ModalsState {
 }
 
 const modalNames = [
-  "TransferTime",
   "FeeBreakdown",
   "RecipientAddress",
   "WithdrawSettings",
@@ -37,13 +33,7 @@ const modalNames = [
 ] as const;
 export type ModalName = (typeof modalNames)[number];
 
-const alerts = ["no-gas", "gas-expensive", "fault-proofs"] as const;
-export type AlertName = (typeof alerts)[number];
-
 const ModalsState = create<ModalsState>()((set, get) => ({
-  alerts: [],
-  setAlerts: (alerts) => set({ alerts }),
-
   modals: {},
   addModal: (name) =>
     set({

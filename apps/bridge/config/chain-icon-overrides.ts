@@ -227,9 +227,12 @@ export const chainIcons: { [chainId: number]: string | undefined } = {
   [64165]: "/img/networks/64165.svg",
   [55244]: "/img/networks/55244.svg",
   [98985]: "/img/networks/98985.svg",
+  [30168]: "/img/networks/30168.svg",
   [flowMainnet.id]: "/img/networks/747.svg",
   [flowTestnet.id]: "/img/networks/545.svg",
+  [1408864445]: "/img/networks/1408864445.svg",
 
+  [900]: "/img/networks/1.svg",
   // [swell.id]: "/img/networks/xxx.svg",
   // [nodgames.id]: "/img/networks/xxx.svg",
   // [derive.id]: "/img/networks/xxx.svg",

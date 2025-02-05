@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { isPresent } from "ts-is-present";
 
-import { GetLzActivityDto } from "@/codegen/model";
+import { BridgeableTokenDto, GetLzActivityDto } from "@/codegen/model";
 
 import { useAllTokens } from "../tokens";
 import { useLzDomains } from "./use-lz-domains";
@@ -14,7 +14,11 @@ export const useLzActivityRequest = (): GetLzActivityDto => {
     () => ({
       domainIds: domains.map((m) => m.id),
       adapters: tokens.data
-        .flatMap((x) => Object.values(x).map((y) => y.lz?.adapter))
+        .flatMap((x) =>
+          Object.values(x).map(
+            (y: BridgeableTokenDto) => y.lz?.adapter || y.lzV2?.adapter
+          )
+        )
         .filter(isPresent),
     }),
     [tokens, domains]

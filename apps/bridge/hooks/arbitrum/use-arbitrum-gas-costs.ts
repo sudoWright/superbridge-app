@@ -1,17 +1,11 @@
-import { useEstimateFeesPerGas } from "wagmi";
-
+import { ChainDto } from "@/codegen/model";
 import { scaleToNativeTokenDecimals } from "@/utils/native-token-scaling";
 
+import { useEstimateFeesPerGas } from "../gas/use-estimate-fees-per-gas";
 import { useFromChain, useToChain } from "../use-chain";
 
-export const useArbitrumDepositGasPrice = (chainId: number | undefined) => {
-  const feeData = useEstimateFeesPerGas({
-    chainId,
-    query: {
-      refetchInterval: 120_000,
-    },
-  });
-
+export const useArbitrumDepositGasPrice = (chain: ChainDto | null) => {
+  const feeData = useEstimateFeesPerGas(chain);
   return feeData.data?.gasPrice || feeData.data?.maxFeePerGas || BigInt(0);
 };
 
@@ -19,8 +13,8 @@ export const useArbitrumGasCostsInWei = () => {
   const from = useFromChain();
   const to = useToChain();
 
-  const l1FeeData = useArbitrumDepositGasPrice(from?.id);
-  const l2FeeData = useArbitrumDepositGasPrice(to?.id);
+  const l1FeeData = useArbitrumDepositGasPrice(from);
+  const l2FeeData = useArbitrumDepositGasPrice(to);
 
   const l1GasLimit = BigInt(100_000);
   const l2GasLimit = BigInt(300_000);

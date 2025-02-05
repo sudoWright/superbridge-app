@@ -21,6 +21,7 @@ import {
   HyperlaneTransactionType,
   LzBridgeV2Dto,
   LzTransactionType,
+  OpInteropBridgeDto,
   OptimismTransactionType,
   PausedRouteErrorDto,
   PortalDepositDto,
@@ -146,6 +147,12 @@ export const isLzBridge = (
   tx: Pick<Transaction, "type">
 ): tx is LzBridgeV2Dto => {
   return tx.type === LzTransactionType["lz-bridge"];
+};
+
+export const isOpInteropBridge = (
+  tx: Pick<Transaction, "type">
+): tx is OpInteropBridgeDto => {
+  return tx.type === OptimismTransactionType["interop"];
 };
 
 export const isCcipBridge = (

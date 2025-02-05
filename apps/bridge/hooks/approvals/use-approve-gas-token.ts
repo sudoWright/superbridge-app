@@ -1,14 +1,13 @@
 import { waitForTransactionReceipt } from "@wagmi/core";
-import { useState } from "react";
 import { useConfig, useWalletClient } from "wagmi";
 
 import { useBridgeState } from "@/state/bridge";
 
+import { useTokenBalances } from "../balances/use-token-balances";
 import { useCustomGasTokenAddress } from "../custom-gas-token/use-custom-gas-token-address";
 import { useDeployment } from "../deployments/use-deployment";
 import { useEstimateFeesPerGas } from "../gas/use-estimate-fees-per-gas";
 import { useSelectedBridgeRoute } from "../routes/use-selected-bridge-route";
-import { useTokenBalances } from "../use-balances";
 import { useFromChain } from "../use-chain";
 import { useRequiredCustomGasTokenBalance } from "../use-required-custom-gas-token-balance";
 import { useAllowanceGasToken } from "./use-allowance-gas-token";
@@ -18,14 +17,13 @@ import { useApproveGasTokenTx } from "./use-approve-gas-token-tx";
 
 export function useApproveGasToken() {
   const config = useConfig();
-  const [isLoading, setIsLoading] = useState(false);
   const deployment = useDeployment();
   const gasTokenAddress = useCustomGasTokenAddress(deployment?.id);
   const from = useFromChain();
   const balances = useTokenBalances();
   const allowance = useAllowanceGasToken();
   const wallet = useWalletClient();
-  const fees = useEstimateFeesPerGas(from?.id);
+  const fees = useEstimateFeesPerGas(from);
   const gasTokenApprovalAmount = useRequiredCustomGasTokenBalance();
   const route = useSelectedBridgeRoute();
   const tx = useApproveGasTokenTx(route.data);
@@ -74,7 +72,6 @@ export function useApproveGasToken() {
     } catch {
       setWaitingForApproveGasTokenSignature(false);
     } finally {
-      setIsLoading(false);
       setTimeout(() => {
         allowance.refetch();
         balances.refetch();

@@ -27,31 +27,33 @@ export function useWagmiConfig() {
       chains.push(mainnet as unknown as ChainDto);
     }
 
-    const chainsWithIcons: Chain[] = chains.map((c) => {
-      // if (c.id === 1) {
-      //   // @ts-expect-error
-      //   (c as Chain).fees = {
-      //     baseFeeMultiplier: 1.1,
-      //   };
-      // }
+    const chainsWithIcons: Chain[] = chains
+      .filter((c) => !c.solana)
+      .map((c) => {
+        // if (c.id === 1) {
+        //   // @ts-expect-error
+        //   (c as Chain).fees = {
+        //     baseFeeMultiplier: 1.1,
+        //   };
+        // }
 
-      if (chainIcons[c.id]) {
-        if (c.name === "Molten") {
-          // @ts-expect-error
-          c.iconUrl = "/img/networks/molten.svg";
+        if (chainIcons[c.id]) {
+          if (c.name === "Molten") {
+            // @ts-expect-error
+            c.iconUrl = "/img/networks/molten.svg";
+          } else {
+            // @ts-expect-error
+            c.iconUrl = chainIcons[c.id];
+          }
         } else {
-          // @ts-expect-error
-          c.iconUrl = chainIcons[c.id];
+          const d = allDeployments.find((x) => x.l2ChainId === c.id);
+          if (d?.rollupNetworkIcon) {
+            // @ts-expect-error
+            c.iconUrl = d.rollupNetworkIcon;
+          }
         }
-      } else {
-        const d = allDeployments.find((x) => x.l2ChainId === c.id);
-        if (d?.rollupNetworkIcon) {
-          // @ts-expect-error
-          c.iconUrl = d.rollupNetworkIcon;
-        }
-      }
-      return c as unknown as Chain;
-    });
+        return c as unknown as Chain;
+      });
 
     const transports = chainsWithIcons.reduce(
       (accum, chain) => ({
@@ -79,7 +81,7 @@ export function useWagmiConfig() {
       appIcon: metadata.head.favicon,
       projectId: "50c3481ab766b0e9c611c9356a42987b",
       // @ts-expect-error
-      chains,
+      chains: chainsWithIcons,
       transports,
       ssr: true,
       multiInjectedProviderDiscovery: isEchos ? false : true,

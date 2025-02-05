@@ -1,4 +1,4 @@
-import { Address, isAddressEqual, zeroAddress } from "viem";
+import { isAddress, isAddressEqual, zeroAddress } from "viem";
 
 import { BridgeableTokenDto } from "@/codegen/model";
 import { MultiChainToken } from "@/types/token";
@@ -10,8 +10,9 @@ export const isEth = (token?: BridgeableTokenDto | null) => {
     return false;
   }
   return (
-    isAddressEqual(token.address as Address, zeroAddress) ||
-    isAddressEqual(token.address as Address, deadAddress)
+    isAddress(token.address) &&
+    (isAddressEqual(token.address, zeroAddress) ||
+      isAddressEqual(token.address, deadAddress))
   );
 };
 
@@ -20,8 +21,10 @@ export const isNativeToken = (token: MultiChainToken | null) => {
 
   for (const chainId in token) {
     const address = token[chainId]?.address;
-    if (address && isAddressEqual(zeroAddress, address as Address)) return true;
-    if (address && isAddressEqual(deadAddress, address as Address)) return true;
+    if (address && isAddress(address) && isAddressEqual(zeroAddress, address))
+      return true;
+    if (address && isAddress(address) && isAddressEqual(deadAddress, address))
+      return true;
   }
 
   return false;

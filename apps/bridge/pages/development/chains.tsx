@@ -52,6 +52,7 @@ export default function ChainsPage() {
         toChainId: 1,
         lzDomains: [],
         hyperlaneMailboxes: [],
+        opInteropDomains: [],
         app: {
           head: {
             description: "",
@@ -65,6 +66,7 @@ export default function ChainsPage() {
             gId: "",
             postHogHost: "",
             postHogKey: "",
+            sentryDsn: "",
           },
           tos: null,
         },

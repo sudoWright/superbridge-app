@@ -1,7 +1,9 @@
 import { RouteProvider } from "@/codegen/model";
 import { depositRoutes, withdrawalRoutes } from "@/constants/routes";
 
-export const useHelpCenterLinkByProvider = (provider: RouteProvider | null) => {
+export const useHelpCenterLinkByProvider = (
+  provider: RouteProvider | null | undefined
+) => {
   if (!provider) return null;
 
   if (depositRoutes.includes(provider))

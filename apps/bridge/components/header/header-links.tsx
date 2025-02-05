@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
@@ -14,6 +15,7 @@ import { useIsHyperlanePlayground } from "@/hooks/apps/use-is-hyperlane";
 import { useIsLzPlayground } from "@/hooks/apps/use-is-lz";
 import { useIsPepe } from "@/hooks/apps/use-is-pepe";
 import { useIsSuperbridge } from "@/hooks/apps/use-is-superbridge";
+import { useIsWidget } from "@/hooks/use-is-widget";
 import { useApp } from "@/hooks/use-metadata";
 import { useModal } from "@/hooks/use-modal";
 
@@ -34,6 +36,7 @@ export function HeaderLinks() {
   const isLz = useIsLzPlayground();
   const isHyperlane = useIsHyperlanePlayground();
   const isPepe = useIsPepe();
+  const isWidget = useIsWidget();
 
   const isPlayground = isSuperbridge || isLz || isHyperlane;
 
@@ -82,7 +85,12 @@ export function HeaderLinks() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="focus-visible:ring-none focus-visible:outline-none">
-        <div className="bg-card h-10 pl-2.5 pr-3 gap-1 inline-flex items-center rounded-full transition-all border-black/[0.0125] dark:border-white/[0.0125]">
+        <div
+          className={clsx(
+            "h-10 pl-2.5 pr-3 gap-1 inline-flex items-center rounded-full transition-all border-black/[0.0125] dark:border-white/[0.0125]",
+            isWidget ? "bg-muted" : "bg-card"
+          )}
+        >
           <IconMenu className="w-6 h-6 fill-foreground" />
         </div>
       </DropdownMenuTrigger>

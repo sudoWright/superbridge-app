@@ -1,25 +1,28 @@
-import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { match } from "ts-pattern";
 import { useDebounce } from "use-debounce";
-import { Address, isAddress, isAddressEqual } from "viem";
-import { useAccount } from "wagmi";
+import { Address } from "viem";
 
 import { Input } from "@/components/ui/input";
 import { getTxRecipient } from "@/hooks/activity/use-tx-recipient";
+import { useAddressProfile } from "@/hooks/profiles/use-address-profile";
 import {
   useChainWithRecipientAddressRestriction,
   useRouteHasRecipientAddressRestriction,
 } from "@/hooks/recipient/use-has-recipient-address-restriction";
+import { useRecipient, useSender } from "@/hooks/recipient/use-recipient";
 import { useAddressIsERC20 } from "@/hooks/recipient/use-recipient-is-erc20";
-import { useToChain } from "@/hooks/use-chain";
+import { useFromChain, useToChain } from "@/hooks/use-chain";
 import { useIsContractAccount } from "@/hooks/use-is-contract-account";
 import { useModal } from "@/hooks/use-modal";
 import { useTransactions } from "@/hooks/use-transactions";
-import { resolveAddress, resolveName } from "@/services/ens";
+import { useEvmAddress } from "@/hooks/wallets/use-evm-address";
+import { useSvmAddress } from "@/hooks/wallets/use-svm-address";
 import { useConfigState } from "@/state/config";
+import { isAddressEqual } from "@/utils/is-address-equal";
+import { isValidAddress } from "@/utils/is-valid-address";
 
 import {
   IconAlert,
@@ -79,12 +82,14 @@ const Profile = ({
 };
 
 export const RecipientAddressModal = () => {
+  const fromChain = useFromChain();
   const toChain = useToChain();
-  const recipientName = useConfigState.useRecipientName();
-  const recipientAddress = useConfigState.useRecipientAddress();
   const isContractAccount = useIsContractAccount();
-  const account = useAccount();
+  const evmAddress = useEvmAddress();
+  const svmAddress = useSvmAddress();
   const modal = useModal("RecipientAddress");
+  const sender = useSender();
+  const recipient = useRecipient();
 
   const [input, setInput] = useState("");
 
@@ -93,60 +98,31 @@ export const RecipientAddressModal = () => {
   const chainWithRecipientAddressRestriction =
     useChainWithRecipientAddressRestriction();
 
-  const recipientIsERC20 = useAddressIsERC20(input);
-
   useEffect(() => {
-    setInput(recipientName || recipientAddress || "");
-  }, [recipientName, recipientAddress, modal.isOpen]);
+    if (recipient) {
+      setInput(recipient);
+    } else {
+      setInput("");
+    }
+  }, [recipient, modal.isOpen]);
 
   const [debouncedInput] = useDebounce(input, 750);
+  const recipientIsERC20 = useAddressIsERC20(debouncedInput);
 
-  const setRecipientName = useConfigState.useSetRecipientName();
+  const profile = useAddressProfile(toChain, debouncedInput);
+
   const setRecipientAddress = useConfigState.useSetRecipientAddress();
   const transactions = useTransactions();
   const { t } = useTranslation();
 
-  const profile = useQuery({
-    queryKey: [`profile-${debouncedInput}`],
-    queryFn: async () => {
-      if (debouncedInput.endsWith(".eth")) {
-        const profile = await resolveName(debouncedInput);
-        if (!profile) {
-          return null;
-        }
-
-        return {
-          name: debouncedInput,
-          address: profile.address,
-          avatar: profile.avatar,
-        };
-      }
-
-      if (!isAddress(debouncedInput)) {
-        return null;
-      }
-
-      const profile = await resolveAddress(debouncedInput as Address);
-      if (profile) {
-        return profile;
-      }
-
-      return {
-        address: debouncedInput,
-        name: null,
-        avatar: null,
-      };
-    },
-    enabled: isAddress(debouncedInput) || debouncedInput.endsWith(".eth"),
-  });
-
   const onSave = async () => {
-    if (profile.isLoading || !profile.data || recipientIsERC20) {
+    const addr = profile.data?.address ?? debouncedInput;
+
+    if (recipientIsERC20 || !isValidAddress(toChain, addr)) {
       return;
     }
 
-    setRecipientName(profile.data.name || "");
-    setRecipientAddress(profile.data.address);
+    setRecipientAddress(addr);
 
     modal.close();
   };
@@ -157,7 +133,7 @@ export const RecipientAddressModal = () => {
         <DialogContent
           onOpenAutoFocus={(event: Event) => event.preventDefault()}
         >
-          <DialogHeader>
+          <DialogHeader className="border-b border-muted">
             <DialogTitle>{t("recipient.bridgeDestination")}</DialogTitle>
           </DialogHeader>
 
@@ -165,7 +141,7 @@ export const RecipientAddressModal = () => {
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-heading text-sm mb-2">
+                  <h3 className="font-heading text-sm">
                     {t("recipient.toAddress")}
                   </h3>
                   <Profile
@@ -182,16 +158,16 @@ export const RecipientAddressModal = () => {
                     transactions,
                     debouncedInput,
                     profile: profile.data,
-                    isLoading:
-                      profile.isLoading && profile.fetchStatus !== "idle",
-                    isValidProfile:
-                      !!profile.data?.address &&
-                      isAddress(profile.data.address),
+                    isFetching: profile.isFetching,
+                    isValidAddress: isValidAddress(
+                      toChain,
+                      profile.data?.address || debouncedInput
+                    ),
                     isContractAccount,
-                    account: account.address,
+                    sender,
                     recipientIsERC20,
                   })
-                    .with({ isLoading: true }, () => (
+                    .with({ isFetching: true }, () => (
                       <div className="inline-flex items-center gap-1 pl-2 pr-3 py-2 rounded-full border">
                         <IconSpinner className="w-3.5 h-3.5 text-foreground" />
                         <span className="text-xs leading-none text-muted-foreground">
@@ -207,8 +183,10 @@ export const RecipientAddressModal = () => {
                         </span>
                       </div>
                     ))
-                    .with({ debouncedInput: "" }, () => null)
-                    .with({ isValidProfile: false }, () => (
+                    .with({ debouncedInput: "" }, () => (
+                      <div className="inline-flex" />
+                    ))
+                    .with({ isValidAddress: false }, () => (
                       <div className="inline-flex items-center gap-1 pl-2 pr-3 py-2 rounded-full border border-red-500">
                         <IconCloseCircle className="w-3.5 h-3.5 fill-red-500" />
                         <span className="text-xs leading-none text-red-500">
@@ -216,13 +194,25 @@ export const RecipientAddressModal = () => {
                         </span>
                       </div>
                     ))
-                    .with({ transactions: { isLoading: true } }, () => null)
+                    .with({ transactions: { isLoading: true } }, () => (
+                      <div className="inline-flex" />
+                    ))
                     .when(
                       (x) =>
                         x.isContractAccount === false &&
                         !!x.profile?.address &&
-                        !!x.account &&
-                        isAddressEqual(x.account, x.profile.address),
+                        (isAddressEqual(
+                          toChain,
+                          x.profile.address,
+                          toChain,
+                          svmAddress
+                        ) ||
+                          isAddressEqual(
+                            fromChain,
+                            x.profile?.address,
+                            toChain,
+                            evmAddress
+                          )),
                       () => (
                         <div className="inline-flex items-center gap-1 pl-2 pr-3 py-2 rounded-full border">
                           <IconCheckCircle className="w-3.5 h-3.5 fill-primary" />
@@ -238,8 +228,13 @@ export const RecipientAddressModal = () => {
                       (x) =>
                         x.isContractAccount === true &&
                         !!x.profile?.address &&
-                        !!x.account &&
-                        isAddressEqual(x.account, x.profile.address),
+                        !!sender &&
+                        isAddressEqual(
+                          fromChain,
+                          sender,
+                          toChain,
+                          x.profile.address
+                        ),
                       () => (
                         <div className="flex flex-col rounded-lg border ">
                           <div className="flex items-center gap-2 p-2">
@@ -262,24 +257,23 @@ export const RecipientAddressModal = () => {
                       ({ transactions, profile }) => {
                         const count = transactions.transactions.reduce(
                           (accum, tx) => {
-                            const recipient = getTxRecipient(tx);
+                            const recipient = getTxRecipient(tx, toChain);
                             if (!recipient) {
-                              return accum;
-                            }
-
-                            if (!isAddress(recipient)) {
                               return accum;
                             }
 
                             if (
                               profile?.address &&
                               isAddressEqual(
+                                fromChain,
                                 profile.address as Address,
+                                toChain,
                                 recipient
                               )
                             ) {
                               return accum + 1;
                             }
+
                             return accum;
                           },
                           0
@@ -317,17 +311,24 @@ export const RecipientAddressModal = () => {
                         );
                       }
                     )
-                    .otherwise(() => null)}
+                    .otherwise(() => (
+                      <div className="inline-flex w-10 h-10 bg-blue-500" />
+                    ))}
 
-                  {!isContractAccount && !!account.address && (
-                    <Button
-                      size={"xs"}
-                      variant={"outline"}
-                      onClick={() => setInput(account.address!)}
-                    >
-                      {t("buttons.reset")}
-                    </Button>
-                  )}
+                  {!isContractAccount &&
+                    !!toChain &&
+                    ((toChain.solana ? !!svmAddress : false) ||
+                      (!toChain?.solana ? !!evmAddress : false)) && (
+                      <Button
+                        size={"xs"}
+                        variant={"outline"}
+                        onClick={() =>
+                          setInput(toChain?.solana ? svmAddress! : evmAddress!)
+                        }
+                      >
+                        {t("buttons.reset")}
+                      </Button>
+                    )}
                 </div>
               </div>
             </div>
@@ -345,7 +346,7 @@ export const RecipientAddressModal = () => {
                 </p>
               </div>
             )}
-            <Button disabled={profile.isLoading} onClick={onSave}>
+            <Button disabled={profile.isFetching} onClick={onSave}>
               {t("save")}
             </Button>
           </DialogFooter>

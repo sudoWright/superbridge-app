@@ -1,4 +1,3 @@
-// src/stores/Bridge-store.ts
 import { createSelectorHooks } from "auto-zustand-selectors-hook";
 import { Address } from "viem";
 import { createStore } from "zustand/vanilla";
@@ -11,7 +10,16 @@ export type BridgeState = {
   waitingForBridgeSignature: boolean;
   waitingForApproveSignature: boolean;
   waitingForApproveGasTokenSignature: boolean;
+
+  confirmationModalOpen: boolean;
+  confirmationModalExtraTabs: ConfirmationModalExtraTabs[];
 };
+
+export type ConfirmationModalExtraTabs =
+  | "no-destination-gas"
+  | "new-recipient"
+  | "extra-transactions"
+  | "expensive-gas";
 
 export type BridgeActions = {
   setApproveTransactionHash: (hash: Address | null) => void;
@@ -21,6 +29,9 @@ export type BridgeActions = {
   setWaitingForApproveSignature: (bool: boolean) => void;
   setWaitingForApproveGasTokenSignature: (bool: boolean) => void;
   reset: () => void;
+
+  openConfirmationModal: () => void;
+  addConfirmationModalTab: (n: ConfirmationModalExtraTabs) => void;
 };
 
 export type BridgeStore = BridgeState & BridgeActions;
@@ -33,12 +44,15 @@ export const defaultInitState: BridgeState = {
   waitingForApproveGasTokenSignature: false,
   waitingForApproveSignature: false,
   waitingForBridgeSignature: false,
+
+  confirmationModalOpen: false,
+  confirmationModalExtraTabs: [],
 };
 
 export const createBridgeStore = (
   initState: BridgeState = defaultInitState
 ) => {
-  return createStore<BridgeStore>()((set) => ({
+  return createStore<BridgeStore>()((set, get) => ({
     ...initState,
     setApproveGasTokenTransactionHash: (approveGasTokenTransactionHash) =>
       set({
@@ -62,6 +76,13 @@ export const createBridgeStore = (
     ) => set({ waitingForApproveGasTokenSignature }),
 
     reset: () => set(defaultInitState),
+
+    openConfirmationModal: () => set({ confirmationModalOpen: true }),
+    addConfirmationModalTab: (t) => {
+      const tabs = get().confirmationModalExtraTabs;
+      if (tabs.includes(t)) return;
+      set({ confirmationModalExtraTabs: [...tabs, t] });
+    },
   }));
 };
 

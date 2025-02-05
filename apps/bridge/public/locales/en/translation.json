@@ -2,6 +2,8 @@
   "reviewBridge": "Review bridge",
   "bridging": "Bridging",
   "connectWallet": "Connect wallet",
+  "connectChainWallet": "Connect {{chain}} wallet",
+  "orAddChainRecipient": "Or add a {{to}} recipient address",
   "switchToApprove": "Switch",
   "approve": "Approve",
   "insufficientFunds": "Insufficient funds",
@@ -38,7 +40,10 @@
   "ok": "Ok",
 
   "general": {
-    "needHelp": "Need help? View FAQs"
+    "needHelp": "Need help? View FAQs",
+    "learnMore": "Learn more",
+    "bridgeAmount": "Bridge amount",
+    "fee": "fee"
   },
 
   "settings": {
@@ -142,6 +147,9 @@
     "mint": "Mint",
     "get": "Get",
     "continue": "Continue",
+    "connect": "Connect",
+    "completeCheck": "Complete the check",
+    "completeChecks": "Complete the checks",
     "approve": "Approve",
     "approved": "Approved",
     "approving": "Approving",
@@ -193,39 +201,76 @@
     "receiveAmount": "Receive {{formatted}}",
     "approve": "Approve {{symbol}}",
     "approveGasToken": "Approve gas token",
+    "goBack": "Go back",
+    "proceedAnyway": "Proceed anyway",
 
-    "checkbox1Deposit": "I understand it will take ~{{mins}} mins until my funds are on {{rollup}}",
-    "checkbox1Cctp": "I understand it will take ~{{mins}} mins until my funds are claimable on {{to}}",
-    "checkbox1BridgeSeconds_one": "I understand it will take ~{{count}} sec until my funds are on {{to}}",
-    "checkbox1BridgeSeconds_other": "I understand it will take ~{{count}} secs until my funds are on {{to}}",
-    "checkbox1BridgeMinutes_one": "I understand it will take ~{{count}} min until my funds are on {{to}}",
-    "checkbox1BridgeMinutes_other": "I understand it will take ~{{count}} mins until my funds are on {{to}}",
-    "checkbox1BridgeHours_one": "I understand it will take ~{{count}} hour until my funds are on {{to}}",
-    "checkbox1BridgeHours_other": "I understand it will take ~{{count}} hours until my funds are on {{to}}",
-    "checkbox1BridgeDays_one": "I understand it will take ~{{count}} day until my funds are on {{to}}",
-    "checkbox1BridgeDays_other": "I understand it will take ~{{count}} days until my funds are on {{to}}",
-    "opCheckbox1WithdrawalMinutes_one": "I understand it will take ~{{count}} min until my funds are claimable on {{base}} after I prove my withdrawal",
-    "opCheckbox1WithdrawalMinutes_other": "I understand it will take ~{{count}} mins until my funds are claimable on {{base}} after I prove my withdrawal",
-    "opCheckbox1WithdrawalHours_one": "I understand it will take ~{{count}} hour until my funds are claimable on {{base}} after I prove my withdrawal",
-    "opCheckbox1WithdrawalHours_other": "I understand it will take ~{{count}} hours until my funds are claimable on {{base}} after I prove my withdrawal",
-    "opCheckbox1WithdrawalDays_one": "I understand it will take ~{{count}} day until my funds are claimable on {{base}} after I prove my withdrawal",
-    "opCheckbox1WithdrawalDays_other": "I understand it will take ~{{count}} days until my funds are claimable on {{base}} after I prove my withdrawal",
-    "arbCheckbox1WithdrawalMinutes_one": "I understand it will take ~{{count}} min until my funds are claimable on {{base}}",
-    "arbCheckbox1WithdrawalMinutes_other": "I understand it will take ~{{count}} mins until my funds are claimable on {{base}}",
-    "arbCheckbox1WithdrawalHours_one": "I understand it will take ~{{count}} hour until my funds are claimable on {{base}}",
-    "arbCheckbox1WithdrawalHours_other": "I understand it will take ~{{count}} hours until my funds are claimable on {{base}}",
-    "arbCheckbox1WithdrawalDays_one": "I understand it will take ~{{count}} day until my funds are claimable on {{base}}",
-    "arbCheckbox1WithdrawalDays_other": "I understand it will take ~{{count}} days until my funds are claimable on {{base}}",
-    "checkbox2": "I understand once a bridge is initiated it cannot be sped up or cancelled",
-    "checkbox3": "I understand network fees are approximate and will change",
-    "checkbox4": "I confirm my wallet supports {{to}}",
+    "noGas": {
+      "youNeedGasOn": "You need gas on {{to}}",
+      "needHelp": "Need help? View FAQs",
+      "cctp": "Bridging {{symbol}} requires an extra transaction on {{to}}. Please top up {{gas}} on {{to}} to complete this bridge.",
+      "opWithdrawing": "Withdrawing requires 2 extra transactions on {{to}}. Please top up {{gas}} on {{to}} to complete this withdrawal.",
+      "arbWithdrawing": "Withdrawing {{token}} requires an extra transaction on {{to}}. Please top up {{gas}} on {{to}} to complete this withdrawal.",
+      "depositing": "Without gas on {{to}} you won't be able to make any transactions. Please top up {{gas}} on {{to}} before attempting this bridge."
+    },
+    
+    "extraTransactions": {
+      "title": "Transactions and wait times",
+      "checkboxTitle": "I understand and acknowledge the following:",
+
+      "cctpDescriptionSeconds_one": "Bridging via CCTP requires an extra transaction on {{to}} and a wait time of ~{{count}} second.",
+      "cctpDescriptionSeconds_other": "Bridging via CCTP requires an extra transaction on {{to}} and a wait time of ~{{count}} seconds.",
+      "cctpDescriptionMinutes_one": "Bridging via CCTP requires an extra transaction on {{to}} and a wait time of ~{{count}} minute.",
+      "cctpDescriptionMinutes_other": "Bridging via CCTP requires an extra transaction on {{to}} and a wait time of ~{{count}} minutes.",
+      "cctpDescriptionHours_one": "Bridging via CCTP requires an extra transaction on {{to}} and a wait time of ~{{count}} hour.",
+      "cctpDescriptionHours_other": "Bridging via CCTP requires an extra transaction on {{to}} and a wait time of ~{{count}} hours.",
+      "cctpDescriptionDays_one": "Bridging via CCTP requires an extra transaction on {{to}} and a wait time of ~{{count}} day.",
+      "cctpDescriptionDays_other": "Bridging via CCTP requires an extra transaction on {{to}} and a wait time of ~{{count}} days.",
+
+      "opWithdrawalSeconds_one": "Native bridge withdrawals require 2 extra transactions on {{to}} and a wait time of ~{{count}} second.",
+      "opWithdrawalSeconds_other": "Native bridge withdrawals require 2 extra transactions on {{to}} and a wait time of ~{{count}} seconds.",
+      "opWithdrawalMinutes_one": "Native bridge withdrawals require 2 extra transactions on {{to}} and a wait time of ~{{count}} minute.",
+      "opWithdrawalMinutes_other": "Native bridge withdrawals require 2 extra transactions on {{to}} and a wait time of ~{{count}} minutes.",
+      "opWithdrawalHours_one": "Native bridge withdrawals require 2 extra transactions on {{to}} and a wait time of ~{{count}} hour.",
+      "opWithdrawalHours_other": "Native bridge withdrawals require 2 extra transactions on {{to}} and a wait time of ~{{count}} hours.",
+      "opWithdrawalDays_one": "Native bridge withdrawals require 2 extra transactions on {{to}} and a wait time of ~{{count}} day.",
+      "opWithdrawalDays_other": "Native bridge withdrawals require 2 extra transactions on {{to}} and a wait time of ~{{count}} days.",
+
+      "arbWithdrawalSeconds_one": "Native bridge withdrawals require an extra transaction on {{to}} and a wait time of ~{{count}} second.",
+      "arbWithdrawalSeconds_other": "Native bridge withdrawals require an extra transaction on {{to}} and a wait time of ~{{count}} seconds.",
+      "arbWithdrawalMinutes_one": "Native bridge withdrawals require an extra transaction on {{to}} and a wait time of ~{{count}} minute.",
+      "arbWithdrawalMinutes_other": "Native bridge withdrawals require an extra transaction on {{to}} and a wait time of ~{{count}} minutes.",
+      "arbWithdrawalHours_one": "Native bridge withdrawals require an extra transaction on {{to}} and a wait time of ~{{count}} hour.",
+      "arbWithdrawalHours_other": "Native bridge withdrawals require an extra transaction on {{to}} and a wait time of ~{{count}} hours.",
+      "arbWithdrawalDays_one": "Native bridge withdrawals require an extra transaction on {{to}} and a wait time of ~{{count}} day.",
+      "arbWithdrawalDays_other": "Native bridge withdrawals require an extra transaction on {{to}} and a wait time of ~{{count}} days.",
+
+      "checkbox1_one": "I must complete an extra transaction on {{to}}",
+      "checkbox1_other": "I must complete 2 extra transactions on {{to}}",
+      "checkbox2": "Gas prices may fluctuate significantly between wait times and transactions",
+      "checkbox3": "A bridge cannot be sped up or cancelled once started"
+    },
+
+    "recipientSupportsNetwork": {
+      "title": "Make sure the wallet you're bridging to supports {{to}}",
+      "description": "Check {{to}} support before your bridge or you may lose your crypto. Do not bridge to an exchange.",
+      "checkboxOwnWallet": "My wallet supports {{to}}",
+      "checkboxNotOwnWallet": "The address I'm sending to supports {{to}}"
+    },
+
+    "expensiveGas": {
+      "title": "Expensive bridge",
+      "description": "This bridge will likely cost more in gas or fees than the value of the token bring bridged. Consider waiting until gas is cheaper or choose another route."
+    },
 
     "review": "Review",
     "gasCosts": "Gas costs",
-    "fees": "Fees",
+    "fees": "Fees"
+  },
 
-    "acceptTerms": "Accept terms",
-    "agreeToTerms": "Please read and agree to the following terms before you continue"
+  "walletsDrawer": {
+    "title": "Wallets",
+    "evmDescription": "Connect {{chain}} or EVM compatible wallet",
+    "svmDescription": "Connect a Solana or SVM compatible wallet"
   },
 
   "tos": {
@@ -252,31 +297,11 @@
     "dedicatedPrivacy": "{{name}} Privacy Policy"
   },
 
-  "noGasModal": {
-    "youNeedGasOn": "You need gas on {{to}}",
-    "needHelp": "Need help? View FAQs",
-    "cctp": "Bridging {{symbol}} requires an extra transaction on {{to}}. Please top up {{gas}} on {{to}} to complete this bridge.",
-    "opWithdrawing": "Withdrawing requires 2 extra transactions on {{to}}. Please top up {{gas}} on {{to}} to complete this withdrawal.",
-    "arbWithdrawing": "Withdrawing {{token}} requires an extra transaction on {{to}}. Please top up {{gas}} on {{to}} to complete this withdrawal.",
-    "depositing": "Without gas on {{to}} you won't be able to make any transactions. Please top up {{gas}} on {{to}} before attempting this bridge.",
-    "topup": "Topup gas on {{to}}",
-    "goBack": "Go back",
-    "proceedAnyway": "Proceed anyway"
-  },
-
-  "expensiveGasModal": {
-    "title": "Network fees will be higher than the token value",
-    "notBestOption": "Superbridge may not be the best option for this bridge amount. Please consider <0>these alternative bridges</0>.",
-    "bridgeAmount": "Bridge amount",
-    "networkFees": "Network fees",
-    "goBack": "Go back",
-    "proceedAnyway": "Proceed anyway"
-  },
-
   "feeModal": {
     "providerFees": "{{provider}} fees",
-    "acrossFeeBreakdownDescription": "Fees paid to <0>Across</0> and their liquidity providers and relayers",
-    "hyperlaneFeeBreakdownDescription": "Fees paid to <0>Hyperlane</0> relayers for message delivery"
+    "acrossFeeBreakdownDescription": "Fees paid to <0>Across</0> liquidity providers and relayers",
+    "hyperlaneFeeBreakdownDescription": "Fees paid to <0>Hyperlane</0> relayers for message delivery",
+    "lzFeeBreakdownDescription": "Fees paid to <0>LayerZero</0> relayers for message delivery"
   },
 
   "gasInfoModal": {
@@ -294,15 +319,6 @@
 
   "routeSelectorModal": {
     "title": "Choose route"
-  },
-
-  "across": {
-    "transferTimeTitle": "Superfast transfer time",
-    "transferTimeDescription": "Depending on the size of the bridge, Superfast transfer times can vary. Times are estimates only.",
-    "timeTo": "Time to {{to}}",
-    "feeBreakdownTitle": "Across fees",
-    "feeBreakdownDescription": "Fees paid to <0>Across</0> and their liquidity providers and relayers",
-    "acrossFee": "Across fee"
   },
 
   "header": {
