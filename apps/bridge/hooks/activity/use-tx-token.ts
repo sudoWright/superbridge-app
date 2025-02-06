@@ -36,12 +36,7 @@ const getToken = (
       destChain &&
       t[chain.id]?.address &&
       t[destChain?.id]?.address &&
-      isAddressEqual(
-        chain,
-        t[chain.id]!.address,
-        destChain,
-        t[destChain.id]!.address
-      ) &&
+      isAddressEqual(chain, t[chain.id]!.address, chain, tokenAddress) &&
       isBridgeable(t[chain.id]!, t[destChain.id]!)
   );
 
