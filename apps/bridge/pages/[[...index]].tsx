@@ -38,7 +38,7 @@ export const getServerSideProps = async ({
     req.headers.host?.includes("ngrok")
   ) {
     // change this to load different apps
-    requestHost = "cb25d6fd-3809-43e6-b785-6634fe4973b8.bridges.rollbridge.app";
+    requestHost = "superbridge.app";
   }
 
   const queryParams = new URLSearchParams(req.url.split("?")[1]);
