@@ -1,7 +1,11 @@
 import { toPrivyWallet } from "@privy-io/cross-app-connect/rainbow-kit";
 import { getDefaultConfig, getDefaultWallets } from "@rainbow-me/rainbowkit";
 import "@rainbow-me/rainbowkit/styles.css";
-import { okxWallet, safeWallet } from "@rainbow-me/rainbowkit/wallets";
+import {
+  binanceWallet,
+  okxWallet,
+  safeWallet,
+} from "@rainbow-me/rainbowkit/wallets";
 import { useMemo } from "react";
 import { fallback, http } from "wagmi";
 import { Chain, mainnet } from "wagmi/chains";
@@ -71,6 +75,10 @@ export function useWagmiConfig() {
     );
 
     const { wallets } = getDefaultWallets();
+
+    if (typeof window !== "undefined" && window.ethereum.isBinance) {
+      wallets[0].wallets.unshift(binanceWallet);
+    }
 
     if (
       isSuperbridge ||

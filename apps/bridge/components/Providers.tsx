@@ -19,7 +19,7 @@ import { useTranslation } from "react-i18next";
 import { Chain } from "viem";
 import { WagmiProvider } from "wagmi";
 
-import { useFromChain, useToChain } from "@/hooks/use-chain";
+import { useFromChain } from "@/hooks/use-chain";
 import { useChains } from "@/hooks/use-chains";
 import { useIsWidget } from "@/hooks/use-is-widget";
 import { useMetadata } from "@/hooks/use-metadata";
