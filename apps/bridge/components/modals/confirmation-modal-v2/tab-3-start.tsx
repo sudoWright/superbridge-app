@@ -71,6 +71,7 @@ import {
   isRouteTransactionStep,
   isRouteWaitStep,
 } from "@/utils/guards";
+import { isAddressEqual } from "@/utils/is-address-equal";
 import { isEth } from "@/utils/tokens/is-eth";
 
 const useNeedsApprove = () => {
@@ -86,17 +87,29 @@ const useNeedsApprove = () => {
     return false;
   }
   if (
-    fromToken?.address &&
-    fromToken.lz?.adapter &&
-    fromToken?.address === fromToken.lz?.adapter
+    isAddressEqual(
+      fromChain,
+      fromToken?.address,
+      fromChain,
+      fromToken?.lz?.adapter
+    ) ||
+    isAddressEqual(
+      fromChain,
+      fromToken?.address,
+      fromChain,
+      fromToken?.lzV2?.adapter
+    )
   ) {
     return false;
   }
 
   if (
-    fromToken?.address &&
-    fromToken.hyperlane?.router &&
-    fromToken?.address === fromToken.hyperlane?.router
+    isAddressEqual(
+      fromChain,
+      fromToken?.address,
+      fromChain,
+      fromToken?.hyperlane?.router
+    )
   ) {
     return false;
   }
