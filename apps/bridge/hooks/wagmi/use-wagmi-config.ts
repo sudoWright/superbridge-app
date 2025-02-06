@@ -76,7 +76,7 @@ export function useWagmiConfig() {
 
     const { wallets } = getDefaultWallets();
 
-    if (typeof window !== "undefined" && window.ethereum.isBinance) {
+    if (typeof window !== "undefined" && window.ethereum?.isBinance) {
       wallets[0].wallets.unshift(binanceWallet);
     }
 
