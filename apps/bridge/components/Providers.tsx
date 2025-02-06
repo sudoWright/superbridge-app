@@ -80,8 +80,8 @@ function Web3Provider({ children }: { children: React.ReactNode }) {
 
     const t = darkTheme({
       borderRadius: "large",
-      accentColor: theme?.primary,
-      accentColorForeground: theme?.["primary-foreground"],
+      accentColor: theme?.["primary-dark"],
+      accentColorForeground: theme?.["primary-foreground-dark"],
     });
 
     return t;
