@@ -293,7 +293,7 @@ export const BridgeButton = () => {
         text: `Why do I need ${to?.nativeCurrency.symbol} on ${from?.name}?`,
         onClick: () =>
           window.open(
-            "https://help.superbridge.app/en/articles/10521423-why-do-i-need-gas-to-bridge-to-xxx-chain",
+            "https://help.superbridge.app/en/articles/10521423-insufficient-xxx-for-gas-orbit-rollups",
             "_blank"
           ),
       },
