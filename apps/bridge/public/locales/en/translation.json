@@ -3,7 +3,7 @@
   "bridging": "Bridging",
   "connectWallet": "Connect wallet",
   "connectChainWallet": "Connect {{chain}} wallet",
-  "orAddChainRecipient": "Or add a {{to}} recipient address",
+  "orAddChainRecipient": "Or add {{to}} recipient address",
   "switchToApprove": "Switch",
   "approve": "Approve",
   "insufficientFunds": "Insufficient funds",

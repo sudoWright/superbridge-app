@@ -117,7 +117,10 @@ export const BridgeButton = () => {
     onSubmit: () => void;
     buttonText: string;
     disabled: boolean;
-    extraText?: string;
+    extra?: {
+      text: string;
+      onClick: () => void;
+    };
   } = match({
     withdrawing,
     isAcross,
@@ -241,7 +244,10 @@ export const BridgeButton = () => {
       onSubmit: to?.solana ? svmWalletModal.open : evmWalletModal.open!,
       buttonText: t("connectChainWallet", { chain: to?.name }),
       disabled: false,
-      extraText: t("orAddChainRecipient", { to: to?.name }),
+      extra: {
+        onClick: () => recipientAddressModal.open(),
+        text: t("orAddChainRecipient", { to: to?.name }),
+      },
     }))
     .with({ weiAmount: BigInt("0") }, () => ({
       onSubmit: () => {},
@@ -283,6 +289,14 @@ export const BridgeButton = () => {
         symbol: to?.nativeCurrency.symbol,
       }),
       disabled: true,
+      extra: {
+        text: `Why do I need ${to?.nativeCurrency.symbol} on ${from?.name}?`,
+        onClick: () =>
+          window.open(
+            "https://help.superbridge.app/en/articles/10521423-why-do-i-need-gas-to-bridge-to-xxx-chain",
+            "_blank"
+          ),
+      },
     }))
     .with({ estimateSuccess: { data: false } }, () => ({
       onSubmit: () => {},
@@ -314,14 +328,14 @@ export const BridgeButton = () => {
         {submitButton.buttonText}
       </Button>
 
-      {!!submitButton.extraText && (
+      {!!submitButton.extra && (
         <Button
-          onClick={() => recipientAddressModal.open()}
+          onClick={submitButton.extra.onClick}
           size={"xs"}
-          variant={"ghost"}
+          variant={"link"}
           className="text-muted-foreground hover:bg-transparent"
         >
-          {submitButton.extraText}
+          {submitButton.extra.text}
         </Button>
       )}
     </div>
