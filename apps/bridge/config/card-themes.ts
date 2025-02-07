@@ -593,11 +593,18 @@ const soneiumTheme = {
     title: "text-white",
   },
 };
-const beraTheme = {
-  icon: "/img/berachain/icon.svg",
+const beraBartioTheme = {
+  icon: "/img/berachainBArtio/icon.svg",
   card: {
     className: "bg-[#F8F2E9]",
     title: "text-black",
+  },
+};
+const berachainTheme = {
+  icon: "/img/berachain/icon.svg",
+  card: {
+    className: "bg-[url('/img/berachain/bg-card.svg')] bg-cover",
+    title: "text-[#F9F4D5]",
   },
 };
 const formaTheme = {
@@ -1074,6 +1081,14 @@ const eclipseTheme = {
   },
 };
 
+const trumpchainTheme = {
+  icon: "/img/trumpchain/icon.svg",
+  card: {
+    className: "bg-[#101054]",
+    title: "text-white",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1167,7 +1182,8 @@ export const cardThemes: {
   [33626250]: suaveTheme,
   [1946]: soneiumTheme,
   [1868]: soneiumTheme,
-  [80084]: beraTheme,
+  [80084]: beraBartioTheme,
+  [80094]: berachainTheme,
   [984122]: formaTheme,
   [1301]: unichainTheme,
   [763373]: inkTheme,
@@ -1235,8 +1251,9 @@ export const cardThemes: {
   [98985]: superpositionTheme,
   [55244]: superpositionTheme,
   [30168]: solanaTheme,
+  [40168]: solanaTheme,
   [1408864445]: eclipseTheme,
-
+  [4547]: trumpchainTheme,
   [900]: ethereumTheme,
   [901]: optimismTheme,
   [902]: baseTheme,
