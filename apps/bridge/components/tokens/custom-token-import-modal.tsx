@@ -100,10 +100,10 @@ const CustomTokenImport = () => {
       !l2Token ||
       customTokens.find(
         (x) =>
-          x[deployment.l1ChainId] &&
+          x[deployment.l2ChainId] &&
           isAddressEqual(
-            x[deployment.l1ChainId]!.address as Address,
-            l1Token.address as Address
+            x[deployment.l2ChainId]!.address as Address,
+            l2Token.address as Address
           )
       )
     ) {
