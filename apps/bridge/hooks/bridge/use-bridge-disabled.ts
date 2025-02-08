@@ -1,7 +1,7 @@
-import { useDeployment } from "../deployments/use-deployment";
+import { useIsSoonchain } from "../apps/use-is-soonchain";
 
 export const useBridgeDisabled = () => {
-  const deployment = useDeployment();
+  const isSoonchain = useIsSoonchain();
 
-  return deployment?.name === "soonchain-sepolia--b8314c47753e61c1";
+  return isSoonchain;
 };
