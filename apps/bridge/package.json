@@ -64,7 +64,7 @@
     "use-debounce": "^10.0.4",
     "vaul": "^1.1.2",
     "viem": "^2.22.12",
-    "wagmi": "^2.14.9",
+    "wagmi": "^2.14.11",
     "zustand": "^4.5.6"
   },
   "devDependencies": {
