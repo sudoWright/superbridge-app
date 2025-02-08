@@ -190,17 +190,6 @@ export const BridgeButton = () => {
       buttonText: "Withdrawals disabled",
       disabled: true,
     }))
-    .with(
-      {
-        hasRecipientAddressRestriction: true,
-        isRecipientAddressTheSameAsConnectedAccount: false,
-      },
-      () => ({
-        onSubmit: () => {},
-        buttonText: t("recipient.checkRecipientAddress"),
-        disabled: true,
-      })
-    )
     .with({ genericRouteQuoteError: P.string }, (d) => ({
       onSubmit: () => {},
       buttonText: d.genericRouteQuoteError,
@@ -249,6 +238,17 @@ export const BridgeButton = () => {
         text: t("orAddChainRecipient", { to: to?.name }),
       },
     }))
+    .with(
+      {
+        hasRecipientAddressRestriction: true,
+        isRecipientAddressTheSameAsConnectedAccount: false,
+      },
+      () => ({
+        onSubmit: () => {},
+        buttonText: t("recipient.checkRecipientAddress"),
+        disabled: true,
+      })
+    )
     .with({ weiAmount: BigInt("0") }, () => ({
       onSubmit: () => {},
       buttonText: t("enterAnAmount"),
