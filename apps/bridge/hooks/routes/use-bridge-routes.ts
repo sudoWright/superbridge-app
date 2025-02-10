@@ -99,6 +99,10 @@ export const useBridgeRoutes = () => {
       fromToken?.sky?.bridge,
     ],
     queryFn: () => {
+      if (!weiAmount || !from || !to || !fromTokenAddress || !toTokenAddress) {
+        return null;
+      }
+
       return bridgeControllerGetBridgeRoutesV2({
         host,
         hyperlaneCustomRoutesId:
@@ -154,8 +158,6 @@ export const useBridgeRoutes = () => {
             : undefined,
       });
     },
-    enabled:
-      !!weiAmount && !!from && !!to && !!fromTokenAddress && !!toTokenAddress,
     placeholderData: (previousData) => previousData,
   });
 

@@ -16,6 +16,7 @@ import { useIsLzRoute } from "../lz/use-is-lz-route";
 import { useSender } from "../recipient/use-recipient";
 import { useInitiatingChain } from "../use-initiating-chain-id";
 import { useHost } from "../use-metadata";
+import { useWeiAmount } from "../use-wei-amount";
 
 const useTenderlyGasPrice = () => {
   const gasPrice = useEstimateFeesPerGas(useInitiatingChain());
@@ -39,11 +40,12 @@ export const useRouteGasEstimate = (route: RouteResultDto | null) => {
   const isCctp = useIsCctpRoute();
   const isHyperlane = useIsHyperlaneRoute();
   const isLz = useIsLzRoute();
+  const weiAmount = useWeiAmount();
 
   const hasInsufficientBalance = useHasInsufficientBalance();
 
   const initiatingTransaction =
-    route?.result && isRouteQuote(route.result)
+    !!weiAmount && route?.result && isRouteQuote(route.result)
       ? route.result.initiatingTransaction
       : null;
 
@@ -123,7 +125,6 @@ export const useRouteGasEstimate = (route: RouteResultDto | null) => {
 
       return result.data;
     },
-    enabled: !!initiatingTransaction,
   });
 
   return a;
