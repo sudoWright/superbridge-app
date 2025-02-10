@@ -32,6 +32,7 @@ import type {
   BridgeConfigDto,
   BridgeControllerGetActivityParams,
   BridgeControllerGetDeploymentsParams,
+  BridgeControllerGetGasPriceParams,
   BridgeControllerGetTokens200Item,
   BridgeControllerGetTokensParams,
   CctpDomainDto,
@@ -43,6 +44,7 @@ import type {
   EstimateGasDto,
   EstimateGasResponseDto,
   FiatPricesDto,
+  GasPriceDto,
   GetActivityV5Dto,
   GetBridgeConfigV3Dto,
   HyperlaneCustomWarpRouteFileRequestDto,
@@ -1421,6 +1423,69 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
       return useMutation(mutationOptions);
     }
     
+export const bridgeControllerGetGasPrice = (
+    domain: string,
+    chainId: string,
+    params?: BridgeControllerGetGasPriceParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<GasPriceDto>> => {
+    
+    return axios.get(
+      `/api/v1/bridge/gas_price/${domain}/${chainId}`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+
+
+export const getBridgeControllerGetGasPriceQueryKey = (domain: string,
+    chainId: string,
+    params?: BridgeControllerGetGasPriceParams,) => {
+    return [`/api/v1/bridge/gas_price/${domain}/${chainId}`, ...(params ? [params]: [])] as const;
+    }
+
+    
+export const getBridgeControllerGetGasPriceQueryOptions = <TData = Awaited<ReturnType<typeof bridgeControllerGetGasPrice>>, TError = AxiosError<unknown>>(domain: string,
+    chainId: string,
+    params?: BridgeControllerGetGasPriceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetGasPrice>>, TError, TData>>, axios?: AxiosRequestConfig}
+) => {
+
+const {query: queryOptions, axios: axiosOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getBridgeControllerGetGasPriceQueryKey(domain,chainId,params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof bridgeControllerGetGasPrice>>> = ({ signal }) => bridgeControllerGetGasPrice(domain,chainId,params, { signal, ...axiosOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, enabled: !!(domain && chainId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetGasPrice>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type BridgeControllerGetGasPriceQueryResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetGasPrice>>>
+export type BridgeControllerGetGasPriceQueryError = AxiosError<unknown>
+
+export const useBridgeControllerGetGasPrice = <TData = Awaited<ReturnType<typeof bridgeControllerGetGasPrice>>, TError = AxiosError<unknown>>(
+ domain: string,
+    chainId: string,
+    params?: BridgeControllerGetGasPriceParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetGasPrice>>, TError, TData>>, axios?: AxiosRequestConfig}
+
+  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } => {
+
+  const queryOptions = getBridgeControllerGetGasPriceQueryOptions(domain,chainId,params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
 export const bridgeControllerCreateConduitDeployment = (
     createConduitDeploymentDto: CreateConduitDeploymentDto, options?: AxiosRequestConfig
  ): Promise<AxiosResponse<ConduitDeploymentConfigDto>> => {

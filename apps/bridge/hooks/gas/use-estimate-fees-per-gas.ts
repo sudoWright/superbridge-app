@@ -1,54 +1,47 @@
-import { useEffect, useMemo, useState } from "react";
-import { FeeValuesType, parseUnits } from "viem";
-import { berachainTestnetbArtio, scroll } from "viem/chains";
-import { useEstimateFeesPerGas as useWagmiEstimateFeesPerGas } from "wagmi";
+import { useQuery } from "@tanstack/react-query";
 
+import { bridgeControllerGetGasPrice } from "@/codegen/index";
 import { ChainDto } from "@/codegen/model";
+import { useHyperlaneState } from "@/state/hyperlane";
 
-export const useEstimateFeesPerGas = (
-  chain: ChainDto | null | undefined,
-  enabled = true
-) => {
-  const [type, setType] = useState<FeeValuesType>("eip1559");
+import { useHost } from "../use-metadata";
 
-  const fees = useWagmiEstimateFeesPerGas({
-    chainId: chain?.id || undefined,
-    type,
-    query: {
-      enabled: enabled && !chain?.solana,
-      refetchInterval: 120_000,
+export const useEstimateFeesPerGas = (chain: ChainDto | null | undefined) => {
+  const hyperlaneCustomRoutesId = useHyperlaneState.useCustomRoutesId();
+  const host = useHost();
+
+  const gasPrice = useQuery({
+    queryKey: ["gas price", host, chain?.id, hyperlaneCustomRoutesId],
+    queryFn: async () => {
+      if (!chain) return null;
+
+      const result = await bridgeControllerGetGasPrice(
+        host,
+        chain.id.toString(),
+        {
+          hyperlaneWarpRoutes: hyperlaneCustomRoutesId,
+        }
+      );
+
+      if (!result.data.data) return null;
+
+      if ("gasPrice" in result.data.data) {
+        return {
+          gasPrice: BigInt(result.data.data.gasPrice),
+        };
+      }
+
+      if ("maxFeePerGas" in result.data.data) {
+        return {
+          maxFeePerGas: BigInt(result.data.data.maxFeePerGas),
+          maxPriorityFeePerGas: BigInt(result.data.data.maxPriorityFeePerGas),
+        };
+      }
+
+      return null;
     },
+    refetchInterval: 120_000,
   });
 
-  useEffect(() => {
-    if (fees.failureReason?.message.includes("does not support")) {
-      setType("legacy");
-    }
-  }, [fees.failureReason]);
-
-  return useMemo(() => {
-    if (!fees.data) return fees;
-
-    const copy = { ...fees.data };
-
-    if (copy.maxFeePerGas) {
-      if (chain?.id === scroll.id) {
-        copy.maxFeePerGas *= BigInt(10);
-      } else if (chain?.id === berachainTestnetbArtio.id) {
-        copy.maxFeePerGas =
-          copy.maxFeePerGas < parseUnits("0.2", 9)
-            ? parseUnits("0.2", 9)
-            : copy.maxFeePerGas;
-        copy.maxPriorityFeePerGas =
-          copy.maxPriorityFeePerGas < parseUnits("0.2", 9)
-            ? parseUnits("0.2", 9)
-            : copy.maxPriorityFeePerGas;
-      }
-    }
-
-    return {
-      ...fees,
-      data: copy,
-    };
-  }, [fees.data, fees.error, fees.isFetching, fees.isLoading, chain]);
+  return gasPrice;
 };

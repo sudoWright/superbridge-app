@@ -27,7 +27,7 @@ export const useNetworkFeeForGasLimit = (
   const chain = useChain(chainId);
   const nativeToken = useNativeTokenForChainId(chainId);
   const getFormattedAmount = useGetFormattedAmount(nativeToken);
-  const feeData = useEstimateFeesPerGas(chain, !!gasLimit);
+  const feeData = useEstimateFeesPerGas(chain);
 
   if (chain?.solana) {
     return {
