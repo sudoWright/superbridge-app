@@ -1185,6 +1185,7 @@ export const cardThemes: {
   [80084]: beraBartioTheme,
   [80094]: berachainTheme,
   [984122]: formaTheme,
+  [130]: unichainTheme,
   [1301]: unichainTheme,
   [763373]: inkTheme,
   [57073]: inkTheme,
