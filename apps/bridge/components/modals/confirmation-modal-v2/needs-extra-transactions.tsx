@@ -157,7 +157,7 @@ export function NeedsExtraTransactions({ onNext }: { onNext: () => void }) {
       </div>
       <DialogFooter className="pt-4">
         <Button disabled={!allChecked} onClick={onNext}>
-          {allChecked ? t("buttons.continue") : t("buttons.completeCheck")}
+          {allChecked ? t("buttons.continue") : t("buttons.completeChecks")}
         </Button>
       </DialogFooter>
     </div>
