@@ -28,6 +28,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLatestSubmittedTx } from "@/hooks/activity/use-tx-by-hash";
 import { useAllowance } from "@/hooks/approvals/use-allowance";
 import { useAllowanceGasToken } from "@/hooks/approvals/use-allowance-gas-token";
+import { useApprovalAddress } from "@/hooks/approvals/use-approval-address";
 import { useApprove } from "@/hooks/approvals/use-approve";
 import { useApproveGasEstimate } from "@/hooks/approvals/use-approve-gas-estimate";
 import { useApproveGasToken } from "@/hooks/approvals/use-approve-gas-token";
@@ -38,11 +39,7 @@ import { useDeployment } from "@/hooks/deployments/use-deployment";
 import { useHelpCenterLinkByProvider } from "@/hooks/help/use-help-center-link";
 import { useRecipient, useSender } from "@/hooks/recipient/use-recipient";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
-import {
-  useDestinationToken,
-  useMultichainToken,
-  useSelectedToken,
-} from "@/hooks/tokens/use-token";
+import { useMultichainToken, useSelectedToken } from "@/hooks/tokens/use-token";
 import { useFromChain, useToChain } from "@/hooks/use-chain";
 import { useInitiatingChain } from "@/hooks/use-initiating-chain-id";
 import { useProgressRows } from "@/hooks/use-progress-rows";
@@ -71,50 +68,10 @@ import {
   isRouteTransactionStep,
   isRouteWaitStep,
 } from "@/utils/guards";
-import { isAddressEqual } from "@/utils/is-address-equal";
-import { isEth } from "@/utils/tokens/is-eth";
 
 const useNeedsApprove = () => {
-  const fromChain = useFromChain();
-  const fromToken = useSelectedToken();
-  const toToken = useDestinationToken();
-  const isArbitrumDeposit = useIsArbitrumDeposit();
-  const deployment = useDeployment();
-
-  if (isEth(fromToken) || fromChain?.solana) return false;
-  if (isArbitrumDeposit && deployment?.arbitrumNativeToken && isEth(toToken)) {
-    // gets handled by gasTokenApproval
-    return false;
-  }
-  if (
-    isAddressEqual(
-      fromChain,
-      fromToken?.address,
-      fromChain,
-      fromToken?.lz?.adapter
-    ) ||
-    isAddressEqual(
-      fromChain,
-      fromToken?.address,
-      fromChain,
-      fromToken?.lzV2?.adapter
-    )
-  ) {
-    return false;
-  }
-
-  if (
-    isAddressEqual(
-      fromChain,
-      fromToken?.address,
-      fromChain,
-      fromToken?.hyperlane?.router
-    )
-  ) {
-    return false;
-  }
-
-  return true;
+  const approvalAddress = useApprovalAddress();
+  return !!approvalAddress;
 };
 
 const useApproved = () => {
