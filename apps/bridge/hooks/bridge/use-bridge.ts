@@ -1,5 +1,5 @@
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
-import { Transaction } from "@solana/web3.js";
+import { Transaction, VersionedTransaction } from "@solana/web3.js";
 import { Address, Hex } from "viem";
 import { useAccount, useSendTransaction, useWalletClient } from "wagmi";
 
@@ -95,9 +95,30 @@ const useBridgeSolana = () => {
         throw new Error("Unable to refresh quote");
       }
 
-      const tx = Transaction.from(
-        Buffer.from(refreshedRoute.result.initiatingTransaction.data, "base64")
-      );
+      let tx: Transaction | VersionedTransaction | null = null;
+
+      try {
+        tx = Transaction.from(
+          Buffer.from(
+            refreshedRoute.result.initiatingTransaction.data,
+            "base64"
+          )
+        );
+      } catch {}
+      try {
+        tx = VersionedTransaction.deserialize(
+          new Uint8Array(
+            Buffer.from(
+              refreshedRoute.result.initiatingTransaction.data,
+              "base64"
+            )
+          )
+        );
+      } catch {}
+
+      if (!tx) {
+        throw new Error("Invalid transaction");
+      }
 
       const signature = await sendTransaction(tx, connection, {
         minContextSlot,
