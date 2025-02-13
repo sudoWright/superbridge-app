@@ -13,11 +13,12 @@ export function EvmWalletAvatar({ className }: { className?: string }) {
   const [asyncConnectorIcon, setAsyncConnectorIcon] = useState("");
 
   useEffect(() => {
-    if (
-      account.connector?.iconUrl &&
-      typeof account.connector.iconUrl === "function"
-    ) {
-      account.connector?.iconUrl().then((x: any) => {
+    const iconUrl =
+      // @ts-expect-error
+      account.connector?.iconUrl || account.connector?.rkDetails?.iconUrl;
+
+    if (typeof iconUrl === "function") {
+      iconUrl().then((x: any) => {
         if (typeof x === "string") setAsyncConnectorIcon(x);
       });
     }

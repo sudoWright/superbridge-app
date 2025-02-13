@@ -104,7 +104,28 @@ export const TokenInput = () => {
           value={rawAmount}
           onChange={(e) => {
             const parsed = e.target.value.replaceAll(",", ".");
-            setRawAmount(parsed);
+
+            if (/^[0-9]*[.]?[0-9]*$/.test(parsed)) {
+              const newDecimalGroups = parsed.split(".");
+              const oldDecimalGroups = rawAmount.split(".");
+              if (
+                token &&
+                newDecimalGroups.length > 1 &&
+                newDecimalGroups[1].length > token.decimals
+              ) {
+                // if someone switches to a token that doesn't have as many decimals
+                // we should still let them backspace
+                if (
+                  oldDecimalGroups.length > 1 &&
+                  newDecimalGroups[1].length > oldDecimalGroups[1].length
+                ) {
+                  return;
+                }
+              }
+
+              setRawAmount(parsed);
+            }
+
             setClickedMax(false);
           }}
           type="text"
