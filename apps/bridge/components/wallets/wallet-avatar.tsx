@@ -31,7 +31,7 @@ export function EvmWalletAvatar({ className }: { className?: string }) {
     <img
       className={className}
       src={
-        profile.data?.avatar ?? account.connector?.icon ?? asyncConnectorIcon
+        profile.data?.avatar || account.connector?.icon || asyncConnectorIcon
       }
       alt={`${evmAddress} evm icon`}
     />
