@@ -124,15 +124,22 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 function SolanaProviders({ children }: { children: React.ReactNode }) {
   const from = useFromChain();
+  const chains = useChains();
 
   const wallets = useMemo(() => [new PhantomWalletAdapter()], []);
 
+  let endpoint = "https://api.mainnet-beta.solana.com";
+  if (from?.solana) {
+    endpoint = from.rpcUrls.default.http[0];
+  } else {
+    const firstSvmChain = chains.find((x) => x.solana);
+    if (firstSvmChain) {
+      endpoint = firstSvmChain.rpcUrls.default.http[0];
+    }
+  }
+
   return (
-    <ConnectionProvider
-      endpoint={
-        from?.rpcUrls.default.http[0] ?? "https://api.mainnet-beta.solana.com"
-      }
-    >
+    <ConnectionProvider endpoint={endpoint}>
       <WalletProvider wallets={wallets} autoConnect>
         <WalletModalProvider>{children}</WalletModalProvider>
       </WalletProvider>
