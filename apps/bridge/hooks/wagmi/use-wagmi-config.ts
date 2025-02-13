@@ -4,6 +4,7 @@ import "@rainbow-me/rainbowkit/styles.css";
 import {
   binanceWallet,
   okxWallet,
+  phantomWallet,
   safeWallet,
 } from "@rainbow-me/rainbowkit/wallets";
 import { useMemo } from "react";
@@ -78,6 +79,10 @@ export function useWagmiConfig() {
 
     if (typeof window !== "undefined" && window.ethereum?.isBinance) {
       wallets[0].wallets.unshift(binanceWallet);
+    }
+
+    if (typeof window !== "undefined" && window.phantom?.solana?.isPhantom) {
+      wallets[0].wallets.unshift(phantomWallet);
     }
 
     if (
