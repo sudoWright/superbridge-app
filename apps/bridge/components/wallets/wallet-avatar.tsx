@@ -1,4 +1,5 @@
 import { useWallet } from "@solana/wallet-adapter-react";
+import { useEffect, useState } from "react";
 import { useAccount } from "wagmi";
 
 import { useEvmProfile } from "@/hooks/profiles/use-evm-profile";
@@ -9,6 +10,19 @@ export function EvmWalletAvatar({ className }: { className?: string }) {
   const evmAddress = account.address;
   const profile = useEvmProfile(evmAddress, !!evmAddress);
 
+  const [asyncConnectorIcon, setAsyncConnectorIcon] = useState("");
+
+  useEffect(() => {
+    if (
+      account.connector?.iconUrl &&
+      typeof account.connector.iconUrl === "function"
+    ) {
+      account.connector?.iconUrl().then((x: any) => {
+        if (typeof x === "string") setAsyncConnectorIcon(x);
+      });
+    }
+  }, [account.connector]);
+
   if (!evmAddress) {
     return null;
   }
@@ -16,7 +30,9 @@ export function EvmWalletAvatar({ className }: { className?: string }) {
   return (
     <img
       className={className}
-      src={profile.data?.avatar ?? account.connector?.icon}
+      src={
+        profile.data?.avatar ?? account.connector?.icon ?? asyncConnectorIcon
+      }
       alt={`${evmAddress} evm icon`}
     />
   );

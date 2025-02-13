@@ -91,7 +91,7 @@ function Web3Provider({ children }: { children: React.ReactNode }) {
   return (
     <WagmiProvider config={wagmiConfig}>
       <RainbowKitProvider
-        modalSize={isWidget ? "compact" : "wide"}
+        modalSize={isWidget ? "compact" : undefined}
         initialChain={initialChain as unknown as Chain}
         locale={
           i18n.language?.includes("zh")

@@ -22,9 +22,7 @@ function WalletDrawerButton() {
 
   return (
     <Button
-      onClick={() => {
-        setWalletDrawer(true);
-      }}
+      onClick={() => setWalletDrawer(true)}
       className="flex items-center gap-2 bg-card text-foreground h-10 px-5 rounded-full transition-all hover:scale-105"
     >
       {!svmAddress && !evmAddress ? (
