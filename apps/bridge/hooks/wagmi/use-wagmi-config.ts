@@ -98,6 +98,16 @@ export function useWagmiConfig() {
       );
     }
 
+    if (isMyShell) {
+      wallets[0].wallets.push(
+        toPrivyWallet({
+          id: "clufq79mu00vxxqcoxfem6k1o",
+          name: "Privy wallet",
+          iconUrl: metadata.head.favicon,
+        })
+      );
+    }
+
     return getDefaultConfig({
       appName: metadata.head.title,
       appDescription: metadata.head.description,
