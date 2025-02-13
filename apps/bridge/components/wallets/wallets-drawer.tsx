@@ -9,7 +9,6 @@ import { ChainDto } from "@/codegen/model";
 import { useDeployments } from "@/hooks/deployments/use-deployments";
 import { useEvmProfile } from "@/hooks/profiles/use-evm-profile";
 import { useChains } from "@/hooks/use-chains";
-import { useIsWidget } from "@/hooks/use-is-widget";
 import { useEvmAddress } from "@/hooks/wallets/use-evm-address";
 import { useEvmWalletModal } from "@/hooks/wallets/use-evm-wallet-modal";
 import { useSvmAddress } from "@/hooks/wallets/use-svm-address";
@@ -148,7 +147,14 @@ export function WalletsDrawer() {
                         </div>
                       </div>
 
-                      <Button size="sm" onClick={evmWalletModal.open}>
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          if (svmWalletModal.isOpen || evmWalletModal.isOpen)
+                            return;
+                          evmWalletModal.open?.();
+                        }}
+                      >
                         Connect
                       </Button>
                     </div>
@@ -202,7 +208,14 @@ export function WalletsDrawer() {
                         </div>
                       </div>
 
-                      <Button size="sm" onClick={svmWalletModal.open}>
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          if (svmWalletModal.isOpen || evmWalletModal.isOpen)
+                            return;
+                          svmWalletModal.open();
+                        }}
+                      >
                         {t("buttons.connect")}
                       </Button>
                     </div>
