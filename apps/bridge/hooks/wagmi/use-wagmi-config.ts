@@ -106,7 +106,7 @@ export function useWagmiConfig() {
     if (isMyShell) {
       wallets[0].wallets.push(
         toPrivyWallet({
-          id: "clufq79mu00vxxqcoxfem6k1o",
+          id: "cluxd1rru00ahiqumotcqpmpp",
           name: "Privy wallet",
           iconUrl: metadata.head.favicon,
         })
