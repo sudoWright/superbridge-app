@@ -184,6 +184,18 @@ const arbitrumOneTheme = {
   },
 };
 
+const arbitrumNovaTheme = {
+  icon: "/img/arbitrum-nova/icon.svg",
+  card: {
+    className: "bg-[#E57410]",
+    title: "text-white",
+    overlay: {
+      image: "/img/arbitrum-nova/bg.png",
+      className: "h-full w-full mix-blend-overlay opacity-20",
+    },
+  },
+};
+
 const redstoneTheme = {
   icon: "/img/redstone-mainnet/icon.svg",
   card: {
@@ -1089,6 +1101,14 @@ const trumpchainTheme = {
   },
 };
 
+const bitlayerTheme = {
+  icon: "/img/bitlayer/icon.svg",
+  card: {
+    className: "bg-[#E36E1B]",
+    title: "text-white",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1258,4 +1278,6 @@ export const cardThemes: {
   [900]: ethereumTheme,
   [901]: optimismTheme,
   [902]: baseTheme,
+  [42170]: arbitrumNovaTheme,
+  [200901]: bitlayerTheme,
 };
