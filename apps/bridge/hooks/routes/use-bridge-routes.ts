@@ -158,7 +158,12 @@ export const useBridgeRoutes = () => {
             : undefined,
       });
     },
-    placeholderData: (previousData) => previousData,
+    placeholderData: (previousData) =>
+      !weiAmount || !from || !to || !fromTokenAddress || !toTokenAddress
+        ? null
+        : previousData,
+    enabled:
+      !!weiAmount && !!from && !!to && !!fromTokenAddress && !!toTokenAddress,
   });
 
   return {
