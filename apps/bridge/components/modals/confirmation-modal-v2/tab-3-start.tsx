@@ -8,6 +8,7 @@ import { useAccount } from "wagmi";
 import { RouteStepType } from "@/codegen/model";
 import { BridgeInfo } from "@/components/bridge-info";
 import {
+  IconArrowUpRight,
   IconCheck,
   IconCheckCircle,
   IconEscapeHatch,
@@ -26,6 +27,7 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLatestSubmittedTx } from "@/hooks/activity/use-tx-by-hash";
+import { useTxProviderExplorerLink } from "@/hooks/activity/use-tx-provider-explorer-link";
 import { useAllowance } from "@/hooks/approvals/use-allowance";
 import { useAllowanceGasToken } from "@/hooks/approvals/use-allowance-gas-token";
 import { useApprovalAddress } from "@/hooks/approvals/use-approval-address";
@@ -37,6 +39,7 @@ import { useBridgeGasEstimate } from "@/hooks/bridge/use-bridge-gas-estimate";
 import { useInitiateBridge } from "@/hooks/bridge/use-initiate-bridge";
 import { useDeployment } from "@/hooks/deployments/use-deployment";
 import { useHelpCenterLinkByProvider } from "@/hooks/help/use-help-center-link";
+import { useProviderName } from "@/hooks/providers/use-provider-name";
 import { useRecipient, useSender } from "@/hooks/recipient/use-recipient";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
 import { useMultichainToken, useSelectedToken } from "@/hooks/tokens/use-token";
@@ -491,6 +494,8 @@ export const ConfirmationModalStartTab = () => {
 
   const lastSubmittedTx = useLatestSubmittedTx();
   const submittedLineItems = useProgressRows(lastSubmittedTx) || [];
+  const providerExplorerLink = useTxProviderExplorerLink(lastSubmittedTx);
+  const providerName = useProviderName(route.data?.id ?? null, selectedToken);
 
   const preSubmissionProgressRows = usePreSubmissionProgressRows();
 
@@ -569,7 +574,20 @@ export const ConfirmationModalStartTab = () => {
       </TabsContent>
 
       <DialogFooter className="flex gap-2 items-center pt-2">
-        {helpCenterLink && (
+        {!!submittedHash && !!providerExplorerLink && (
+          <Button asChild size={"xs"} variant={"outline"}>
+            <Link
+              href={providerExplorerLink}
+              target="_blank"
+              // className="text-xs font-button text-center hover:underline flex gap-1 items-center"
+            >
+              <span>View on {providerName} explorer</span>
+              <IconArrowUpRight className="w-2.5 h-2.5 ml-1.5 fill-foreground group-hover:fill-foreground" />
+            </Link>
+          </Button>
+        )}
+
+        {!submittedHash && !!helpCenterLink && (
           <Button asChild size={"xs"} variant={"outline"}>
             <Link
               href={helpCenterLink}
