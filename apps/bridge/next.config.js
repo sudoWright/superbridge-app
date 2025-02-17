@@ -16,12 +16,30 @@ const config = {
         port: "",
         pathname: "/data/**",
       },
+      {
+        protocol: 'https',
+        hostname: 'get.superbridge.app',
+        pathname: '/img/**',
+      },
     ],
   },
   optimizeFonts: false,
   experimental: {
     optimizeCss: true,
     bundlePagesExternals: true,
+  },
+
+  async rewrites() {
+    return [
+      {
+        source: "/get",
+        destination: `https://get.superbridge.app/get`,
+      },
+      {
+        source: "/get/:path+",
+        destination: `http://get.superbridge.app/get/:path+`,
+      },
+    ];
   },
 
   async redirects() {
@@ -38,13 +56,23 @@ const config = {
         permanent: true,
       },
       {
+        source: "/help",
+        destination: "https://help.superbridge.app",
+        permanent: true,
+      },
+      {
+        source: "/support",
+        destination: "https://help.superbridge.app",
+        permanent: true,
+      },
+      {
         source: "/register",
-        destination: "https://about.superbridge.app/rollies",
+        destination: "https://dashboard.superbridge.app/register",
         permanent: true,
       },
       {
         source: "/rollies",
-        destination: "https://about.superbridge.app/rollies",
+        destination: "/get",
         permanent: true,
       },
     ];

@@ -7,7 +7,6 @@ import { Banners } from "./banners";
 import { BridgeBody } from "./bridge-body";
 import { BridgeDeleted } from "./bridge-deleted";
 import { BridgeHeader } from "./bridge-header";
-import { InlinePromoContent } from "./inline-promo-content";
 import { UpgradePromo } from "./upgrade-promo";
 
 export const Bridge = () => {
@@ -63,8 +62,6 @@ export const Bridge = () => {
           )}
         </div>
       </div>
-
-      <InlinePromoContent />
     </main>
   );
 };

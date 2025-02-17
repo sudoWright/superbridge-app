@@ -25,6 +25,8 @@ import {
   IconGithub,
   IconMenu,
   IconX,
+  SBLogo,
+  SBLogoSmall,
   StickerSB,
 } from "../icons";
 
@@ -45,16 +47,6 @@ export function HeaderLinks() {
       url: "https://superbridge.app",
       label: "Superbridge",
     },
-    /*{
-      url: "#",
-      label: "Buy",
-    },*/
-  ];
-  const solutionLinks = [
-    {
-      url: "https://about.superbridge.app/rollies",
-      label: "Rollups",
-    },
     {
       url: "https://lz.superbridge.app",
       label: "LayerZero",
@@ -72,10 +64,6 @@ export function HeaderLinks() {
     },
   ];
   const supportLinks = [
-    {
-      url: "https://docs.superbridge.app/",
-      label: "Docs",
-    },
     {
       url: "https://help.superbridge.app",
       label: "Help center",
@@ -98,7 +86,7 @@ export function HeaderLinks() {
       <DropdownMenuContent
         align="end"
         side="bottom"
-        className="border border-muted w-full max-w-[320px]"
+        className="border border-muted w-screen max-w-[280px]"
       >
         {!isPlayground ? (
           <>
@@ -174,7 +162,7 @@ export function HeaderLinks() {
           <>
             <DropdownMenuGroup className="my-2">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                App
+                Bridges
               </DropdownMenuLabel>
               {appLinks.map((link) => {
                 return (
@@ -199,35 +187,6 @@ export function HeaderLinks() {
                 );
               })}
             </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup className="my-2">
-              <DropdownMenuLabel className="text-xs text-muted-foreground">
-                Solutions
-              </DropdownMenuLabel>
-              {solutionLinks.map((link) => {
-                return (
-                  <DropdownMenuItem key={link.label}>
-                    {(link as any).url ? (
-                      <Link
-                        href={(link as any).url}
-                        target="_blank"
-                        className="text-sm w-full"
-                      >
-                        {link.label}
-                      </Link>
-                    ) : (
-                      <button
-                        onClick={(link as any).onClick}
-                        className="text-sm w-full text-left"
-                      >
-                        {link.label}
-                      </button>
-                    )}
-                  </DropdownMenuItem>
-                );
-              })}
-            </DropdownMenuGroup>
-
             <DropdownMenuSeparator />
             <DropdownMenuGroup className="my-2">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
@@ -258,6 +217,27 @@ export function HeaderLinks() {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup className="my-2">
+              <DropdownMenuLabel className="text-xs text-muted-foreground">
+                For Rollups &amp; Tokens
+              </DropdownMenuLabel>
+
+              <DropdownMenuItem key={"getsb"} className="pl-2">
+                <Link
+                  href={"https://get.superbridge.app/get"}
+                  target="_blank"
+                  className="text-sm w-full flex items-center gap-3"
+                >
+                  <div className="rounded-md w-10 h-10 bg-gradient-to-b from-[#A882FD] to-[#EAB5FF] shadow-sm flex items-center justify-center">
+                    <SBLogoSmall className="w-8 h-auto" />
+                  </div>
+                  <span>Get Superbridge</span>
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+
+            <DropdownMenuSeparator />
+
+            <DropdownMenuGroup className="my-2">
               <div className="flex gap-2 p-3">
                 <a href="https://x.com/superbridgeapp" target="_blank">
                   <IconX className="fill-muted-foreground w-6 h-auto hover:scale-105 transition-all" />
@@ -276,14 +256,14 @@ export function HeaderLinks() {
                       <Link
                         href={(link as any).url}
                         target="_blank"
-                        className="text-xs w-full"
+                        className="text-xs w-full text-muted-foreground"
                       >
                         {link.label}
                       </Link>
                     ) : (
                       <button
                         onClick={(link as any).onClick}
-                        className="text-xs w-full text-left"
+                        className="text-xs w-full text-left  text-muted-foreground"
                       >
                         {link.label}
                       </button>
