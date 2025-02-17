@@ -223,7 +223,7 @@ export function HeaderLinks() {
 
               <DropdownMenuItem key={"getsb"} className="pl-2">
                 <Link
-                  href={"https://get.superbridge.app/get"}
+                  href={"https://superbridge.app/get"}
                   target="_blank"
                   className="text-sm w-full flex items-center gap-3"
                 >
