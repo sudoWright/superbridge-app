@@ -13,6 +13,7 @@ const names = {
   [RouteProvider.Hyperlane]: "Hyperlane",
   [RouteProvider.Lz]: "LayerZero",
   [RouteProvider.Ccip]: "CCIP",
+  [RouteProvider.Eco]: "Eco",
 };
 
 export const useProviderName = (

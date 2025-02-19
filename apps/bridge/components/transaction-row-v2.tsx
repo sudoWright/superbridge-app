@@ -8,7 +8,7 @@ import {
   TransactionStatus,
 } from "@/codegen/model";
 import { ArbitrumMessageStatus } from "@/constants/arbitrum-message-status";
-import { useIsAcrossExpiredAndReturnedBridge } from "@/hooks/across/use-is-expired-and-returned";
+import { useIsExpiredAndReturnedBridge } from "@/hooks/across/use-is-expired-and-returned";
 import { useFinalisingTx } from "@/hooks/activity/use-finalising-tx";
 import { useInitiatingTx } from "@/hooks/activity/use-initiating-tx";
 import { useTxAmount } from "@/hooks/activity/use-tx-amount";
@@ -252,7 +252,7 @@ const useIsSuccessfulBridge = (tx: Transaction) => {
 };
 
 const useIsInProgress = (tx: Transaction) => {
-  const isExpiredAndReturned = useIsAcrossExpiredAndReturnedBridge(tx);
+  const isExpiredAndReturned = useIsExpiredAndReturnedBridge(tx);
   const finalTx = useFinalisingTx(tx);
   return !isExpiredAndReturned && !finalTx;
 };
@@ -348,7 +348,7 @@ export const TransactionRowV2 = ({ tx }: { tx: Transaction }) => {
   const amount = useTxAmount(tx, token);
 
   const isSuccessful = useIsSuccessfulBridge(tx);
-  const isExpiredAndReturned = useIsAcrossExpiredAndReturnedBridge(tx);
+  const isExpiredAndReturned = useIsExpiredAndReturnedBridge(tx);
   const isInProgress = useIsInProgress(tx);
   const bars = useProgressBars(tx);
 

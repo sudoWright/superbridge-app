@@ -5,6 +5,7 @@ import {
   ArbitrumTransactionType,
   BridgeableTokenDto,
   CctpTransactionType,
+  EcoTransactionType,
   HyperlaneTransactionType,
   LzTransactionType,
   OptimismTransactionType,
@@ -28,6 +29,7 @@ const icons = {
   [RouteProvider.Hyperlane]: "/img/networks/hyperlane.svg",
   [RouteProvider.Lz]: "/img/lz/icon.png",
   [RouteProvider.Ccip]: "/img/lz/icon.png",
+  [RouteProvider.Eco]: "/img/eco/icon.jpg",
 };
 
 export const routeProviderToTransactionType = {
@@ -46,6 +48,7 @@ export const routeProviderToTransactionType = {
   [RouteProvider.Hyperlane]: HyperlaneTransactionType["hyperlane-bridge"],
   [RouteProvider.Lz]: LzTransactionType["lz-bridge"],
   [RouteProvider.Ccip]: CctpTransactionType["cctp-bridge"],
+  [RouteProvider.Eco]: EcoTransactionType["eco-bridge"],
 };
 
 export const RouteProviderName = ({

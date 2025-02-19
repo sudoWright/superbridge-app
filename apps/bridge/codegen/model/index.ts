@@ -79,6 +79,8 @@ export * from './deploymentType';
 export * from './deploymentsQueryDto';
 export * from './disabledRouteErrorDto';
 export * from './disputeGameDto';
+export * from './ecoBridgeDto';
+export * from './ecoTransactionType';
 export * from './eip1559GasPriceDto';
 export * from './estimateDto';
 export * from './estimateGasDto';

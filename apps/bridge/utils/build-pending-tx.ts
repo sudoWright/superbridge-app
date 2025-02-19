@@ -7,6 +7,7 @@ import {
   CctpBridgeDto,
   ChainDto,
   DeploymentDto,
+  EcoBridgeDto,
   ForcedWithdrawalDto,
   HyperlaneBridgeDto,
   HyperlaneMailboxDto,
@@ -211,6 +212,29 @@ export const buildPendingTx = (
         outputAmount: weiAmount.toString(),
         type: "op-interop-bridge",
       },
+    };
+    return b;
+  }
+
+  if (provider === RouteProvider.Eco) {
+    const b: EcoBridgeDto = {
+      id: Math.random().toString(),
+      // @ts-expect-error
+      send: {
+        transactionHash: hash,
+      },
+      createdAt: new Date().toString(),
+      updatedAt: new Date().toString(),
+      fromChainId: from.id,
+      toChainId: to.id,
+      type: "eco-bridge",
+      amount: weiAmount.toString(),
+      receiveAmount: receiveAmount.toString(),
+      from: recipient,
+      to: sender,
+      duration: 60_000,
+      token: fromToken.address,
+      receive: undefined,
     };
     return b;
   }

@@ -1,12 +1,9 @@
 import { Transaction } from "@/types/transaction";
 import {
-  isAcrossBridge,
+  isArbitrumForcedWithdrawal,
   isArbitrumWithdrawal,
-  isCcipBridge,
-  isCctpBridge,
   isDeposit,
-  isHyperlaneBridge,
-  isLzBridge,
+  isOptimismForcedWithdrawal,
   isOptimismWithdrawal,
 } from "@/utils/guards";
 
@@ -22,11 +19,15 @@ export const useTxDuration = (
     return (
       (deployment?.proveDuration ?? 0) + (deployment?.finalizeDuration ?? 0)
     );
-  if (isArbitrumWithdrawal(tx)) return deployment?.finalizeDuration;
+  if (isOptimismForcedWithdrawal(tx))
+    return (
+      (deployment?.depositDuration ?? 0) +
+      (deployment?.proveDuration ?? 0) +
+      (deployment?.finalizeDuration ?? 0)
+    );
 
-  if (isAcrossBridge(tx)) return tx.duration;
-  if (isHyperlaneBridge(tx)) return tx.duration;
-  if (isCctpBridge(tx)) return tx.duration;
-  if (isLzBridge(tx)) return tx.duration;
-  if (isCcipBridge(tx)) return tx.duration;
+  if (isArbitrumWithdrawal(tx)) return deployment?.finalizeDuration;
+  if (isArbitrumForcedWithdrawal(tx)) return 0;
+
+  return tx.duration;
 };

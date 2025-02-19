@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { P, match } from "ts-pattern";
 
-import { useDeployments } from "@/hooks/deployments/use-deployments";
 import { useRecentlyFaultProofUpgradedDeployments } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked";
 import { useInProgressTxCount } from "@/hooks/use-in-progress-tx-count";
 import { useStatusCheck } from "@/hooks/use-status-check";
@@ -82,11 +81,6 @@ export const OpenActivity = ({}) => {
   const trackEvent = useTrackEvent();
   const recentlyFaultProofUpgradedDeployments =
     useRecentlyFaultProofUpgradedDeployments();
-
-  const hasBase = !!useDeployments().find((x) => x.name === "base");
-  const hasSoneiumMinato = !!useDeployments().find(
-    (x) => x.name === "soneium-minato"
-  );
 
   useEffect(() => {
     if (isError) return;

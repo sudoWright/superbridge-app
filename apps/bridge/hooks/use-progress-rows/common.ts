@@ -32,7 +32,7 @@ export type TransactionStep = {
   token?: MultiChainToken | null;
   amount?: ReturnType<typeof useTxAmount>;
 
-  isAcrossExpiredAndReturned?: boolean;
+  isExpiredAndReturned?: boolean;
 };
 
 export type WaitStepInProgress = {

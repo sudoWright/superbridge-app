@@ -7,7 +7,7 @@ import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
 import { Transaction } from "@/types/transaction";
 
 import { isAcrossBridge } from "../../utils/guards";
-import { useIsAcrossExpiredAndReturnedBridge } from "../across/use-is-expired-and-returned";
+import { useIsExpiredAndReturnedBridge } from "../across/use-is-expired-and-returned";
 import { ActivityStep, buildWaitStep } from "./common";
 
 export const useAcrossProgressRows = (
@@ -18,7 +18,7 @@ export const useAcrossProgressRows = (
   const chains = useTxFromTo(tx);
   const inputAmount = useTxAmount(tx, token?.[chains?.from.id ?? 0]);
   const outputAmount = useTxAmountOutput(tx, token?.[chains?.to.id ?? 0]);
-  const isExpiredAndReturned = useIsAcrossExpiredAndReturnedBridge(tx);
+  const isExpiredAndReturned = useIsExpiredAndReturnedBridge(tx);
 
   if (!tx || !isAcrossBridge(tx) || !chains) {
     return null;
@@ -38,7 +38,12 @@ export const useAcrossProgressRows = (
       token,
       amount: inputAmount,
     },
-    buildWaitStep(tx.deposit.timestamp, tx.fill?.timestamp, 2 * 1000 * 60),
+    buildWaitStep(
+      tx.deposit.timestamp,
+      tx.fill?.timestamp,
+      2 * 1000 * 60,
+      isExpiredAndReturned
+    ),
     {
       label: isExpiredAndReturned
         ? `Returned ${outputAmount?.text}`
@@ -52,7 +57,7 @@ export const useAcrossProgressRows = (
       button: undefined,
       token,
       amount: outputAmount,
-      isAcrossExpiredAndReturned: isExpiredAndReturned,
+      isExpiredAndReturned,
     },
   ];
 };

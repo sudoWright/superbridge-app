@@ -11,10 +11,12 @@ import { useDeployments } from "./deployments/use-deployments";
 import { useHyperlaneActivityRequest } from "./hyperlane/use-hyperlane-activity-request";
 import { useLzActivityRequest } from "./lz/use-lz-activity-request";
 import { useOptimismInteropDomains } from "./optimism/use-optimism-interop-domains";
+import { useId } from "./use-metadata";
 import { useEvmAddress } from "./wallets/use-evm-address";
 import { useSvmAddress } from "./wallets/use-svm-address";
 
 export const useTransactions = () => {
+  const id = useId();
   const evmAddress = useEvmAddress();
   const svmAddress = useSvmAddress();
   const deployments = useDeployments();
@@ -61,9 +63,9 @@ export const useTransactions = () => {
       }
 
       return await bridgeControllerGetActivityV5({
+        id,
         evmAddress,
         svmAddress,
-
         acrossDomains: acrossDomains.map((x) => x.id),
         cctpDomains: cctpDomains.map((x) => x.id),
         ccipDomains: ccipDomains.map((x) => x.id),
@@ -71,7 +73,6 @@ export const useTransactions = () => {
         opInteropDomains: opInteropDomains.map((x) => x.id),
         hyperlane,
         lz,
-
         cursor: pageParam || null,
       }).then((x) => x.data);
     },

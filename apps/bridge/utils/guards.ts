@@ -15,6 +15,8 @@ import {
   CctpTransactionType,
   DeploymentStatus,
   DisabledRouteErrorDto,
+  EcoBridgeDto,
+  EcoTransactionType,
   ForcedWithdrawalDto,
   GenericRouteErrorDto,
   HyperlaneBridgeDto,
@@ -153,6 +155,12 @@ export const isOpInteropBridge = (
   tx: Pick<Transaction, "type">
 ): tx is OpInteropBridgeDto => {
   return tx.type === OptimismTransactionType["interop"];
+};
+
+export const isEcoBridge = (
+  tx: Pick<Transaction, "type">
+): tx is EcoBridgeDto => {
+  return tx.type === EcoTransactionType["eco-bridge"];
 };
 
 export const isCcipBridge = (

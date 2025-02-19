@@ -22,4 +22,5 @@ export const RouteProvider = {
   Hyperlane: 'Hyperlane',
   Lz: 'Lz',
   Ccip: 'Ccip',
+  Eco: 'Eco',
 } as const;

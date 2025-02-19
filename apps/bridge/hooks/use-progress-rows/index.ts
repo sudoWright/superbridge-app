@@ -10,6 +10,7 @@ import { Transaction } from "@/types/transaction";
 import { isOptimismWithdrawal } from "../../utils/guards";
 import { useAcrossProgressRows } from "./across";
 import { useCcipProgressRows } from "./ccip";
+import { useEcoProgressRows } from "./eco";
 import { useHyperlaneProgressRows } from "./hyperlane";
 import { useLzProgressRows } from "./lz";
 import { useOpInteropProgressRows } from "./op-interop";
@@ -34,6 +35,7 @@ export const useProgressRows = (tx: Transaction | null) => {
   const lzProgressRows = useLzProgressRows(tx);
   const ccipProgressRows = useCcipProgressRows(tx);
   const opInteropProgressRows = useOpInteropProgressRows(tx);
+  const ecoProgressRows = useEcoProgressRows(tx);
 
   return (
     arbitrumDeposit ||
@@ -46,6 +48,7 @@ export const useProgressRows = (tx: Transaction | null) => {
     hyperlaneProgressRows ||
     lzProgressRows ||
     ccipProgressRows ||
-    opInteropProgressRows
+    opInteropProgressRows ||
+    ecoProgressRows
   );
 };

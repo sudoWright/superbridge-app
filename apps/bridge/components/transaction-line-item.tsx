@@ -22,6 +22,7 @@ import {
 import { Transaction } from "@/types/transaction";
 import { formatDuration, formatDurationToNow } from "@/utils/get-period";
 import {
+  isAcrossBridge,
   isArbitrumDeposit,
   isArbitrumWithdrawal,
   isCctpBridge,
@@ -161,7 +162,7 @@ function TransactionLineItem({
               </a>
             )}
 
-            {step.isAcrossExpiredAndReturned && (
+            {step.isExpiredAndReturned && tx && isAcrossBridge(tx) && (
               <a
                 href={"https://app.across.to/transactions"}
                 target="_blank"
@@ -196,7 +197,7 @@ function TransactionLineItem({
         </div>
 
         <div className="flex flex-col gap-1.5 items-end">
-          {step.isAcrossExpiredAndReturned ? (
+          {step.isExpiredAndReturned ? (
             <>
               <IconReturnCircle className="fill-destructive w-6 h-6" />
             </>

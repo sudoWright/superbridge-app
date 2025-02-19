@@ -17,6 +17,7 @@ export interface GetActivityV5Dto {
   deploymentIds: string[];
   evmAddress?: string;
   hyperlane?: GetHyperlaneActivityDto;
+  id?: string;
   lz?: GetLzActivityDto;
   opInteropDomains?: string[];
   svmAddress?: string;

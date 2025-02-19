@@ -3,7 +3,12 @@ import { formatUnits } from "viem";
 import { Token } from "@/types/token";
 import { Transaction } from "@/types/transaction";
 import { formatDecimals } from "@/utils/format-decimals";
-import { isAcrossBridge, isHyperlaneBridge, isLzBridge } from "@/utils/guards";
+import {
+  isAcrossBridge,
+  isEcoBridge,
+  isHyperlaneBridge,
+  isLzBridge,
+} from "@/utils/guards";
 
 import { useTxAmount } from "./use-tx-amount";
 import { useTxToken } from "./use-tx-token";
@@ -36,7 +41,7 @@ export function useTxAmountOutput(
     };
   }
 
-  if (isLzBridge(tx)) {
+  if (isLzBridge(tx) || isEcoBridge(tx)) {
     const formatted = formatDecimals(
       parseFloat(
         formatUnits(BigInt(tx.receiveAmount), fromToken?.decimals ?? 18)

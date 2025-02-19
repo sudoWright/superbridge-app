@@ -7,6 +7,7 @@ import { formatDecimals } from "@/utils/format-decimals";
 import {
   isCcipBridge,
   isCctpBridge,
+  isEcoBridge,
   isForcedWithdrawal,
   isHyperlaneBridge,
   isLzBridge,
@@ -33,7 +34,12 @@ export function useTxAmount(
     amount = tx.metadata.data.inputAmount;
     decimals = token?.decimals ?? 18;
     symbol = token?.symbol ?? "ETH";
-  } else if (isHyperlaneBridge(tx) || isLzBridge(tx) || isCcipBridge(tx)) {
+  } else if (
+    isHyperlaneBridge(tx) ||
+    isLzBridge(tx) ||
+    isCcipBridge(tx) ||
+    isEcoBridge(tx)
+  ) {
     amount = tx.amount;
     decimals = token?.decimals ?? 18;
     symbol = token?.symbol ?? "ETH";

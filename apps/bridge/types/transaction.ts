@@ -6,6 +6,7 @@ import {
   BridgeWithdrawalDto,
   CcipBridgeDto,
   CctpBridgeDto,
+  EcoBridgeDto,
   ForcedWithdrawalDto,
   HyperlaneBridgeDto,
   LzBridgeV2Dto,
@@ -33,6 +34,7 @@ type All =
   | AcrossBridgeDto
   | HyperlaneBridgeDto
   | LzBridgeV2Dto
-  | CcipBridgeDto;
+  | CcipBridgeDto
+  | EcoBridgeDto;
 
 export type Transaction = All & { mock?: true };

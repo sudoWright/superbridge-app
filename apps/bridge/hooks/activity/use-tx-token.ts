@@ -9,6 +9,7 @@ import {
   isCcipBridge,
   isCctpBridge,
   isDeposit,
+  isEcoBridge,
   isForcedWithdrawal,
   isHyperlaneBridge,
   isLzBridge,
@@ -72,7 +73,7 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
 
   const { from, to } = chains;
 
-  if (isCctpBridge(tx) || isCcipBridge(tx)) {
+  if (isCctpBridge(tx) || isCcipBridge(tx) || isEcoBridge(tx)) {
     return getToken(
       tokens.data,
       {

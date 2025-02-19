@@ -4,6 +4,7 @@ import {
   isCcipBridge,
   isCctpBridge,
   isDeposit,
+  isEcoBridge,
   isForcedWithdrawal,
   isHyperlaneBridge,
   isLzBridge,
@@ -32,21 +33,6 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
     )!;
     fromChainId = deployment.l2ChainId;
     toChainId = deployment.l1ChainId;
-  }
-
-  if (tx && isCctpBridge(tx)) {
-    fromChainId = tx.fromChainId;
-    toChainId = tx.toChainId;
-  }
-
-  if (tx && isAcrossBridge(tx)) {
-    fromChainId = tx.fromChainId;
-    toChainId = tx.toChainId;
-  }
-
-  if (tx && isAcrossBridge(tx)) {
-    fromChainId = tx.fromChainId;
-    toChainId = tx.toChainId;
   }
 
   if (tx && isHyperlaneBridge(tx)) {
@@ -80,7 +66,13 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
     toChainId = deployment?.l1ChainId ?? 0;
   }
 
-  if (tx && isOpInteropBridge(tx)) {
+  if (
+    tx &&
+    (isOpInteropBridge(tx) ||
+      isEcoBridge(tx) ||
+      isAcrossBridge(tx) ||
+      isCctpBridge(tx))
+  ) {
     fromChainId = tx.fromChainId;
     toChainId = tx.toChainId;
   }

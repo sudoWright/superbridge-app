@@ -6,6 +6,7 @@ import { Transaction } from "@/types/transaction";
 import {
   isCcipBridge,
   isCctpBridge,
+  isEcoBridge,
   isForcedWithdrawal,
   isHyperlaneBridge,
   isLzBridge,
@@ -32,7 +33,8 @@ export const getTxRecipient = (
     return parseEncodedAddress(tx.to, toChain);
   }
 
-  if (isCcipBridge(tx) || isOpInteropBridge(tx)) return tx.to;
+  if (isCcipBridge(tx) || isOpInteropBridge(tx) || isEcoBridge(tx))
+    return tx.to;
   if (isCctpBridge(tx)) return tx.recipient;
   if (isForcedWithdrawal(tx)) return tx.deposit.metadata.to;
   return tx.metadata.to;

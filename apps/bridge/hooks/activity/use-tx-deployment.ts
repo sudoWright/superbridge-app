@@ -3,6 +3,7 @@ import {
   isAcrossBridge,
   isCcipBridge,
   isCctpBridge,
+  isEcoBridge,
   isForcedWithdrawal,
   isHyperlaneBridge,
   isLzBridge,
@@ -20,7 +21,8 @@ export const useTxDeployment = (tx: Transaction | undefined | null) => {
         isHyperlaneBridge(tx) ||
         isLzBridge(tx) ||
         isOpInteropBridge(tx) ||
-        isCcipBridge(tx)
+        isCcipBridge(tx) ||
+        isEcoBridge(tx)
         ? ""
         : isForcedWithdrawal(tx)
           ? tx.deposit.deploymentId
