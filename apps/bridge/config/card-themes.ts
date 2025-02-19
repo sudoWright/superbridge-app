@@ -1215,6 +1215,7 @@ export const cardThemes: {
   [994873017]: lumiaTheme,
   [3441006]: mantaTheme,
   [1513]: storyTheme,
+  [1514]: storyTheme,
   [1516]: storyTheme,
   [5845]: tangleTheme,
   [3799]: tangleTheme,

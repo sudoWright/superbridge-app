@@ -157,8 +157,9 @@ export const chainIcons: { [chainId: number]: string | undefined } = {
   [6321]: "/img/networks/aura.svg",
   [994873017]: "/img/networks/lumia.svg",
   [3441006]: "/img/networks/manta.svg",
-  [1513]: "/img/networks/story.svg",
-  [1516]: "/img/networks/story.svg",
+  [1513]: "/img/networks/1513.svg",
+  [1514]: "/img/networks/1514.svg",
+  [1516]: "/img/networks/1516.svg",
 
   [911867]: "/img/networks/odyssey.svg",
   [52085143]: "/img/networks/ethena.svg",
