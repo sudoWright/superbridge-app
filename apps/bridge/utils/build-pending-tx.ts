@@ -232,7 +232,7 @@ export const buildPendingTx = (
       receiveAmount: receiveAmount.toString(),
       from: recipient,
       to: sender,
-      duration: 60_000,
+      duration: 10_000,
       token: fromToken.address,
       receive: undefined,
     };
