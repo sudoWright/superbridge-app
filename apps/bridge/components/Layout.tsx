@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import { OpenActivity } from "@/components/activity/open-activity";
 import { useIsSuperbridge } from "@/hooks/apps/use-is-superbridge";
+import { useIsInterop } from "@/hooks/apps/useIsInterop";
 import { useInitialise } from "@/hooks/use-initialise/use-initialise";
 import {
   useBackgroundIcon,
@@ -37,16 +38,17 @@ export function Layout({ children }: { children: any }) {
   const backgroundImageOpacity = useBackgroundImageOpacity();
 
   const isSuperbridge = useIsSuperbridge();
+  const isInterop = useIsInterop();
 
   return (
     <>
       <div
         className={clsx(
-          isSuperbridge && "tracking-tight",
+          (isSuperbridge || isInterop) && "tracking-tight",
           "bg-background w-screen h-screen overflow-hidden relative transition-colors duration-1000  flex justify-center"
         )}
       >
-        {isSuperbridge && (
+        {(isSuperbridge || isInterop) && (
           <>
             <motion.div
               initial={{ opacity: 0 }}
