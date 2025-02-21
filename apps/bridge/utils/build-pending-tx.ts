@@ -205,7 +205,7 @@ export const buildPendingTx = (
       relay: undefined,
       from: recipient,
       to: sender,
-      duration: 60_000,
+      duration: 10_000,
       metadata: {
         inputAmount: weiAmount.toString(),
         inputTokenAddress: fromToken.address,
