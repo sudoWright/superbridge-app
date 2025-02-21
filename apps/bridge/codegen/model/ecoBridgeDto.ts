@@ -6,6 +6,7 @@
  * OpenAPI spec version: 1.0
  */
 import type { ConfirmationDto } from './confirmationDto';
+import type { ConfirmationDtoV2 } from './confirmationDtoV2';
 import type { EcoTransactionType } from './ecoTransactionType';
 
 export interface EcoBridgeDto {
@@ -16,6 +17,7 @@ export interface EcoBridgeDto {
   id: string;
   receive?: ConfirmationDto;
   receiveAmount: string;
+  refund?: ConfirmationDtoV2;
   send: ConfirmationDto;
   to: string;
   toChainId: number;

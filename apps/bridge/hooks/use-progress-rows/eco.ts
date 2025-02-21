@@ -39,7 +39,7 @@ export const useEcoProgressRows = (
     },
     buildWaitStep(
       tx.send.timestamp,
-      tx.receive?.timestamp,
+      tx.receive?.timestamp || tx.refund?.timestamp,
       tx.duration,
       isExpiredAndReturned
     ),
@@ -50,9 +50,9 @@ export const useEcoProgressRows = (
             to: chains?.to.name,
             formatted: outputAmount?.text,
           }),
-      hash: tx.receive?.transactionHash,
+      hash: tx.receive?.transactionHash || tx.refund?.transactionHash,
       pendingHash: undefined,
-      chain: chains.to,
+      chain: isExpiredAndReturned ? chains.from : chains.to,
       button: undefined,
       token,
       amount: outputAmount,

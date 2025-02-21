@@ -5,7 +5,6 @@ export const useIsExpiredAndReturnedBridge = (tx: Transaction | null) => {
   if (!tx) return false;
   if (isAcrossBridge(tx))
     return !tx.fill && tx.deposit.timestamp < Date.now() - 1000 * 60 * 90;
-  if (isEcoBridge(tx))
-    return !tx.receive && tx.send.timestamp < Date.now() - 1000 * 60 * 60;
+  if (isEcoBridge(tx) && !!tx.refund) return true;
   return false;
 };
