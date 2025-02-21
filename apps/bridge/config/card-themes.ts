@@ -1161,6 +1161,7 @@ export const cardThemes: {
   [cyberTestnet.id]: cyberTheme,
   [celo.id]: celoTheme,
   [celoAlfajores.id]: celoTheme,
+  [62320]: celoTheme,
   [48900]: zircuitTheme,
   [zircuitTestnet.id]: zircuitTheme,
   [swan.id]: swanTheme,

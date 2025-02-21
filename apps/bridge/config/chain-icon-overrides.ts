@@ -110,6 +110,7 @@ export const chainIcons: { [chainId: number]: string | undefined } = {
   [80094]: "/img/networks/80094.svg",
   [sei.id]: "/img/networks/sei.svg",
   [celoAlfajores.id]: "/img/networks/celo.svg",
+  [62320]: "/img/networks/celo.svg",
   [celo.id]: "/img/networks/celo.svg",
   [bobSepolia.id]: "/img/networks/bob.svg",
   [bob.id]: "/img/networks/bob.svg",
