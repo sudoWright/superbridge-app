@@ -34,8 +34,9 @@ export const useSwitchChain = () => {
         chain_.rpcUrls.default.http = chain_.rpcUrls.default.http.map(cleanUrl);
 
         await wallet.data?.addChain({ chain: chain_ });
+        await new Promise((resolve) => setTimeout(resolve, 500));
         await wallet.data?.switchChain(chain_);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
+        await new Promise((resolve) => setTimeout(resolve, 500));
       }
     }
   };
