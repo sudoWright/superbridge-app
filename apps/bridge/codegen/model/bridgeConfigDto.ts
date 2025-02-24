@@ -12,6 +12,7 @@ import type { CctpDomainDto } from './cctpDomainDto';
 import type { ChainDto } from './chainDto';
 import type { BridgeConfigDtoDefaultRoute } from './bridgeConfigDtoDefaultRoute';
 import type { DeploymentDto } from './deploymentDto';
+import type { EcoDomainDto } from './ecoDomainDto';
 import type { HighlightedTokens } from './highlightedTokens';
 import type { HyperlaneMailboxDto } from './hyperlaneMailboxDto';
 import type { LinkDto } from './linkDto';
@@ -33,6 +34,7 @@ export interface BridgeConfigDto {
   /** @nullable */
   deletedAt: number | null;
   deployments: DeploymentDto[];
+  ecoDomains: EcoDomainDto[];
   highlightedTokens: HighlightedTokens[];
   hyperlaneMailboxes: HyperlaneMailboxDto[];
   id: string;

@@ -8,6 +8,7 @@ import { useAcrossDomains } from "./across/use-across-domains";
 import { useCcipDomains } from "./ccip/use-ccip-domains";
 import { useCctpDomains } from "./cctp/use-cctp-domains";
 import { useDeployments } from "./deployments/use-deployments";
+import { useEcoDomains } from "./eco/use-eco-domains";
 import { useHyperlaneActivityRequest } from "./hyperlane/use-hyperlane-activity-request";
 import { useLzActivityRequest } from "./lz/use-lz-activity-request";
 import { useOptimismInteropDomains } from "./optimism/use-optimism-interop-domains";
@@ -26,6 +27,7 @@ export const useTransactions = () => {
   const cctpDomains = useCctpDomains();
   const ccipDomains = useCcipDomains();
   const opInteropDomains = useOptimismInteropDomains();
+  const ecoDomains = useEcoDomains();
 
   const {
     data,
@@ -71,6 +73,7 @@ export const useTransactions = () => {
         ccipDomains: ccipDomains.map((x) => x.id),
         deploymentIds: deployments.map((d) => d.id),
         opInteropDomains: opInteropDomains.map((x) => x.id),
+        ecoDomains: ecoDomains.map((x) => x.id),
         hyperlane,
         lz,
         cursor: pageParam || null,

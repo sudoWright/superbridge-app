@@ -8,6 +8,7 @@ import {
   ChainDto,
   DefaultRouteDto,
   DeploymentDto,
+  EcoDomainDto,
   HyperlaneMailboxDto,
   LzDomainDto,
   OpInteropDomainDto,
@@ -29,6 +30,7 @@ export type InjectedState = {
   ccipDomains: CcipDomainDto[];
   hyperlaneMailboxes: HyperlaneMailboxDto[];
   opInteropDomains: OpInteropDomainDto[];
+  ecoDomains: EcoDomainDto[];
   fromChainId: number;
   toChainId: number;
   chains: ChainDto[];

@@ -53,6 +53,7 @@ export default function ChainsPage() {
         lzDomains: [],
         hyperlaneMailboxes: [],
         opInteropDomains: [],
+        ecoDomains: [],
         app: {
           head: {
             description: "",

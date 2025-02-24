@@ -27,6 +27,7 @@ export const createInjectedState = (props: {
     deployments: dto?.deployments ?? [],
     hyperlaneMailboxes: dto?.hyperlaneMailboxes ?? [],
     opInteropDomains: dto?.opInteropDomains ?? [],
+    ecoDomains: dto?.ecoDomains ?? [],
     lzDomains: dto?.lzDomains ?? [],
     superbridgeConfig:
       dto?.highlightedTokens && dto?.banner

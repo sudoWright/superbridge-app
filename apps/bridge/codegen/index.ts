@@ -371,6 +371,55 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
       return useMutation(mutationOptions);
     }
     
+export const bridgeControllerGetOpInteropRelayTransaction = (
+    idDto: IdDto, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TransactionDto>> => {
+    
+    return axios.post(
+      `/api/bridge/op_interop_relay`,
+      idDto,options
+    );
+  }
+
+
+
+export const getBridgeControllerGetOpInteropRelayTransactionMutationOptions = <TError = AxiosError<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetOpInteropRelayTransaction>>, TError,{data: IdDto}, TContext>, axios?: AxiosRequestConfig}
+): UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetOpInteropRelayTransaction>>, TError,{data: IdDto}, TContext> => {
+const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bridgeControllerGetOpInteropRelayTransaction>>, {data: IdDto}> = (props) => {
+          const {data} = props ?? {};
+
+          return  bridgeControllerGetOpInteropRelayTransaction(data,axiosOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type BridgeControllerGetOpInteropRelayTransactionMutationResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetOpInteropRelayTransaction>>>
+    export type BridgeControllerGetOpInteropRelayTransactionMutationBody = IdDto
+    export type BridgeControllerGetOpInteropRelayTransactionMutationError = AxiosError<unknown>
+
+    export const useBridgeControllerGetOpInteropRelayTransaction = <TError = AxiosError<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetOpInteropRelayTransaction>>, TError,{data: IdDto}, TContext>, axios?: AxiosRequestConfig}
+): UseMutationResult<
+        Awaited<ReturnType<typeof bridgeControllerGetOpInteropRelayTransaction>>,
+        TError,
+        {data: IdDto},
+        TContext
+      > => {
+
+      const mutationOptions = getBridgeControllerGetOpInteropRelayTransactionMutationOptions(options);
+
+      return useMutation(mutationOptions);
+    }
+    
 export const bridgeControllerFiatPrices = (
      options?: AxiosRequestConfig
  ): Promise<AxiosResponse<FiatPricesDto>> => {

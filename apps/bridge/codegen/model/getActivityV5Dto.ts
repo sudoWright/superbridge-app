@@ -15,6 +15,7 @@ export interface GetActivityV5Dto {
   /** @nullable */
   cursor: string | null;
   deploymentIds: string[];
+  ecoDomains?: string[];
   evmAddress?: string;
   hyperlane?: GetHyperlaneActivityDto;
   id?: string;
