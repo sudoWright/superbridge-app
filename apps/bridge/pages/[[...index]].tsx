@@ -37,7 +37,7 @@ export const getServerSideProps = async ({
     req.headers.host?.includes("localhost") ||
     req.headers.host?.includes("ngrok")
   ) {
-    // change this to load different apps
+    // change this to load different apps..
     requestHost = "superbridge.app";
   }
 
