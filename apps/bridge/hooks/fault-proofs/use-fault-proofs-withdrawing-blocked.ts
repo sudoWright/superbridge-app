@@ -8,6 +8,7 @@ const upgradeTimes: { [name: string]: Date | undefined } = {
   "world-chain-testnet": new Date("2025/01/16"),
   "shape-mainnet": new Date("2025/02/04"),
   "shape-testnet": new Date("2025/02/03"),
+  "zora-sepolia": new Date("2025/02/27"),
 };
 
 const ONE_DAY = 1000 * 60 * 60 * 24;
