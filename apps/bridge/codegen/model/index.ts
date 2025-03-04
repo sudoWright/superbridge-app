@@ -67,7 +67,6 @@ export * from './createConduitDeploymentDto';
 export * from './defaultRouteDto';
 export * from './deploymentDto';
 export * from './deploymentDtoArbitrumNativeToken';
-export * from './deploymentDtoConfig';
 export * from './deploymentDtoContractAddresses';
 export * from './deploymentDtoStatus';
 export * from './deploymentDtoTos';

@@ -97,12 +97,7 @@ export const useLatestStateRoot = (
       };
     }
 
-    const submissionIntervalHours =
-      // this is actually submissionIntervalBlocks
-      (deployment.config.submissionIntervalSeconds *
-        deployment.config.blockTimeSeconds) /
-      60 /
-      60;
+    const submissionIntervalHours = deployment.proveDuration / 1000 / 60;
 
     const now = Date.now();
     const lastBlockTimestamp = parseInt(block.data.timestamp.toString()) * 1000;
