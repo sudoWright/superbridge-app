@@ -1109,6 +1109,22 @@ const bitlayerTheme = {
   },
 };
 
+const automataTheme = {
+  icon: "/img/automata/icon.svg",
+  card: {
+    className: "bg-[url('/img/automata/bg-card.svg')] bg-cover",
+    title: "text-white",
+  },
+};
+
+const hashkeyTheme = {
+  icon: "/img/hashkey/icon.svg",
+  card: {
+    className: "bg-white",
+    title: "text-black",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1282,4 +1298,6 @@ export const cardThemes: {
   [902]: baseTheme,
   [42170]: arbitrumNovaTheme,
   [200901]: bitlayerTheme,
+  [177]: hashkeyTheme,
+  [65536]: automataTheme,
 };
