@@ -5,12 +5,8 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
-import type { AcrossContractAddressesDto } from './acrossContractAddressesDto';
 
 export interface AcrossDomainDto {
   chainId: number;
-  contractAddresses: AcrossContractAddressesDto;
-  createdAt: string;
   id: string;
-  updatedAt: string;
 }
