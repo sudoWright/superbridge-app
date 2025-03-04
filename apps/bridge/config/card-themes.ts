@@ -1125,6 +1125,14 @@ const hashkeyTheme = {
   },
 };
 
+const hyperevmTheme = {
+  icon: "/img/hyperevm/icon.svg",
+  card: {
+    className: "bg-gradient-to-b from-[#042C24] to-[#031D1A]",
+    title: "text-white",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1300,4 +1308,5 @@ export const cardThemes: {
   [200901]: bitlayerTheme,
   [177]: hashkeyTheme,
   [65536]: automataTheme,
+  [999]: hyperevmTheme,
 };
