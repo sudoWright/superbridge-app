@@ -54,7 +54,6 @@ export * from './ccipPoolDto';
 export * from './ccipRouteRequestDto';
 export * from './ccipTransactionType';
 export * from './cctpBridgeDto';
-export * from './cctpContractAddressesDto';
 export * from './cctpDomainDto';
 export * from './cctpTransactionType';
 export * from './chainBlockExplorerDto';

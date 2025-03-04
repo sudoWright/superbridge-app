@@ -5,12 +5,9 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
-import type { CctpContractAddressesDto } from './cctpContractAddressesDto';
 
 export interface CctpDomainDto {
   chainId: number;
-  contractAddresses: CctpContractAddressesDto;
-  createdAt: string;
   domain: number;
   duration: number;
   id: string;
