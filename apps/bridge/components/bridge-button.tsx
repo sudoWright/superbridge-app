@@ -77,7 +77,6 @@ export const BridgeButton = () => {
   const estimateSuccess = useBridgeGasEstimateStatus();
   const estimateData = useBridgeGasEstimateData();
   const isSmartWallet = useIsSmartWallet();
-
   const initiatingChain = useInitiatingChain();
   const fromEthBalance = useGasBalance(initiatingChain?.id);
   const baseNativeTokenBalance = useBaseNativeTokenBalance();
@@ -86,17 +85,17 @@ export const BridgeButton = () => {
 
   const hasInsufficientBalance = useHasInsufficientBalance();
   const hasInsufficientGas = (() => {
+    // todo: apply this to all apps
+    if (isFlow && estimateData.data?.insufficientGas) {
+      return true;
+    }
+
     if (
       !networkFee.data ||
       !fromEthBalance.data ||
       !isRouteQuote(route.data?.result)
     ) {
       return false;
-    }
-
-    // todo: apply this to all apps
-    if (isFlow && estimateData.data?.insufficientGas) {
-      return true;
     }
 
     let availableGasBalance =
