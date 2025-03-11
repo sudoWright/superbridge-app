@@ -1133,6 +1133,25 @@ const hyperevmTheme = {
   },
 };
 
+const monadTheme = {
+  icon: "/img/monad/icon.svg",
+  card: {
+    className: "bg-gradient-to-b from-[#201A3A] to-[#06050B]",
+    title: "text-white",
+  },
+};
+
+const evmosTheme = {
+  icon: "/img/evmos/icon.svg",
+  card: {
+    className: "bg-[#050008]",
+    overlay: {
+      className: "bg-[url('/img/evmos/bg-card.jpg')] bg-cover opacity-60",
+    },
+    title: "text-white",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1309,4 +1328,6 @@ export const cardThemes: {
   [177]: hashkeyTheme,
   [65536]: automataTheme,
   [999]: hyperevmTheme,
+  [9001]: evmosTheme,
+  [10143]: monadTheme,
 };
