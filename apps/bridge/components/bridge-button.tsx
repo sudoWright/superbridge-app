@@ -4,11 +4,15 @@ import { formatUnits } from "viem";
 
 import * as defaultAddresses from "@/constants/default-addresses";
 import { useIsAcrossRoute } from "@/hooks/across/use-is-across-route";
+import { useIsFlow } from "@/hooks/apps/use-is-flow";
 import { useGasBalance } from "@/hooks/balances/use-gas-balance";
 import { useHasInsufficientBalance } from "@/hooks/balances/use-has-insufficient-balance";
 import { useBridge } from "@/hooks/bridge/use-bridge";
 import { useBridgeDisabled } from "@/hooks/bridge/use-bridge-disabled";
-import { useBridgeGasEstimateStatus } from "@/hooks/bridge/use-bridge-gas-estimate";
+import {
+  useBridgeGasEstimateData,
+  useBridgeGasEstimateStatus,
+} from "@/hooks/bridge/use-bridge-gas-estimate";
 import { useBridgeMax } from "@/hooks/bridge/use-bridge-max";
 import { useBridgeMin } from "@/hooks/bridge/use-bridge-min";
 import { useBridgePaused } from "@/hooks/bridge/use-bridge-paused";
@@ -56,6 +60,7 @@ export const BridgeButton = () => {
   const faultProofsWithdrawingBlocked =
     useFaultProofsWithdrawingBlocked(useDeployment());
 
+  const isFlow = useIsFlow();
   const openConfirmationModal = useBridgeState.useOpenConfirmationModal();
   const withdrawing = useIsWithdrawal();
   const isArbitrumDeposit = useIsArbitrumDeposit();
@@ -70,6 +75,7 @@ export const BridgeButton = () => {
   const routeRequest = useRouteRequest();
   const recipientAddressModal = useModal("RecipientAddress");
   const estimateSuccess = useBridgeGasEstimateStatus();
+  const estimateData = useBridgeGasEstimateData();
   const isSmartWallet = useIsSmartWallet();
 
   const initiatingChain = useInitiatingChain();
@@ -86,6 +92,11 @@ export const BridgeButton = () => {
       !isRouteQuote(route.data?.result)
     ) {
       return false;
+    }
+
+    // todo: apply this to all apps
+    if (isFlow && estimateData.data?.insufficientGas) {
+      return true;
     }
 
     let availableGasBalance =

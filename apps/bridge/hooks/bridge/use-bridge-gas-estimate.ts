@@ -15,6 +15,11 @@ export const useBridgeGasEstimateStatus = () => {
   return useBridgeGasEstimateStatusForRoute(route.data);
 };
 
+export const useBridgeGasEstimateData = () => {
+  const route = useSelectedBridgeRoute();
+  return useRouteGasEstimate(route.data);
+};
+
 export const useBridgeGasEstimateForRoute = (route: RouteResultDto | null) => {
   const estimate = useRouteGasEstimate(route);
 

@@ -6,4 +6,7 @@
  * OpenAPI spec version: 1.0
  */
 
-export interface ArbitrumConfigDto { [key: string]: unknown }
+export interface ArbitrumConfigDto {
+  expectedFinalizationTimeSeconds?: number;
+  hasFastWithdrawals?: boolean;
+}
