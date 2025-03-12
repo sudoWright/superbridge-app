@@ -11,7 +11,6 @@ import { useMemo } from "react";
 import { fallback, http } from "wagmi";
 import { Chain, mainnet } from "wagmi/chains";
 
-import { ChainDto } from "@/codegen/model";
 import { chainIcons } from "@/config/chain-icon-overrides";
 import { useMetadata } from "@/hooks/use-metadata";
 
@@ -32,11 +31,6 @@ export function useWagmiConfig() {
   const isTester = useIsTester();
 
   return useMemo(() => {
-    // Rainbowkit doesn't like no chains
-    if (chains.length === 0) {
-      chains.push(mainnet as unknown as ChainDto);
-    }
-
     const chainsWithIcons: Chain[] = chains
       .filter((c) => !c.solana)
       .map((c) => {
@@ -64,6 +58,11 @@ export function useWagmiConfig() {
         }
         return c as unknown as Chain;
       });
+
+    // Rainbowkit doesn't like no chains
+    if (chainsWithIcons.length === 0) {
+      chainsWithIcons.push(mainnet);
+    }
 
     const transports = chainsWithIcons.reduce(
       (accum, chain) => ({
