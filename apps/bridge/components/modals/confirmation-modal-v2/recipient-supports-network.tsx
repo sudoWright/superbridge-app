@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { IconExcamation } from "@/components/icons";
+import { IconAddCircle, IconExcamation } from "@/components/icons";
 import { NetworkIcon } from "@/components/network-icon";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -13,10 +13,10 @@ import {
 } from "@/components/ui/dialog";
 import { useRecipient } from "@/hooks/recipient/use-recipient";
 import { useToChain } from "@/hooks/use-chain";
+import { useModal } from "@/hooks/use-modal";
 import { useEvmAddress } from "@/hooks/wallets/use-evm-address";
 import { useSvmAddress } from "@/hooks/wallets/use-svm-address";
 import { isAddressEqual } from "@/utils/is-address-equal";
-import { useExplorerLink } from "@/utils/transaction-link";
 
 export function RecipientSupportsNetwork({ onNext }: { onNext: () => void }) {
   const to = useToChain();
@@ -25,12 +25,11 @@ export function RecipientSupportsNetwork({ onNext }: { onNext: () => void }) {
   const evmAddress = useEvmAddress();
   const { t } = useTranslation();
   const [checkbox, setCheckbox] = useState(false);
+  const addNetworkModal = useModal("AddNetwork");
 
   const isTransferringToOwnWallet =
     isAddressEqual(to, recipient, to, evmAddress) ||
     isAddressEqual(to, recipient, to, svmAddress);
-
-  const addressLink = useExplorerLink("address", recipient ?? "", to);
 
   return (
     <div>
@@ -53,42 +52,55 @@ export function RecipientSupportsNetwork({ onNext }: { onNext: () => void }) {
             to: to?.name,
           })}
         </DialogDescription>
-        <Button asChild size={"xs"} variant={"secondary"} className="mt-2">
-          <a
-            href="https://help.superbridge.app/en/articles/10502983-does-my-wallet-support-network-xxx"
-            target="_blank"
+        <div className="flex gap-1 flex-wrap justify-center">
+          <Button
+            size={"xs"}
+            className="mt-2 flex gap-1"
+            onClick={() => {
+              if (!to) return;
+              addNetworkModal.open(to.id.toString());
+            }}
           >
-            {t("general.learnMore")}
-          </a>
-        </Button>
+            <IconAddCircle className="fill-foreground w-3.5 h-3.5 -translate-x-0.5" />
+            Add network
+          </Button>
+          <Button asChild size={"xs"} variant={"secondary"} className="mt-2">
+            <a
+              href="https://help.superbridge.app/en/articles/10502983-does-my-wallet-support-network-xxx"
+              target="_blank"
+            >
+              {t("general.learnMore")}
+            </a>
+          </Button>
+        </div>
       </DialogHeader>
       <div className="px-6 md:px-8 flex flex-col items-center justify-center gap-2">
-        <div className="text-xs text-center bg-muted p-4 w-full rounded-lg text-center tracking-tighter break-all">
-          <a href={addressLink.link} target="_blank">
-            <span>{recipient}</span>
-          </a>
-        </div>
-
-        <div className="flex gap-2 items-center text-xs bg-muted p-4 w-full rounded-lg">
+        <div className="flex gap-2 items-center text-xs bg-muted p-4 pr-2 w-full rounded-lg">
           <Checkbox
             id="addressCheck"
             checked={checkbox}
             onCheckedChange={(e) => setCheckbox(e as boolean)}
           />
           <label htmlFor="addressCheck" className="text-xs text-foreground">
-            {isTransferringToOwnWallet
-              ? t(
-                  "confirmationModal.recipientSupportsNetwork.checkboxOwnWallet",
-                  {
-                    to: to?.name,
-                  }
-                )
-              : t(
-                  "confirmationModal.recipientSupportsNetwork.checkboxNotOwnWallet",
-                  {
-                    to: to?.name,
-                  }
-                )}
+            <span className="block">
+              {isTransferringToOwnWallet
+                ? t(
+                    "confirmationModal.recipientSupportsNetwork.checkboxOwnWallet",
+                    {
+                      to: to?.name,
+                    }
+                  )
+                : t(
+                    "confirmationModal.recipientSupportsNetwork.checkboxNotOwnWallet",
+                    {
+                      to: to?.name,
+                    }
+                  )}
+            </span>
+
+            <span className="block break-all text-muted-foreground text-[11px] sm:text-xs">
+              {recipient}
+            </span>
           </label>
         </div>
       </div>

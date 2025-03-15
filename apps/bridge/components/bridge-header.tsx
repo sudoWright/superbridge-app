@@ -120,11 +120,12 @@ export const BridgeHeader = () => {
             <IconSettings className="fill-muted-foreground group-hover:fill-foreground transition-all group-hover:rotate-[15deg] group-hover:scale-105 h-5 w-5 shrink-0" />
           </button>
         </div>
-        <div className="flex gap-1.5 items-center">
-          {isWidget && <WalletDrawerButton />}
-
-          {isWidget && <HeaderLinks />}
-        </div>
+        {isWidget && (
+          <div className="flex gap-1.5 items-center">
+            <WalletDrawerButton />
+            <HeaderLinks />
+          </div>
+        )}
       </div>
     </>
   );

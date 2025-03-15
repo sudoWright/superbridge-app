@@ -21,7 +21,10 @@ export const useSwitchChain = () => {
       await wallet.data?.switchChain(chain);
       await new Promise((resolve) => setTimeout(resolve, 500));
     } catch (e: any) {
-      if (e.message.includes("Unrecognized chain ID")) {
+      if (
+        e.message.includes("Unrecognized chain ID") ||
+        e.message.includes("Chain Id not supported")
+      ) {
         const nativeCurrency = { ...chain.nativeCurrency };
         // MetaMask doesn't like native currency symbols of length 1
         if (nativeCurrency.symbol.length === 1) {
@@ -33,10 +36,12 @@ export const useSwitchChain = () => {
         const chain_ = { ...chain, nativeCurrency } as Chain;
         chain_.rpcUrls.default.http = chain_.rpcUrls.default.http.map(cleanUrl);
 
-        await wallet.data?.addChain({ chain: chain_ });
-        await new Promise((resolve) => setTimeout(resolve, 500));
-        await wallet.data?.switchChain(chain_);
-        await new Promise((resolve) => setTimeout(resolve, 500));
+        try {
+          await wallet.data?.addChain({ chain: chain_ });
+          await new Promise((resolve) => setTimeout(resolve, 500));
+          await wallet.data?.switchChain(chain_);
+          await new Promise((resolve) => setTimeout(resolve, 500));
+        } catch {}
       }
     }
   };

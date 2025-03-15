@@ -15,6 +15,7 @@ import {
 } from "@/hooks/use-theme";
 import { useConfigState } from "@/state/config";
 
+import { Footer } from "./footer";
 import { Header } from "./header";
 import { Modals } from "./modals";
 import { FiatNetworkSelectorModal } from "./modals/network-selector/fiat-network-selector-modal";
@@ -80,6 +81,7 @@ export function Layout({ children }: { children: any }) {
         {/* bridge */}
         {children}
 
+        <Footer />
         {/* Transactions container */}
         <AnimatePresence mode="wait" initial={false}>
           {displayTransactions && (
