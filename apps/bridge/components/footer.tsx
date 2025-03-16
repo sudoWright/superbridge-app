@@ -39,14 +39,14 @@ export function Footer() {
       <Button
         size={"xs"}
         variant={"secondary"}
-        className="mt-2 flex gap-1 text-[11px] py-1.5 h-auto text-muted-foreground"
+        className="mt-2 flex gap-0.5 text-[11px] leading-none py-1.5 h-auto text-muted-foreground bg-card shadow-sm"
         onClick={() => modal.open(chain.id.toString())}
       >
         <NetworkIcon
           chain={chain}
-          className="rounded-full w-3.5 h-3.5 -translate-x-0.5"
+          className="rounded-full w-3.5 h-3.5 -translate-x-1"
         />
-        Add {chain.name}
+        <span>Add {chain.name}</span>
       </Button>
     </footer>
   );

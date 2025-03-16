@@ -50,31 +50,35 @@ export const AddNetworkModal = () => {
           <div className="flex flex-col divide-y divide-border rounded-xl border py-0.5 text-xs">
             <div className="flex items-start gap-4 py-3 px-3.5 justify-between">
               <span>Network name</span>
-              <span className="text-muted-foreground">{chain?.name}</span>
+              <span className="text-muted-foreground text-right">
+                {chain?.name}
+              </span>
             </div>
 
             <div className="flex items-start gap-4 py-3 px-3.5 justify-between">
               <span>RPC</span>
-              <span className="text-muted-foreground">
+              <span className="text-muted-foreground text-right">
                 {chain?.rpcUrls.default.http[0]}
               </span>
             </div>
 
             <div className="flex items-start gap-4 py-3 px-3.5 justify-between">
               <span>Chain ID</span>
-              <span className="text-muted-foreground">{chain?.id}</span>
+              <span className="text-muted-foreground text-right">
+                {chain?.id}
+              </span>
             </div>
 
             <div className="flex items-start gap-4 py-3 px-3.5 justify-between">
               <span>Currency Symbol</span>
-              <span className="text-muted-foreground">
+              <span className="text-muted-foreground text-right">
                 {chain?.nativeCurrency.symbol}
               </span>
             </div>
 
             <div className="flex items-start gap-4 py-3 px-3.5 justify-between">
               <span>Block Explorer</span>
-              <span className="text-muted-foreground">
+              <span className="text-muted-foreground text-right">
                 {chain?.blockExplorers?.default.url}
               </span>
             </div>

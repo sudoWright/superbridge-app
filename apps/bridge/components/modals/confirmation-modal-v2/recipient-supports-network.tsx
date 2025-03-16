@@ -52,10 +52,10 @@ export function RecipientSupportsNetwork({ onNext }: { onNext: () => void }) {
             to: to?.name,
           })}
         </DialogDescription>
-        <div className="flex gap-1 flex-wrap justify-center">
+        <div className="flex gap-1 flex-wrap justify-center mt-3">
           <Button
             size={"xs"}
-            className="mt-2 flex gap-1"
+            className="flex gap-1 leading-none"
             onClick={() => {
               if (!to) return;
               addNetworkModal.open(to.id.toString());
@@ -64,7 +64,12 @@ export function RecipientSupportsNetwork({ onNext }: { onNext: () => void }) {
             <IconAddCircle className="fill-foreground w-3.5 h-3.5 -translate-x-0.5" />
             Add network
           </Button>
-          <Button asChild size={"xs"} variant={"secondary"} className="mt-2">
+          <Button
+            asChild
+            size={"xs"}
+            variant={"secondary"}
+            className="leading-none"
+          >
             <a
               href="https://help.superbridge.app/en/articles/10502983-does-my-wallet-support-network-xxx"
               target="_blank"
