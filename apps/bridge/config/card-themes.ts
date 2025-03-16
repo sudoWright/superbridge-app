@@ -1152,6 +1152,14 @@ const evmosTheme = {
   },
 };
 
+const sonicSvmTheme = {
+  icon: "/img/sonic-svm/icon.svg",
+  card: {
+    className: "bg-[#0000FF]",
+    title: "text-white",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1330,4 +1338,5 @@ export const cardThemes: {
   [999]: hyperevmTheme,
   [9001]: evmosTheme,
   [10143]: monadTheme,
+  [507150715]: sonicSvmTheme,
 };
