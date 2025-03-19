@@ -13,7 +13,6 @@ import { Analytics } from "@/components/analytics";
 import { Bridge } from "@/components/bridge";
 import { Head } from "@/components/head";
 import { InjectedStoreProvider } from "@/state/injected";
-import { isInjectedState } from "@/utils/guards";
 import { createInjectedState } from "@/utils/injected-state/create-injected-state";
 
 import { HyperlaneLiquidity } from "../components/hyperlane-liquidity";
@@ -23,10 +22,6 @@ const ignored = ["favicon", "locales", "_vercel", "_next", "fonts"];
 export const getServerSideProps = async ({
   req,
 }: GetServerSidePropsContext) => {
-  // if (req.method === "HEAD") {
-  //   return { props: {} };
-  // }
-
   if (
     !req.url ||
     req.method !== "GET" ||
@@ -69,10 +64,6 @@ export const getServerSideProps = async ({
 export default function IndexRoot(
   props: InferGetServerSidePropsType<typeof getServerSideProps>
 ) {
-  // if (!isInjectedState(props)) {
-  //   return null;
-  // }
-
   return (
     <InjectedStoreProvider initialValues={props}>
       <Providers>

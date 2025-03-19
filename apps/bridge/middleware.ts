@@ -41,5 +41,9 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/blocked", req.url));
   }
 
+  if (req.method === "HEAD") {
+    return new NextResponse(null, { status: 200 });
+  }
+
   return NextResponse.next();
 }
