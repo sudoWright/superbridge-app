@@ -23,9 +23,9 @@ const ignored = ["favicon", "locales", "_vercel", "_next", "fonts"];
 export const getServerSideProps = async ({
   req,
 }: GetServerSidePropsContext) => {
-  if (req.method === "HEAD") {
-    return { props: {} };
-  }
+  // if (req.method === "HEAD") {
+  //   return { props: {} };
+  // }
 
   if (
     !req.url ||
@@ -69,9 +69,9 @@ export const getServerSideProps = async ({
 export default function IndexRoot(
   props: InferGetServerSidePropsType<typeof getServerSideProps>
 ) {
-  if (!isInjectedState(props)) {
-    return null;
-  }
+  // if (!isInjectedState(props)) {
+  //   return null;
+  // }
 
   return (
     <InjectedStoreProvider initialValues={props}>
