@@ -35,6 +35,7 @@ import {
   RouteStepWaitDto,
   TrialDeploymentStatus,
 } from "@/codegen/model";
+import { InjectedState } from "@/state/injected";
 import { AcrossBridgeDto } from "@/types/across";
 import {
   AbritrumTransaction,
@@ -254,4 +255,8 @@ export const isRouteTransactionStep = (
     RouteStepType.Finalize,
   ];
   return options.includes(a.type);
+};
+
+export const isInjectedState = (x: InjectedState | {}): x is InjectedState => {
+  return !!(x as InjectedState).id;
 };
