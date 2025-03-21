@@ -5,6 +5,7 @@ import { EchosBanner } from "./echos-banner";
 import { FaultProofsBanner } from "./fault-proofs-banner";
 import { GravityBanner } from "./gravity-banner";
 import { PepuBanner } from "./pepu-banner";
+import { PowerloomBanner } from "./powerloom-banner";
 import { ScheduledDeletion } from "./scheduled-deletion";
 import { TelosBanner } from "./telos-banner";
 import { UsdtApprovalBanner } from "./usdt-approval-banner";
@@ -22,6 +23,7 @@ export const Banners = () => {
       <TelosBanner />
       <UsdtApprovalBanner />
       <CustomWarpRoutesBanner />
+      <PowerloomBanner />
     </>
   );
 };
