@@ -199,12 +199,12 @@ export const BridgeButton = () => {
         disabled: true,
       })
     )
-    .with({ faultProofsWithdrawingBlocked: true }, () => ({
+    .with({ withdrawing: true, faultProofsWithdrawingBlocked: true }, () => ({
       onSubmit: () => {},
       buttonText: "Withdrawals disabled",
       disabled: true,
     }))
-    .with({ faultProofsWithdrawingBlocked2: true }, () => ({
+    .with({ withdrawing: true, faultProofsWithdrawingBlocked2: true }, () => ({
       onSubmit: () => {},
       buttonText: "Withdrawals disabled",
       disabled: true,
