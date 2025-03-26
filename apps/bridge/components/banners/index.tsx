@@ -1,5 +1,6 @@
 import { useDeletedAt } from "@/hooks/use-metadata";
 
+import { CeloBanner } from "./celo-banner";
 import { CustomWarpRoutesBanner } from "./custom-warp-routes-banner";
 import { EchosBanner } from "./echos-banner";
 import { FaultProofsBanner } from "./fault-proofs-banner";
@@ -24,6 +25,7 @@ export const Banners = () => {
       <UsdtApprovalBanner />
       <CustomWarpRoutesBanner />
       <PowerloomBanner />
+      <CeloBanner />
     </>
   );
 };
