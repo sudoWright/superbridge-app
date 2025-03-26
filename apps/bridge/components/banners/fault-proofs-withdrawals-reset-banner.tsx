@@ -60,10 +60,10 @@ export const FaultProofsWithdrawalsResetBanner = ({
 
           <ul className="text-xs text-foreground list-outside">
             {recentlyFaultProofUpgradedDeployments.map((d) => (
-              <ChainName deployment={d} />
+              <ChainName key={d.id} deployment={d} />
             ))}
             {recentlyFaultProofUpgradedDeployments2.map((d) => (
-              <ChainName deployment={d} />
+              <ChainName key={d.id} deployment={d} />
             ))}
           </ul>
 
