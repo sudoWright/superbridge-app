@@ -54,6 +54,7 @@ export const useRecentlyFaultProofUpgradedDeployments = () => {
   return deployments.filter((d) => {
     const upgradeTime = getFaultProofsUpgradeTime(d);
     if (!upgradeTime || !isOptimism(d)) return false;
+    // hasn't upgraded yet
     if (!d?.contractAddresses.disputeGameFactory) return false;
 
     return (

@@ -6,6 +6,7 @@ import { useInView } from "react-intersection-observer";
 import { P, match } from "ts-pattern";
 
 import { useRecentlyFaultProofUpgradedDeployments } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked";
+import { useRecentlyFaultProofUpgradedDeployments2 } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked-2";
 import { useInProgressTxCount } from "@/hooks/use-in-progress-tx-count";
 import { useStatusCheck } from "@/hooks/use-status-check";
 import { useTrackEvent } from "@/hooks/use-track-event";
@@ -16,7 +17,7 @@ import { useConfigState } from "@/state/config";
 import { usePendingTransactions } from "@/state/pending-txs";
 import { getInitiatingHash } from "@/utils/initiating-tx-hash";
 
-import { FaultProofsWithdrawalsResetBanner } from "../banners/base-withdrawals-reset-banner";
+import { FaultProofsWithdrawalsResetBanner } from "../banners/fault-proofs-withdrawals-reset-banner";
 import { IconClose, IconSpinner } from "../icons";
 import { TransactionRowV2 } from "../transaction-row-v2";
 
@@ -81,6 +82,8 @@ export const OpenActivity = ({}) => {
   const trackEvent = useTrackEvent();
   const recentlyFaultProofUpgradedDeployments =
     useRecentlyFaultProofUpgradedDeployments();
+  const recentlyFaultProofUpgradedDeployments2 =
+    useRecentlyFaultProofUpgradedDeployments2();
 
   useEffect(() => {
     if (isError) return;
@@ -208,20 +211,14 @@ export const OpenActivity = ({}) => {
 
               return (
                 <div className="flex flex-col gap-3 lg:gap-4 w-full px-2 max-w-xl">
-                  {recentlyFaultProofUpgradedDeployments.map((d) => (
-                    <motion.div
-                      key={`${d.id}-fault-proof-banner-container`}
-                      variants={item}
-                      className={
-                        "relative w-full h-full flex flex-col shrink-0 overflow-hidden rounded-3xl shadow-sm"
-                      }
-                    >
-                      <FaultProofsWithdrawalsResetBanner
-                        key={`${d.id}-fault-proof-banner`}
-                        deployment={d}
-                      />
-                    </motion.div>
-                  ))}
+                  <motion.div
+                    variants={item}
+                    className={
+                      "relative w-full h-full flex flex-col shrink-0 overflow-hidden rounded-3xl shadow-sm"
+                    }
+                  >
+                    <FaultProofsWithdrawalsResetBanner />
+                  </motion.div>
 
                   {[...pendingTransactions, ...transactions].map((t) => {
                     return (

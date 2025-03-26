@@ -18,6 +18,7 @@ import { useBridgeMin } from "@/hooks/bridge/use-bridge-min";
 import { useBridgePaused } from "@/hooks/bridge/use-bridge-paused";
 import { useDeployment } from "@/hooks/deployments/use-deployment";
 import { useFaultProofsWithdrawingBlocked } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked";
+import { useFaultProofsUpgradeWithdrawingBlocked2 } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked-2";
 import { useNetworkFee } from "@/hooks/gas/use-network-fee";
 import { useRouteHasRecipientAddressRestriction } from "@/hooks/recipient/use-has-recipient-address-restriction";
 import { useRecipient, useSender } from "@/hooks/recipient/use-recipient";
@@ -59,6 +60,8 @@ export const BridgeButton = () => {
     useRouteHasRecipientAddressRestriction();
   const faultProofsWithdrawingBlocked =
     useFaultProofsWithdrawingBlocked(useDeployment());
+  const faultProofsWithdrawingBlocked2 =
+    useFaultProofsUpgradeWithdrawingBlocked2(useDeployment());
 
   const isFlow = useIsFlow();
   const openConfirmationModal = useBridgeState.useOpenConfirmationModal();
@@ -182,6 +185,7 @@ export const BridgeButton = () => {
       recipient
     ),
     faultProofsWithdrawingBlocked,
+    faultProofsWithdrawingBlocked2,
   })
     .with(
       {
@@ -196,6 +200,11 @@ export const BridgeButton = () => {
       })
     )
     .with({ faultProofsWithdrawingBlocked: true }, () => ({
+      onSubmit: () => {},
+      buttonText: "Withdrawals disabled",
+      disabled: true,
+    }))
+    .with({ faultProofsWithdrawingBlocked2: true }, () => ({
       onSubmit: () => {},
       buttonText: "Withdrawals disabled",
       disabled: true,

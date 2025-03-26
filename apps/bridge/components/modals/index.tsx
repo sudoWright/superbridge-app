@@ -9,6 +9,7 @@ import { AddNetworkModal } from "./add-network-modal";
 import { ConfirmationModalV2 } from "./confirmation-modal-v2";
 import { CustomWarpRoutesModal } from "./custom-warp-routes-modal";
 import { BlockProvingModal } from "./fault-proofs/block-proving-modal";
+import { BlockProvingModal2 } from "./fault-proofs/block-proving-modal-2";
 import { FeeBreakdownModal } from "./fee-breakdown-modal";
 import { FiatOnrampTokensModal } from "./fiat-onramp/fiat-onramp-token-modal";
 import { GasInfoModal } from "./gas-info-modal";
@@ -35,6 +36,7 @@ export const Modals = () => {
       <CustomTokenImportModal />
       <CustomTokenListModal />
       <BlockProvingModal />
+      <BlockProvingModal2 />
       <FiatOnrampTokensModal />
       <SettingsModal />
       <WalletsDrawer />
