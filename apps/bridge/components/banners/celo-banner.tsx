@@ -18,11 +18,11 @@ export const CeloBanner = () => {
 
   return (
     <Alert>
-      <AlertTitle>Want to bridge ETH to Celo L2?</AlertTitle>
+      <AlertTitle>Want to bridge ETH to Celo?</AlertTitle>
       <AlertDescription>
         <p>
-          Celo L2 uses Wrapped Ether (WETH) in place of ETH, please wrap your
-          ETH before bridging.
+          Celo uses Wrapped Ether (WETH) in place of ETH, please wrap your ETH
+          before bridging.
         </p>
         <div className="flex gap-1 mt-2.5">
           <Button asChild size={"xs"}>
