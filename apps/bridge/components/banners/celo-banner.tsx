@@ -12,9 +12,9 @@ export const CeloBanner = () => {
 
   const enabled = from?.id === celo.id || to?.id === celo.id;
 
-  if (!enabled) {
-    return null;
-  }
+  // if (!enabled) {
+  return null;
+  // }
 
   return (
     <Alert>
