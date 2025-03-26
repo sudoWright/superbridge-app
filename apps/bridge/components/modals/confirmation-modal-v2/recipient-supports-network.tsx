@@ -61,7 +61,7 @@ export function RecipientSupportsNetwork({ onNext }: { onNext: () => void }) {
               addNetworkModal.open(to.id.toString());
             }}
           >
-            <IconAddCircle className="fill-foreground w-3.5 h-3.5 -translate-x-0.5" />
+            <IconAddCircle className="fill-primary-foreground w-3.5 h-3.5 -translate-x-0.5" />
             Add network
           </Button>
           <Button
