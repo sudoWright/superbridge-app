@@ -38,8 +38,7 @@ export const useFaultProofsUpgradeWithdrawingBlocked2 = (
 
   if (!upgradeTime || !deployment || !isOptimism(deployment)) return false;
   // already happened
-  // @ts-expect-error until we figure out how to detect this upgrade happened
-  if (deployment?.contractAddresses.anchorStateRegistry) return false;
+  if (deployment?.config.upgrade13) return false;
 
   const now = new Date();
   if (
@@ -61,8 +60,7 @@ export const useRecentlyFaultProofUpgradedDeployments2 = () => {
     const upgradeTime = getFaultProofsUpgradeTime2(d);
     if (!upgradeTime || !isOptimism(d)) return false;
     // hasn't upgraded yet
-    // @ts-expect-error until we figure out how to detect this upgrade happened
-    if (!d?.contractAddresses.anchorStateRegistry) return false;
+    if (!d?.config.upgrade13) return false;
 
     return (
       new Date().getTime() <

@@ -31,8 +31,12 @@ import type {
   BoolDto,
   BridgeConfigDto,
   BridgeControllerGetActivityParams,
+  BridgeControllerGetBridgeConfigByDomainV4200,
+  BridgeControllerGetCustomHyperlaneWarpRouteTokens200Item,
+  BridgeControllerGetDeploymentTokens200Item,
   BridgeControllerGetDeploymentsParams,
   BridgeControllerGetGasPriceParams,
+  BridgeControllerGetPaidDeploymentTokens200Item,
   BridgeControllerGetTokens200Item,
   BridgeControllerGetTokensParams,
   CctpDomainDto,
@@ -47,6 +51,7 @@ import type {
   GasPriceDto,
   GetActivityV5Dto,
   GetBridgeConfigV3Dto,
+  GetBridgeConfigV4Dto,
   HyperlaneCustomWarpRouteFileRequestDto,
   HyperlaneCustomWarpRouteFileResponseDto,
   HyperlaneMailboxDto,
@@ -1268,6 +1273,169 @@ export const useBridgeControllerGetTokens = <TData = Awaited<ReturnType<typeof b
 
 
 
+export const bridgeControllerGetPaidDeploymentTokens = (
+    tokensId: string, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BridgeControllerGetPaidDeploymentTokens200Item[]>> => {
+    
+    return axios.get(
+      `/api/v2/bridge/paid_deployment_tokens/${tokensId}`,options
+    );
+  }
+
+
+export const getBridgeControllerGetPaidDeploymentTokensQueryKey = (tokensId: string,) => {
+    return [`/api/v2/bridge/paid_deployment_tokens/${tokensId}`] as const;
+    }
+
+    
+export const getBridgeControllerGetPaidDeploymentTokensQueryOptions = <TData = Awaited<ReturnType<typeof bridgeControllerGetPaidDeploymentTokens>>, TError = AxiosError<unknown>>(tokensId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetPaidDeploymentTokens>>, TError, TData>>, axios?: AxiosRequestConfig}
+) => {
+
+const {query: queryOptions, axios: axiosOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getBridgeControllerGetPaidDeploymentTokensQueryKey(tokensId);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof bridgeControllerGetPaidDeploymentTokens>>> = ({ signal }) => bridgeControllerGetPaidDeploymentTokens(tokensId, { signal, ...axiosOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, enabled: !!(tokensId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetPaidDeploymentTokens>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type BridgeControllerGetPaidDeploymentTokensQueryResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetPaidDeploymentTokens>>>
+export type BridgeControllerGetPaidDeploymentTokensQueryError = AxiosError<unknown>
+
+export const useBridgeControllerGetPaidDeploymentTokens = <TData = Awaited<ReturnType<typeof bridgeControllerGetPaidDeploymentTokens>>, TError = AxiosError<unknown>>(
+ tokensId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetPaidDeploymentTokens>>, TError, TData>>, axios?: AxiosRequestConfig}
+
+  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } => {
+
+  const queryOptions = getBridgeControllerGetPaidDeploymentTokensQueryOptions(tokensId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+export const bridgeControllerGetDeploymentTokens = (
+    deploymentId: string, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BridgeControllerGetDeploymentTokens200Item[]>> => {
+    
+    return axios.get(
+      `/api/v2/bridge/deployment_tokens/${deploymentId}`,options
+    );
+  }
+
+
+export const getBridgeControllerGetDeploymentTokensQueryKey = (deploymentId: string,) => {
+    return [`/api/v2/bridge/deployment_tokens/${deploymentId}`] as const;
+    }
+
+    
+export const getBridgeControllerGetDeploymentTokensQueryOptions = <TData = Awaited<ReturnType<typeof bridgeControllerGetDeploymentTokens>>, TError = AxiosError<unknown>>(deploymentId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetDeploymentTokens>>, TError, TData>>, axios?: AxiosRequestConfig}
+) => {
+
+const {query: queryOptions, axios: axiosOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getBridgeControllerGetDeploymentTokensQueryKey(deploymentId);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof bridgeControllerGetDeploymentTokens>>> = ({ signal }) => bridgeControllerGetDeploymentTokens(deploymentId, { signal, ...axiosOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, enabled: !!(deploymentId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetDeploymentTokens>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type BridgeControllerGetDeploymentTokensQueryResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetDeploymentTokens>>>
+export type BridgeControllerGetDeploymentTokensQueryError = AxiosError<unknown>
+
+export const useBridgeControllerGetDeploymentTokens = <TData = Awaited<ReturnType<typeof bridgeControllerGetDeploymentTokens>>, TError = AxiosError<unknown>>(
+ deploymentId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetDeploymentTokens>>, TError, TData>>, axios?: AxiosRequestConfig}
+
+  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } => {
+
+  const queryOptions = getBridgeControllerGetDeploymentTokensQueryOptions(deploymentId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+export const bridgeControllerGetCustomHyperlaneWarpRouteTokens = (
+    tokensId: string,
+    customWarpRoutesId: string, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BridgeControllerGetCustomHyperlaneWarpRouteTokens200Item[]>> => {
+    
+    return axios.get(
+      `/api/v2/bridge/custom_warp_route_tokens/${tokensId}/${customWarpRoutesId}`,options
+    );
+  }
+
+
+export const getBridgeControllerGetCustomHyperlaneWarpRouteTokensQueryKey = (tokensId: string,
+    customWarpRoutesId: string,) => {
+    return [`/api/v2/bridge/custom_warp_route_tokens/${tokensId}/${customWarpRoutesId}`] as const;
+    }
+
+    
+export const getBridgeControllerGetCustomHyperlaneWarpRouteTokensQueryOptions = <TData = Awaited<ReturnType<typeof bridgeControllerGetCustomHyperlaneWarpRouteTokens>>, TError = AxiosError<unknown>>(tokensId: string,
+    customWarpRoutesId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetCustomHyperlaneWarpRouteTokens>>, TError, TData>>, axios?: AxiosRequestConfig}
+) => {
+
+const {query: queryOptions, axios: axiosOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getBridgeControllerGetCustomHyperlaneWarpRouteTokensQueryKey(tokensId,customWarpRoutesId);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof bridgeControllerGetCustomHyperlaneWarpRouteTokens>>> = ({ signal }) => bridgeControllerGetCustomHyperlaneWarpRouteTokens(tokensId,customWarpRoutesId, { signal, ...axiosOptions });
+
+      
+
+      
+
+   return  { queryKey, queryFn, enabled: !!(tokensId && customWarpRoutesId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetCustomHyperlaneWarpRouteTokens>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type BridgeControllerGetCustomHyperlaneWarpRouteTokensQueryResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetCustomHyperlaneWarpRouteTokens>>>
+export type BridgeControllerGetCustomHyperlaneWarpRouteTokensQueryError = AxiosError<unknown>
+
+export const useBridgeControllerGetCustomHyperlaneWarpRouteTokens = <TData = Awaited<ReturnType<typeof bridgeControllerGetCustomHyperlaneWarpRouteTokens>>, TError = AxiosError<unknown>>(
+ tokensId: string,
+    customWarpRoutesId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof bridgeControllerGetCustomHyperlaneWarpRouteTokens>>, TError, TData>>, axios?: AxiosRequestConfig}
+
+  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } => {
+
+  const queryOptions = getBridgeControllerGetCustomHyperlaneWarpRouteTokensQueryOptions(tokensId,customWarpRoutesId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
 export const bridgeControllerGetBridgeConfigByDomainV2 = (
     domain: string, options?: AxiosRequestConfig
  ): Promise<AxiosResponse<BridgeConfigDto>> => {
@@ -1366,6 +1534,55 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
       > => {
 
       const mutationOptions = getBridgeControllerGetBridgeConfigByDomainV3MutationOptions(options);
+
+      return useMutation(mutationOptions);
+    }
+    
+export const bridgeControllerGetBridgeConfigByDomainV4 = (
+    getBridgeConfigV4Dto: GetBridgeConfigV4Dto, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BridgeControllerGetBridgeConfigByDomainV4200>> => {
+    
+    return axios.post(
+      `/api/v4/bridge/bridge_config`,
+      getBridgeConfigV4Dto,options
+    );
+  }
+
+
+
+export const getBridgeControllerGetBridgeConfigByDomainV4MutationOptions = <TError = AxiosError<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetBridgeConfigByDomainV4>>, TError,{data: GetBridgeConfigV4Dto}, TContext>, axios?: AxiosRequestConfig}
+): UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetBridgeConfigByDomainV4>>, TError,{data: GetBridgeConfigV4Dto}, TContext> => {
+const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bridgeControllerGetBridgeConfigByDomainV4>>, {data: GetBridgeConfigV4Dto}> = (props) => {
+          const {data} = props ?? {};
+
+          return  bridgeControllerGetBridgeConfigByDomainV4(data,axiosOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type BridgeControllerGetBridgeConfigByDomainV4MutationResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetBridgeConfigByDomainV4>>>
+    export type BridgeControllerGetBridgeConfigByDomainV4MutationBody = GetBridgeConfigV4Dto
+    export type BridgeControllerGetBridgeConfigByDomainV4MutationError = AxiosError<unknown>
+
+    export const useBridgeControllerGetBridgeConfigByDomainV4 = <TError = AxiosError<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetBridgeConfigByDomainV4>>, TError,{data: GetBridgeConfigV4Dto}, TContext>, axios?: AxiosRequestConfig}
+): UseMutationResult<
+        Awaited<ReturnType<typeof bridgeControllerGetBridgeConfigByDomainV4>>,
+        TError,
+        {data: GetBridgeConfigV4Dto},
+        TContext
+      > => {
+
+      const mutationOptions = getBridgeControllerGetBridgeConfigByDomainV4MutationOptions(options);
 
       return useMutation(mutationOptions);
     }

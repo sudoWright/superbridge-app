@@ -6,6 +6,7 @@
  * OpenAPI spec version: 1.0
  */
 import type { DeploymentDtoArbitrumNativeToken } from './deploymentDtoArbitrumNativeToken';
+import type { DeploymentDtoConfig } from './deploymentDtoConfig';
 import type { DeploymentDtoContractAddresses } from './deploymentDtoContractAddresses';
 import type { DeploymentFamily } from './deploymentFamily';
 import type { DeploymentDtoStatus } from './deploymentDtoStatus';
@@ -17,6 +18,7 @@ export interface DeploymentDto {
   arbitrumNativeToken: DeploymentDtoArbitrumNativeToken;
   /** @nullable */
   conduitId: string | null;
+  config: DeploymentDtoConfig;
   contractAddresses: DeploymentDtoContractAddresses;
   createdAt: string;
   /** @nullable */

@@ -50,5 +50,7 @@ export interface BridgeConfigDto {
   /** @nullable */
   theme: BridgeConfigDtoTheme;
   /** @nullable */
+  tokensId: string | null;
+  /** @nullable */
   tos: BridgeConfigDtoTos;
 }

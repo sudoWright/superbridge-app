@@ -12,4 +12,5 @@ export interface OptimismConfigDto {
   disputeGameFinalityDelaySeconds?: number;
   finalizationPeriodSeconds: number;
   submissionIntervalSeconds: number;
+  upgrade13?: boolean;
 }
