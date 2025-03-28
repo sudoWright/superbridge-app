@@ -7,6 +7,7 @@ const upgradeTimes: { [name: string]: Date | undefined } = {
   "op-sepolia": new Date("2025/03/21"),
   "ink-sepolia": new Date("2025/03/21"),
   "soneium-minato": new Date("2025/03/21"),
+  "base-sepolia": new Date("2025/03/31"),
   optimism: new Date("2025/04/01"),
   ink: new Date("2025/04/01"),
   soneium: new Date("2025/04/01"),
