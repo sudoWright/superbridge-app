@@ -1,4 +1,4 @@
-import { DeploymentDto, DeploymentType } from "@/codegen/model";
+import { DeploymentDto } from "@/codegen/model";
 import { isOptimism } from "@/utils/deployments/is-mainnet";
 
 import { useDeployments } from "../deployments/use-deployments";
@@ -46,7 +46,7 @@ export const useFaultProofsUpgradeWithdrawingBlocked2 = (
     now > upgradeTime || // upgrade is delayed
     now.getTime() >
       upgradeTime.getTime() -
-        (deployment.type === DeploymentType.mainnet ? ONE_WEEK : ONE_DAY)
+        (deployment.proveDuration + deployment.finalizeDuration)
   ) {
     return true;
   }
@@ -63,10 +63,6 @@ export const useRecentlyFaultProofUpgradedDeployments2 = () => {
     // hasn't upgraded yet
     if (!d?.config.upgrade13) return false;
 
-    return (
-      new Date().getTime() <
-      upgradeTime.getTime() +
-        (d.type === DeploymentType.mainnet ? TWO_WEEKS : ONE_WEEK)
-    );
+    return new Date().getTime() < upgradeTime.getTime() + TWO_WEEKS;
   });
 };
