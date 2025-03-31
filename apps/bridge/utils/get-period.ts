@@ -2,6 +2,7 @@ const ONE_SECOND = 1;
 const ONE_MINUTE = 60;
 const ONE_HOUR = 60 * 60;
 const ONE_DAY = 60 * 60 * 24;
+const TWO_DAYS = ONE_DAY * 2;
 
 export type Period =
   | { period: "days"; value: number }
@@ -11,7 +12,7 @@ export type Period =
   | null;
 
 export const getPeriod = (seconds: number): Period => {
-  if (seconds >= ONE_DAY) {
+  if (seconds >= TWO_DAYS) {
     return {
       period: "days",
       value: Math.round(seconds / ONE_DAY),
@@ -43,7 +44,7 @@ export const formatDuration = (start: number, end: number): string | null => {
     return null;
   }
 
-  if (durationInSeconds >= ONE_DAY) {
+  if (durationInSeconds >= TWO_DAYS) {
     const days = Math.ceil(durationInSeconds / ONE_DAY);
     return `${days} day${days > 1 ? "s" : ""}`;
   }
