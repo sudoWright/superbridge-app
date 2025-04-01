@@ -12,6 +12,7 @@ const upgradeTimes: { [name: string]: Date | undefined } = {
   ink: new Date("2025/04/01"),
   soneium: new Date("2025/04/01"),
   "unichain-sepolia": new Date("2025/04/01"),
+  base: new Date("2025/04/07"),
   unichain: new Date("2025/04/08"),
 };
 
