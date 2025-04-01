@@ -1161,6 +1161,14 @@ const sonicSvmTheme = {
   },
 };
 
+const settlusTheme = {
+  icon: "/img/settlus/icon.svg",
+  card: {
+    className: "bg-gradient-to-b from-[#E1FEAE] via-[#D2F6C5] to-[#C0EBE9]",
+    title: "text-[#002D2B]",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1341,4 +1349,6 @@ export const cardThemes: {
   [9001]: evmosTheme,
   [10143]: monadTheme,
   [507150715]: sonicSvmTheme,
+  [5371]: settlusTheme,
+  [5373]: settlusTheme,
 };
