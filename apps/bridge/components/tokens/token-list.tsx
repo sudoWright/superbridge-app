@@ -46,11 +46,23 @@ export const TokenList = () => {
     const toT = token[to?.id ?? 0];
 
     return (
-      fromT?.name.toLowerCase().includes(search.toLowerCase()) ||
-      fromT?.symbol.toLowerCase().includes(search.toLowerCase()) ||
+      fromT?.name
+        .replace("₮", "T")
+        .toLowerCase()
+        .includes(search.toLowerCase()) ||
+      fromT?.symbol
+        .replace("₮", "T")
+        .toLowerCase()
+        .includes(search.toLowerCase()) ||
       fromT?.address.toLowerCase().includes(search.toLowerCase()) ||
-      toT?.name.toLowerCase().includes(search.toLowerCase()) ||
-      toT?.symbol.toLowerCase().includes(search.toLowerCase()) ||
+      toT?.name
+        .replace("₮", "T")
+        .toLowerCase()
+        .includes(search.toLowerCase()) ||
+      toT?.symbol
+        .replace("₮", "T")
+        .toLowerCase()
+        .includes(search.toLowerCase()) ||
       toT?.address.toLowerCase().includes(search.toLowerCase())
     );
   });
