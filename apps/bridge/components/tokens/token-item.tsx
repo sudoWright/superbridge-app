@@ -33,6 +33,9 @@ export const TokenItem = ({
   const isCustomToken = useIsCustomToken(fromToken);
   const isCustomTokenFromList = useIsCustomTokenFromList(fromToken);
 
+  const addUSDT0Explainer =
+    fromToken?.symbol === "USDT" && toToken?.symbol === "USD₮0";
+
   return (
     <div
       className={clsx(
@@ -56,10 +59,12 @@ export const TokenItem = ({
         <TokenIcon token={fromToken} className="h-8 w-8" />
         <div className="flex flex-col">
           <div className="flex items-center gap-1">
-            <span className="text-sm font-heading">{fromToken?.name}</span>
+            <span className="text-sm font-heading">
+              {fromToken?.name} {addUSDT0Explainer && "(USD₮0)"}
+            </span>
           </div>
           <span className="text-xs  text-muted-foreground">
-            {fromToken?.symbol}
+            {fromToken?.symbol} {addUSDT0Explainer && "(USD₮0)"}
           </span>
         </div>
       </div>
