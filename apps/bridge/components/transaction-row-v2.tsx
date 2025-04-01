@@ -17,7 +17,10 @@ import { useTxDuration } from "@/hooks/activity/use-tx-duration";
 import { useTxFromTo } from "@/hooks/activity/use-tx-from-to";
 import { useTxProvider } from "@/hooks/activity/use-tx-provider";
 import { useTxTimestamp } from "@/hooks/activity/use-tx-timestamp";
-import { useTxToken } from "@/hooks/activity/use-tx-token";
+import {
+  useTxMultichainToken,
+  useTxToken,
+} from "@/hooks/activity/use-tx-token";
 import { useProviderName } from "@/hooks/providers/use-provider-name";
 import { useModal } from "@/hooks/use-modal";
 import { usePendingTransactions } from "@/state/pending-txs";
@@ -341,6 +344,7 @@ const useProgressBars = (
 
 export const TransactionRowV2 = ({ tx }: { tx: Transaction }) => {
   const token = useTxToken(tx);
+  const multichainToken = useTxMultichainToken(tx);
 
   const chains = useTxFromTo(tx);
   const modal = useModal("TransactionDetails");
@@ -353,7 +357,11 @@ export const TransactionRowV2 = ({ tx }: { tx: Transaction }) => {
   const bars = useProgressBars(tx);
 
   const provider = useTxProvider(tx);
-  const providerName = useProviderName(provider, token);
+  const providerName = useProviderName(
+    provider,
+    multichainToken?.[chains?.from.id ?? 0] ?? null,
+    multichainToken?.[chains?.to.id ?? 0] ?? null
+  );
 
   return (
     <div

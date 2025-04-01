@@ -61,7 +61,7 @@ const Content = () => {
   const amount = useTxAmount(tx, token);
   const outputAmount = useTxAmountOutput(tx, token);
   const provider = useTxProvider(tx);
-  const providerName = useProviderName(provider, null); // set null so we show LayerZero explorer
+  const providerName = useProviderName(provider, null, null); // set null so we show LayerZero explorer
   const chains = useTxFromTo(tx);
 
   const recipient = useTxRecipient(tx);
@@ -119,7 +119,13 @@ const Content = () => {
                 )}
                 {provider !== "OptimismForcedWithdrawal" && (
                   <span className="text-xs text-muted-foreground leading-none">
-                    Via <RouteProviderName provider={provider} token={token} />
+                    Via{" "}
+                    <RouteProviderName
+                      provider={provider}
+                      token={multichainToken || null}
+                      fromChainId={chains?.from.id || 0}
+                      toChainId={chains?.to.id || 0}
+                    />
                   </span>
                 )}
               </div>

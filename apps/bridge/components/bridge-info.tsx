@@ -121,14 +121,16 @@ export const BridgeInfo = ({
             <div className="flex gap-1.5 items-center justify-between ">
               <RouteProviderName
                 provider={provider}
-                token={token?.[from?.id ?? 0] ?? null}
+                token={token}
+                fromChainId={from?.id ?? 0}
+                toChainId={to?.id ?? 0}
               />
               <RouteProviderIcon
                 provider={provider}
                 fromChainId={from?.id ?? 0}
                 toChainId={to?.id ?? 0}
                 className="h-4 w-4 rounded-xs"
-                token={token?.[from?.id ?? 0] ?? null}
+                token={token}
               />
             </div>
           </div>

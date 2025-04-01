@@ -496,7 +496,7 @@ export const ConfirmationModalStartTab = () => {
   const submittedLineItems = useProgressRows(lastSubmittedTx) || [];
   const providerExplorerLink = useTxProviderExplorerLink(lastSubmittedTx);
   // omit token here because we want to show LayerZero explorer rather than Stargate explorer
-  const providerName = useProviderName(route.data?.id ?? null, null);
+  const providerName = useProviderName(route.data?.id ?? null, null, null);
 
   const preSubmissionProgressRows = usePreSubmissionProgressRows();
 
@@ -525,7 +525,9 @@ export const ConfirmationModalStartTab = () => {
                 Via{" "}
                 <RouteProviderName
                   provider={route.data?.id ?? null}
-                  token={selectedToken}
+                  token={token}
+                  fromChainId={from?.id ?? 0}
+                  toChainId={to?.id ?? 0}
                 />
               </span>
             )}

@@ -29,6 +29,7 @@ import { useRecipient, useSender } from "@/hooks/recipient/use-recipient";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
 import {
   useDestinationToken,
+  useMultichainToken,
   useSelectedToken,
 } from "@/hooks/tokens/use-token";
 import { useFromChain, useToChain } from "@/hooks/use-chain";
@@ -47,6 +48,7 @@ export const ConfirmationModalReviewTab = ({
   const from = useFromChain();
   const to = useToChain();
   const selectedToken = useSelectedToken();
+  const multichainToken = useMultichainToken();
   const destinationToken = useDestinationToken();
   const rawAmount = useConfigState.useRawAmount();
   const feeBreakdownModal = useModal("FeeBreakdown");
@@ -158,14 +160,16 @@ export const ConfirmationModalReviewTab = ({
             <div className="flex gap-1.5 items-center justify-between ">
               <RouteProviderName
                 provider={route.data?.id ?? null}
-                token={selectedToken}
+                token={multichainToken}
+                fromChainId={from?.id ?? 0}
+                toChainId={to?.id ?? 0}
               />
               <RouteProviderIcon
                 provider={route.data?.id ?? null}
                 fromChainId={from?.id ?? 0}
                 toChainId={to?.id ?? 0}
                 className="h-4 w-4 rounded-2xs"
-                token={selectedToken}
+                token={multichainToken}
               />
             </div>
           </div>

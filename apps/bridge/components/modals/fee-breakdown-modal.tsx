@@ -6,7 +6,7 @@ import { useIsHyperlaneRoute } from "@/hooks/hyperlane/use-is-hyperlane-route";
 import { useIsLzRoute } from "@/hooks/lz/use-is-lz-route";
 import { useProviderName } from "@/hooks/providers/use-provider-name";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
-import { useSelectedToken } from "@/hooks/tokens";
+import { useDestinationToken, useSelectedToken } from "@/hooks/tokens";
 import { useModal } from "@/hooks/use-modal";
 
 import { IconSimpleFees, IconSpinner } from "../icons";
@@ -33,7 +33,12 @@ export const FeeBreakdownModal = () => {
   const isHyperlane = useIsHyperlaneRoute();
   const isLz = useIsLzRoute();
   const selectedToken = useSelectedToken();
-  const provider = useProviderName(route.data?.id ?? null, selectedToken);
+  const destinationToken = useDestinationToken();
+  const provider = useProviderName(
+    route.data?.id ?? null,
+    selectedToken,
+    destinationToken
+  );
 
   return (
     <Dialog open={modal.isOpen} onOpenChange={modal.close}>

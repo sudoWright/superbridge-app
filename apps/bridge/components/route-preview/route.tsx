@@ -11,6 +11,7 @@ import { useFeesForRoute } from "@/hooks/fees/use-fees";
 import { useNetworkFeeForGasLimit } from "@/hooks/gas/use-network-fee";
 import {
   useDestinationToken,
+  useMultichainToken,
   useSelectedToken,
 } from "@/hooks/tokens/use-token";
 import { useToChain } from "@/hooks/use-chain";
@@ -44,6 +45,7 @@ export const Route = ({
   const { t } = useTranslation();
   const selectedToken = useSelectedToken();
   const token = useDestinationToken();
+  const multichainToken = useMultichainToken();
   const to = useToChain();
   const feeBreakdownModal = useModal("FeeBreakdown");
   const gasInfoModal = useModal("GasInfo");
@@ -93,10 +95,15 @@ export const Route = ({
                 fromChainId={selectedToken?.chainId ?? 0}
                 toChainId={token?.chainId ?? 0}
                 className="rounded-full bg-muted"
-                token={selectedToken}
+                token={multichainToken}
               />
               <span>
-                <RouteProviderName provider={provider} token={selectedToken} />
+                <RouteProviderName
+                  provider={provider}
+                  fromChainId={selectedToken?.chainId ?? 0}
+                  toChainId={token?.chainId ?? 0}
+                  token={multichainToken}
+                />
               </span>
             </div>
 
@@ -110,10 +117,15 @@ export const Route = ({
                 fromChainId={selectedToken?.chainId ?? 0}
                 toChainId={token?.chainId ?? 0}
                 className="rounded-full bg-muted"
-                token={selectedToken}
+                token={multichainToken}
               />
               <span>
-                <RouteProviderName provider={provider} token={selectedToken} />
+                <RouteProviderName
+                  provider={provider}
+                  fromChainId={selectedToken?.chainId ?? 0}
+                  toChainId={token?.chainId ?? 0}
+                  token={multichainToken}
+                />
               </span>
             </div>
           </div>

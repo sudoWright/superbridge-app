@@ -14,8 +14,13 @@ const symbols = [
 ];
 
 export const isStargateToken = (
-  t: BridgeableTokenDto,
+  from: BridgeableTokenDto,
+  to: BridgeableTokenDto,
   provider: RouteProvider
 ) => {
-  return provider === RouteProvider.Lz && symbols.includes(t.symbol);
+  return (
+    provider === RouteProvider.Lz &&
+    symbols.includes(from.symbol) &&
+    symbols.includes(to.symbol)
+  );
 };
