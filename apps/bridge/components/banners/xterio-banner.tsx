@@ -6,7 +6,7 @@ import { Button } from "../ui/button";
 export const XterioBanner = () => {
   const deployment = useDeployment();
 
-  if (deployment?.name !== "xterio-mainnet") {
+  if (true /* deployment?.name !== "xterio-mainnet" */) {
     return null;
   }
 
