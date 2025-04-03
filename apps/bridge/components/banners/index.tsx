@@ -11,6 +11,7 @@ import { PowerloomBanner } from "./powerloom-banner";
 import { ScheduledDeletion } from "./scheduled-deletion";
 import { TelosBanner } from "./telos-banner";
 import { UsdtApprovalBanner } from "./usdt-approval-banner";
+import { XterioBanner } from "./xterio-banner";
 
 export const Banners = () => {
   const deletedAt = useDeletedAt();
@@ -28,6 +29,7 @@ export const Banners = () => {
       <CustomWarpRoutesBanner />
       <PowerloomBanner />
       <CeloBanner />
+      <XterioBanner />
     </>
   );
 };
