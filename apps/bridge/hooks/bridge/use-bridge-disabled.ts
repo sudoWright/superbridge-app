@@ -17,7 +17,7 @@ export const useBridgeDisabled = () => {
   }
 
   /* xterio */
-  if (to?.id === 112358 || from?.id === 112358) return true;
+  if (to?.id === 112358 || from?.id === 112358) return false;
 
   return isSoonchain;
 };
