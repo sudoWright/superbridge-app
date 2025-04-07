@@ -6,7 +6,7 @@ import { Button } from "../ui/button";
 export const XterioBanner = () => {
   const deployment = useDeployment();
 
-  if (true /* deployment?.name !== "xterio-mainnet" */) {
+  if (deployment?.name !== "xterio-mainnet") {
     return null;
   }
 
@@ -14,7 +14,8 @@ export const XterioBanner = () => {
     <Alert>
       <AlertTitle>Xterio BNB is shutting down</AlertTitle>
       <AlertDescription>
-        <p>Please use centralized exchanges to withdraw.</p>
+        <p>Please use the following links to withdraw.</p>
+
         <div className="flex gap-1 mt-2.5">
           <Button asChild size={"xs"}>
             <a href="https://www.bybit.com" target="_blank">
@@ -25,6 +26,15 @@ export const XterioBanner = () => {
           <Button asChild size={"xs"}>
             <a href="https://www.bitget.com" target="_blank">
               Bitget
+            </a>
+          </Button>
+
+          <Button asChild size={"xs"}>
+            <a
+              href="https://cbridge.celer.network/112358/56/BNB"
+              target="_blank"
+            >
+              cBridge
             </a>
           </Button>
         </div>
