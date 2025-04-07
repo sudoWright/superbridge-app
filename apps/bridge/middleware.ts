@@ -64,6 +64,11 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
+  if (req.nextUrl.pathname.startsWith("/development")) {
+    // forward to development paths
+    return NextResponse.next();
+  }
+
   const rewrittenUrl = req.nextUrl.clone();
   rewrittenUrl.pathname = `/_sites/${req.nextUrl.hostname}`;
 
