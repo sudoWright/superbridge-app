@@ -30,6 +30,10 @@ export function middleware(req: NextRequest) {
     return new NextResponse(null, { status: 200 });
   }
 
+  if (req.nextUrl.pathname.startsWith("/get")) {
+    return NextResponse.next();
+  }
+
   const country = req.geo?.country;
   const region = req.geo?.region;
 
