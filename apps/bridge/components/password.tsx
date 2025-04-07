@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { BridgeConfigDto } from "@/codegen/model";
 import {
@@ -24,13 +24,23 @@ export const PasswordProtected = ({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
 
-  const onSubmit = async () => {
+  useEffect(() => {
+    const previouslySetPassword = localStorage.getItem("password");
+    if (previouslySetPassword) {
+      setPassword(previouslySetPassword);
+      setTimeout(() => {
+        onSubmit(previouslySetPassword);
+      }, 200);
+    }
+  }, []);
+
+  const onSubmit = async (pw: string) => {
     setSubmitting(true);
     setError(false);
     try {
       const config = await bridgeControllerGetBridgeConfigByDomainV4({
         host,
-        password,
+        password: pw,
       });
       if (config.status >= 400) {
         throw new Error("Invalid password");
@@ -38,6 +48,9 @@ export const PasswordProtected = ({
       if (isPasswordRequiredDto(config.data)) {
         throw new Error("Invalid password");
       }
+
+      localStorage.setItem("password", pw);
+
       setConfig(config.data);
     } catch {
       setError(true);
@@ -74,7 +87,7 @@ export const PasswordProtected = ({
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              onSubmit();
+              onSubmit(password);
             }}
             className="flex flex-col w-full items-center gap-3"
           >
@@ -96,7 +109,7 @@ export const PasswordProtected = ({
             <Button
               onClick={(e) => {
                 e.preventDefault();
-                onSubmit();
+                onSubmit(password);
               }}
               disabled={submitting || !password}
               className="w-full h-12"

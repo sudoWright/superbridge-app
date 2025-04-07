@@ -11,15 +11,12 @@ import { SUPERBRIDGE_ID } from "@/constants/ids";
 import { useInjectedStore } from "@/state/injected";
 import { MultiChainToken } from "@/types/token";
 
-import { useIsSuperbridge } from "../apps/use-is-superbridge";
-
 const S3_ENABLED_TOKENS = [SUPERBRIDGE_ID];
 
 export function useBackendTokens() {
   const router = useRouter();
   const id = useInjectedStore((s) => s.id);
   const tokensId = useInjectedStore((s) => s.tokensId);
-  const isSuperbridge = useIsSuperbridge();
 
   const response = useQuery({
     queryKey: ["tokens"],
