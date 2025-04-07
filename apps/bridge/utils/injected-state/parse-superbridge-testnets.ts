@@ -7,7 +7,6 @@ export const parseSuperbridgeTestnets = (
   {
     dto,
     host,
-    url,
   }: {
     dto: BridgeConfigDto | null;
     host: string;

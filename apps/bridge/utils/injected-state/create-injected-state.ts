@@ -34,8 +34,8 @@ export const createInjectedState = (props: {
         ? { banner: dto?.banner, highlightedTokens: dto?.highlightedTokens }
         : null,
     superbridgeTestnets,
-    fromChainId,
-    toChainId,
+    fromChainId: dto.initialFromChainId,
+    toChainId: dto.initialToChainId,
     app,
     chains: dto?.chains ?? [],
     host,
@@ -45,5 +45,6 @@ export const createInjectedState = (props: {
     defaultRoute: dto.defaultRoute,
     supportsOnRamp: dto.supportsOnRamp,
     tos: dto.tos,
+    tokensId: dto.tokensId,
   };
 };

@@ -10,26 +10,23 @@ import { useActiveTokens } from "../tokens/use-active-tokens";
 import { useFromChain, useToChain } from "../use-chain";
 
 /**
- * // legacy & new
- * ?recipient - handled here
- * ?amount - handled here
+ * Broken down
  *
- * // legacy
- * /usdc - handled here
- * /base/usdc - handled here (network handled in use-initiate-injected-store)
- * ?direction - handled handled in use-initiate-injected-store
+ * recipient here
+ * amount here
+ * fromChainId injected
+ * toChainId injected
+ * widget injected
+ * tokenAddress here
  *
- * // new
- * ?fromChainId - handled handled in use-initiate-injected-store
- * ?toChainId - handled handled in use-initiate-injected-store
- * ?tokenAddress - handled here
+ * /base injected
+ * /usdc here
+ * /base/usdc here
  */
 export const useInitialiseQueryParams = () => {
   const router = useRouter();
 
   const setToken = useConfigState.useSetToken();
-  const setRawAmount = useConfigState.useSetRawAmount();
-  const setRecipientAddress = useConfigState.useSetRecipientAddress();
   const deployment = useDeployment();
   const from = useFromChain();
   const to = useToChain();
@@ -38,16 +35,6 @@ export const useInitialiseQueryParams = () => {
   useEffect(() => {
     if (!tokens.data?.length || !from || !to) {
       return;
-    }
-
-    const amount = router.query.amount as string | undefined;
-    if (amount && parseFloat(amount)) {
-      setRawAmount(amount);
-    }
-
-    const recipient = router.query.recipient as string | undefined;
-    if (recipient) {
-      setRecipientAddress(recipient);
     }
 
     const [deploymentTokenUndefined, tokenUndefined]: (string | undefined)[] =
@@ -115,5 +102,5 @@ export const useInitialiseQueryParams = () => {
         setToken(token);
       }
     }
-  }, [router.asPath, deployment, tokens]);
+  }, [router.asPath, router.query, deployment, tokens]);
 };

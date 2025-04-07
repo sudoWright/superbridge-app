@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
+import { MiddlewareConfig, NextRequest, NextResponse } from "next/server";
 
-export const config = {
-  matcher: "/((?!_next|img|locales|favicon|fonts|blocked).*)",
+export const config: MiddlewareConfig = {
+  matcher: "/((?!_next|img|locales|favicon.ico|fonts|blocked|api).*)",
 };
 
 const BLOCKED_COUNTRIES = [
@@ -26,6 +26,10 @@ const BLOCKED_REGIONS = [
 ];
 
 export function middleware(req: NextRequest) {
+  if (req.method === "HEAD") {
+    return new NextResponse(null, { status: 200 });
+  }
+
   const country = req.geo?.country;
   const region = req.geo?.region;
 
@@ -41,9 +45,27 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/blocked", req.url));
   }
 
-  if (req.method === "HEAD") {
-    return new NextResponse(null, { status: 200 });
+  const host = req.headers.get("host")?.split(":")[0];
+  if (!host) {
+    return NextResponse.redirect(new URL("/blocked", req.url));
   }
 
-  return NextResponse.next();
+  const hasCustomHyperlaneWarpRoutes = req.nextUrl.searchParams.has(
+    "hyperlaneWarpRoutes"
+  );
+  const widget = req.nextUrl.searchParams.has("widget");
+  if (!!hasCustomHyperlaneWarpRoutes || !!widget) {
+    // SSR fallback
+    return NextResponse.next();
+  }
+
+  if (req.nextUrl.pathname.startsWith("/api")) {
+    // forward to API handlers
+    return NextResponse.next();
+  }
+
+  const rewrittenUrl = req.nextUrl.clone();
+  rewrittenUrl.pathname = `/_sites/${req.nextUrl.hostname}`;
+
+  return NextResponse.rewrite(rewrittenUrl);
 }

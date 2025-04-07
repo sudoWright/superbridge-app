@@ -15,6 +15,7 @@ import {
   SuperbridgeConfigDto,
 } from "@/codegen/model";
 import { AppConfig } from "@/types/app-config";
+import { isSuperbridgeMainnet } from "@/utils/is-superbridge";
 
 export type InjectedState = {
   id: string;
@@ -45,6 +46,7 @@ export type InjectedState = {
   defaultRoute: DefaultRouteDto | null;
   supportsOnRamp: boolean;
   tos: BridgeConfigDtoTos;
+  tokensId: string | null;
 };
 
 export type InjectedActions = {
@@ -56,8 +58,44 @@ export type InjectedActions = {
 export type InjectedStore = InjectedState & InjectedActions;
 
 export const createInjectedStore = (initState: InjectedState) => {
+  const s = { ...initState };
+
+  if (typeof window !== "undefined") {
+    const params = new URLSearchParams(window.location.search);
+
+    const [deploymentTokenUndefined]: (string | undefined)[] =
+      window.location.pathname.split(/[?\/]/).filter(Boolean);
+    const deployment = s.deployments.find(
+      (d) => d.name === deploymentTokenUndefined
+    );
+    if (deployment) {
+      if (params.get("direction") === "withdraw") {
+        s.fromChainId = deployment.l2ChainId;
+        s.toChainId = deployment.l1ChainId;
+      } else {
+        s.fromChainId = deployment.l1ChainId;
+        s.toChainId = deployment.l2ChainId;
+      }
+
+      if (isSuperbridgeMainnet(s.id) && deployment.type === "testnet") {
+        s.superbridgeTestnets = true;
+      }
+    }
+
+    const fromChainId = params.get("fromChainId");
+    const toChainId = params.get("toChainId");
+    if (fromChainId && toChainId) {
+      const from = s.chains.find((c) => c.id === parseInt(fromChainId));
+      const to = s.chains.find((c) => c.id === parseInt(toChainId));
+      if (from && to) {
+        s.fromChainId = from.id;
+        s.toChainId = to.id;
+      }
+    }
+  }
+
   return createStore<InjectedStore>()((set) => ({
-    ...initState,
+    ...s,
 
     setSuperbridgeTestnets: (superbridgeTestnets) =>
       set({ superbridgeTestnets }),

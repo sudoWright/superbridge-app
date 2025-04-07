@@ -1,0 +1,2 @@
+export const SUPERBRIDGE_ID = "59cab143-941a-4f7f-a335-06423d003735";
+export const SUPERBRIDGE_TESTNET_ID = "ec0195d1-8b25-427e-ad0c-b70646b3d28f";

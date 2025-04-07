@@ -37,16 +37,12 @@ export const CustomWarpRoutesModal = () => {
         const result = await saveWarpRouteFile.mutateAsync({ data: { file } });
         setCustomRoutesId(result.data.id);
 
-        router.push(
-          "/",
-          {
-            pathname: "/",
-            query: {
-              hyperlaneWarpRoutes: result.data.id,
-            },
+        router.push("/", {
+          pathname: "/",
+          query: {
+            hyperlaneWarpRoutes: result.data.id,
           },
-          { shallow: true }
-        );
+        });
         modal.close();
       } catch (e: any) {
         setError(e.response?.data?.message ?? e.message);

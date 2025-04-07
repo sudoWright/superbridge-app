@@ -80,6 +80,7 @@ export default function ChainsPage() {
         supportsOnRamp: false,
         defaultRoute: null,
         tos: null,
+        tokensId: "",
       }}
     >
       <Providers>

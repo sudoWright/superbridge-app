@@ -4,16 +4,16 @@ import {
   isSuperbridgeTestnet,
 } from "@/utils/is-superbridge";
 
-import { useHost } from "../use-metadata";
+import { useId } from "../use-metadata";
 
 export const useIsSuperbridge = () => {
-  return isSuperbridge(useHost());
+  return isSuperbridge(useId());
 };
 
 export const useIsSuperbridgeMainnet = () => {
-  return isSuperbridgeMainnet(useHost());
+  return isSuperbridgeMainnet(useId());
 };
 
 export const useIsSuperbridgeTestnet = () => {
-  return isSuperbridgeTestnet(useHost());
+  return isSuperbridgeTestnet(useId());
 };

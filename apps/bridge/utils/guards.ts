@@ -8,6 +8,7 @@ import {
   ArbitrumForcedWithdrawalDto,
   ArbitrumTransactionType,
   ArbitrumWithdrawalDto,
+  BridgeConfigDto,
   BridgeWithdrawalDto,
   CcipBridgeDto,
   CcipTransactionType,
@@ -25,6 +26,7 @@ import {
   LzTransactionType,
   OpInteropBridgeDto,
   OptimismTransactionType,
+  PasswordRequiredDto,
   PausedRouteErrorDto,
   PortalDepositDto,
   RouteQuoteDto,
@@ -255,6 +257,12 @@ export const isRouteTransactionStep = (
     RouteStepType.Finalize,
   ];
   return options.includes(a.type);
+};
+
+export const isPasswordRequiredDto = (
+  x: InjectedState | BridgeConfigDto | PasswordRequiredDto
+): x is PasswordRequiredDto => {
+  return (x as PasswordRequiredDto).passwordRequired === true;
 };
 
 export const isInjectedState = (x: InjectedState | {}): x is InjectedState => {

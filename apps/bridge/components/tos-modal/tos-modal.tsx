@@ -5,7 +5,7 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 
@@ -28,13 +28,20 @@ import { DocumentIcon, QuestionMark } from "./icons";
 
 export const TosModal = () => {
   const { t } = useTranslation();
-  const dismiss = useSettingsState.useDismissTos();
-  const hasViewedTos = useSettingsState.useHasViewedTos();
+  const dismissTos_storage = useSettingsState.useDismissTos();
+  const hasViewedTos_storage = useSettingsState.useHasViewedTos();
   const legalModal = useModal("Legal");
   const metadata = useMetadata();
   const isSuperbridge = useIsSuperbridge();
   const isPepe = useIsPepe();
   const widget = useIsWidget();
+
+  const [visible, setVisible] = useState(false);
+
+  const dismiss = () => {
+    dismissTos_storage();
+    setVisible(false);
+  };
 
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -53,6 +60,18 @@ export const TosModal = () => {
       setActiveIndex((a) => a + 1);
     }
   };
+
+  useEffect(() => {
+    if (hasViewedTos_storage) return;
+
+    const timeout = setTimeout(() => {
+      setVisible(true);
+    }, 1000);
+
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [hasViewedTos_storage]);
 
   const ScrollArrow = () => (
     <div className="absolute inset-0 -top-12 grow flex justify-center">
@@ -206,7 +225,7 @@ export const TosModal = () => {
     });
   }
 
-  const open = widget ? false : !hasViewedTos;
+  const open = widget ? false : visible;
 
   return (
     <Dialog open={open} onOpenChange={() => {}}>

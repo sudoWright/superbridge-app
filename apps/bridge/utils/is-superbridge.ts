@@ -1,14 +1,8 @@
-import {
-  SUPERBRIDGE_HOST,
-  SUPERBRIDGE_TESTNET_HOST,
-  V3_SUPERBRIDGE_HOST,
-} from "@/constants/hosts";
+import { SUPERBRIDGE_ID, SUPERBRIDGE_TESTNET_ID } from "@/constants/ids";
 
-const mainnets = [SUPERBRIDGE_HOST, V3_SUPERBRIDGE_HOST];
-const testnets = [SUPERBRIDGE_TESTNET_HOST];
-const all = [...testnets, ...mainnets];
+export const isSuperbridge = (id: string) =>
+  [SUPERBRIDGE_ID, SUPERBRIDGE_TESTNET_ID].includes(id);
 
-export const isSuperbridge = (host: string) => all.includes(host);
-
-export const isSuperbridgeMainnet = (host: string) => mainnets.includes(host);
-export const isSuperbridgeTestnet = (host: string) => testnets.includes(host);
+export const isSuperbridgeMainnet = (id: string) => SUPERBRIDGE_ID === id;
+export const isSuperbridgeTestnet = (id: string) =>
+  SUPERBRIDGE_TESTNET_ID === id;
