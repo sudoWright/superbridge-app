@@ -12,8 +12,8 @@ const upgradeTimes: { [name: string]: Date | undefined } = {
   optimism: new Date("2025/04/02"),
   ink: new Date("2025/04/02"),
   soneium: new Date("2025/04/02"),
-  base: new Date("2025/04/07"),
   unichain: new Date("2025/04/08"),
+  base: new Date("2025/04/09"),
 };
 
 const ONE_DAY = 1000 * 60 * 60 * 24;
