@@ -249,6 +249,7 @@ export const chainIcons: { [chainId: number]: string | undefined } = {
   [507150715]: "/img/networks/507150715.svg",
   [5373]: "/img/networks/5373.svg",
   [5371]: "/img/networks/5371.svg",
+  [8217]: "/img/networks/8217.svg",
   // [swell.id]: "/img/networks/xxx.svg",
   // [nodgames.id]: "/img/networks/xxx.svg",
   // [derive.id]: "/img/networks/xxx.svg",

@@ -1169,6 +1169,14 @@ const settlusTheme = {
   },
 };
 
+const kaiaTheme = {
+  icon: "/img/kaia/icon.svg",
+  card: {
+    className: "bg-[#040404]",
+    title: "text-white",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1351,4 +1359,5 @@ export const cardThemes: {
   [507150715]: sonicSvmTheme,
   [5371]: settlusTheme,
   [5373]: settlusTheme,
+  [8217]: kaiaTheme,
 };
