@@ -17,11 +17,11 @@ export const useRecipient = () => {
 
   if (recipientAddress) {
     if (isValidAddress(to, recipientAddress)) return recipientAddress;
-    return null;
+    return undefined;
   }
 
   if (to?.solana) return svmAddress;
-  if (isContractAccount) return null;
+  if (isContractAccount) return undefined;
   return evmAddress;
 };
 
