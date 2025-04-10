@@ -1,7 +1,8 @@
 import { MiddlewareConfig, NextRequest, NextResponse } from "next/server";
 
 export const config: MiddlewareConfig = {
-  matcher: "/((?!_next/|img|locales|favicon.ico|fonts|blocked|api).*)",
+  matcher:
+    "/((?!_next/|img|locales|favicon.ico|fonts|blocked|api|manifest.json).*)",
 };
 
 const BLOCKED_COUNTRIES = [
