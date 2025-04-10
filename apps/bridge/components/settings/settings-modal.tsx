@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { flagSymbolMap } from "@/constants/currency-symbol-map";
+import { currencySymbolMap } from "@/constants/currency-symbol-map";
 import { useIsHyperlanePlayground } from "@/hooks/apps/use-is-hyperlane";
 import {
   useIsSuperbridge,
@@ -151,11 +151,13 @@ export const SettingsModal = () => {
                   <SelectValue placeholder={currency} />
                 </SelectTrigger>
                 <SelectContent position={isWidget ? "item-aligned" : "popper"}>
-                  {Object.keys(fiat.data?.data ?? {}).map((symbol) => (
-                    <SelectItem key={symbol} value={symbol}>
-                      {flagSymbolMap[symbol]} {symbol}
-                    </SelectItem>
-                  ))}
+                  {Object.keys(fiat.data?.data ?? {})
+                    .filter((symbol) => currencySymbolMap[symbol])
+                    .map((symbol) => (
+                      <SelectItem key={symbol} value={symbol}>
+                        {currencySymbolMap[symbol].flag} {symbol}
+                      </SelectItem>
+                    ))}
                 </SelectContent>
               </Select>
             </div>

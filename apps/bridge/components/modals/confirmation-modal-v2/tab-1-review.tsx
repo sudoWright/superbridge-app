@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 
 import { useAddressMeta } from "@/components/bridge-info";
@@ -23,7 +22,10 @@ import {
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useIsAcrossRoute } from "@/hooks/across/use-is-across-route";
-import { useFeesForRoute } from "@/hooks/fees/use-fees";
+import {
+  useDeduplicatedFeeTokens,
+  useFeesForRoute,
+} from "@/hooks/fees/use-fees";
 import { useNetworkFee } from "@/hooks/gas/use-network-fee";
 import { useRecipient, useSender } from "@/hooks/recipient/use-recipient";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
@@ -64,6 +66,8 @@ export const ConfirmationModalReviewTab = ({
   const route = useSelectedBridgeRoute();
   const fees = useFeesForRoute(route);
   const isAcross = useIsAcrossRoute();
+
+  const feeTokens = useDeduplicatedFeeTokens(fees.data);
 
   const receive = useReceiveAmount();
 
@@ -192,7 +196,7 @@ export const ConfirmationModalReviewTab = ({
           </div>
 
           {/* Gas Row */}
-          <div className="flex items-start gap-4 py-3 px-3.5 justify-between">
+          {/* <div className="flex items-start gap-4 py-3 px-3.5 justify-between">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
                 <IconSimpleGas className="w-4 h-auto fill-foreground" />
@@ -219,7 +223,7 @@ export const ConfirmationModalReviewTab = ({
                 </div>
               )}
             </div>
-          </div>
+          </div> */}
 
           {/* Fees Row */}
           <div className="flex items-start gap-4 py-3 px-3.5 justify-between">
@@ -229,44 +233,28 @@ export const ConfirmationModalReviewTab = ({
                 <span>{t("confirmationModal.fees")}</span>
               </div>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-2 items-end justify-between">
               {fees.isLoading ? (
                 <Skeleton className="h-3 w-[60px]" />
+              ) : feeTokens.length === 0 ? (
+                <>
+                  <span className="text-xs leading-none">0 fees</span>
+                </>
               ) : (
-                <div
-                  className={clsx(
-                    "flex gap-1 items-center",
-                    fees.data?.totals.token !== 0 && "cursor-pointer"
-                  )}
-                  onClick={() =>
-                    fees.data?.totals.token !== 0
-                      ? feeBreakdownModal.open()
-                      : null
-                  }
-                >
-                  {fees.data?.totals.token === 0 ? (
-                    <span className="text-xs leading-none">0 fees</span>
-                  ) : (
-                    <>
-                      {fees.data?.totals.fiatFormatted && (
-                        <span className="text-xs leading-none text-muted-foreground">
-                          {fees.data?.totals.fiatFormatted}{" "}
-                        </span>
-                      )}
-                      <span className="text-xs leading-none text-foreground">
-                        {fees.data?.totals.tokenFormatted}{" "}
+                <>
+                  {feeTokens.map(({ token, tokenTotal, fiatTotal }) => (
+                    <div
+                      key={`${token.symbol}-fee`}
+                      className="flex items-center gap-1.5 cursor-pointer"
+                      onClick={() => feeBreakdownModal.open()}
+                    >
+                      <span className="text-xs leading-none text-muted-foreground">
+                        {tokenTotal.formatted}
                       </span>
-                      <IconHelp
-                        className={clsx(
-                          fees.data?.totals.token === 0
-                            ? "fill-primary-foreground"
-                            : "fill-muted-foreground",
-                          "h-4 w-auto"
-                        )}
-                      />
-                    </>
-                  )}
-                </div>
+                      <TokenIcon token={token} className="h-4 w-4" />
+                    </div>
+                  ))}
+                </>
               )}
             </div>
           </div>

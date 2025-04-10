@@ -10,15 +10,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
-import { currencySymbolMap } from "@/constants/currency-symbol-map";
 import { useCancelBridge } from "@/hooks/bridge/use-cancel-bridge";
 import { useEstimateTotalNetworkFees } from "@/hooks/gas/use-total-network-fees";
-import { useNativeToken } from "@/hooks/tokens/use-native-token";
 import { useSelectedToken } from "@/hooks/tokens/use-token";
+import { useFormatFiat } from "@/hooks/use-fiat-amount";
 import { useTokenPrice } from "@/hooks/use-prices";
 import { useConfigState } from "@/state/config";
-import { useSettingsState } from "@/state/settings";
-import { formatDecimals } from "@/utils/format-decimals";
 
 export const ExpensiveGasModal = ({ onNext }: { onNext: () => void }) => {
   const onCancel = useCancelBridge();
@@ -29,18 +26,15 @@ export const ExpensiveGasModal = ({ onNext }: { onNext: () => void }) => {
   const totalGasCosts = useEstimateTotalNetworkFees();
 
   const usdPrice = useTokenPrice(token);
-  const nativeToken = useNativeToken();
 
   const rawAmount = parseFloat(useConfigState.useRawAmount()) || 0;
-  const currency = useSettingsState.useCurrency();
+  const formatFiat = useFormatFiat();
 
   const tokenFiatAmount = usdPrice
-    ? `${currencySymbolMap[currency]}${formatDecimals(rawAmount * usdPrice)}`
+    ? formatFiat(rawAmount * usdPrice)
     : undefined;
 
-  const fees = `${currencySymbolMap[currency]}${totalGasCosts.data?.toLocaleString(
-    "en"
-  )} `;
+  const fees = formatFiat(totalGasCosts.data ?? 0);
 
   return (
     <div>

@@ -1,16 +1,15 @@
 import { formatUnits } from "viem";
 
-import { currencySymbolMap } from "@/constants/currency-symbol-map";
-import { useSettingsState } from "@/state/settings";
 import { formatDecimals } from "@/utils/format-decimals";
 
+import { useFormatFiat } from "./use-fiat-amount";
 import { PartialToken, useTokenPrice } from "./use-prices";
 
 export const useGetFormattedAmount = (
   token: (PartialToken & { symbol: string }) | null | undefined
 ) => {
-  const currency = useSettingsState.useCurrency();
   const usdPrice = useTokenPrice(token);
+  const formatFiat = useFormatFiat();
 
   return (raw: string) => {
     const amount = parseFloat(
@@ -18,10 +17,7 @@ export const useGetFormattedAmount = (
     );
 
     const fiat = usdPrice ? amount * usdPrice : null;
-    const fiatFormatted = fiat
-      ? `${currencySymbolMap[currency]}${fiat.toLocaleString("en")}`
-      : null;
-
+    const fiatFormatted = fiat ? formatFiat(fiat) : null;
     const tokenFormatted = `${formatDecimals(amount)} ${token?.symbol}`;
 
     return {

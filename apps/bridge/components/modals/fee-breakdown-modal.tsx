@@ -100,7 +100,7 @@ export const FeeBreakdownModal = () => {
               </div>
             ) : (
               <>
-                {fees.data!.fees.map((f) => {
+                {fees.data.map((f) => {
                   return (
                     <div
                       key={f.name}

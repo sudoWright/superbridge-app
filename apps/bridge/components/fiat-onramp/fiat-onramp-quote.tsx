@@ -54,7 +54,7 @@ export const FiatOnrampQuote = ({ id, result }: OnrampQuoteResponseDto) => {
 
           {!!price && (
             <span className="text-xs leading-none text-muted-foreground">
-              {currencySymbolMap[currency]}
+              {currencySymbolMap[currency].symbol}
               {formatDecimals(parseFloat(result.tokenAmount) * price)}
             </span>
           )}
@@ -74,7 +74,7 @@ export const FiatOnrampQuote = ({ id, result }: OnrampQuoteResponseDto) => {
           />
 
           <span className="text-xs leading-none text-muted-foreground group-hover:text-foreground">
-            {currencySymbolMap[currency]}
+            {currencySymbolMap[currency].symbol}
             {formatDecimals(
               result.fees.reduce(
                 (accum, f) => accum + parseFloat(f.fiat?.amount || "0"),

@@ -1,32 +1,170 @@
 import { isPresent } from "ts-is-present";
-import { Address, formatUnits, isAddressEqual, zeroAddress } from "viem";
+import { Address, formatUnits, zeroAddress } from "viem";
 
-import { RouteResultDto } from "@/codegen/model";
-import { chainIcons } from "@/config/chain-icon-overrides";
-import { currencySymbolMap } from "@/constants/currency-symbol-map";
+import { BridgeableTokenDto, ChainDto, RouteResultDto } from "@/codegen/model";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
 import { useGetTokenPrice } from "@/hooks/use-prices";
 import { useSettingsState } from "@/state/settings";
 import { formatDecimals } from "@/utils/format-decimals";
 import { isRouteQuote } from "@/utils/guards";
+import { isAddressEqual } from "@/utils/is-address-equal";
 
-import { useDestinationToken, useSelectedToken } from "../tokens/use-token";
+import { useSelectedToken } from "../tokens/use-token";
 import { useFromChain } from "../use-chain";
+import { useFormatFiat } from "../use-fiat-amount";
 
 export const useFees = () => {
   const route = useSelectedBridgeRoute();
   return useFeesForRoute(route);
 };
 
+type PartialToken = Pick<
+  BridgeableTokenDto,
+  "name" | "address" | "chainId" | "decimals" | "symbol" | "logoURI"
+>;
+
+type Fee = {
+  name: string;
+  token: {
+    token: PartialToken;
+    formatted: string;
+    amount: number;
+  };
+  fiat: {
+    formatted: string;
+    amount: number;
+  } | null;
+};
+
+export const useTotalFiatValue = (fees: Fee[]) => {
+  const currency = useSettingsState.useCurrency();
+  const formatFiat = useFormatFiat();
+
+  if (fees.length === 0) return null;
+
+  const feeAccumulator = (acc: number | null, f: (typeof fees)[number]) => {
+    if (typeof acc === "number") {
+      if (f.fiat) return f.fiat.amount + acc;
+      else return null;
+    }
+    return null;
+  };
+  const total = fees.reduce(feeAccumulator, 0);
+  if (total === null) {
+    return null;
+  }
+
+  const formatted = formatFiat(total);
+
+  return {
+    total,
+    formatted,
+    tokens: fees.map((f) => f.token),
+  };
+};
+
+export const useTotalTokenValue = (
+  fees: Fee[],
+  chain: ChainDto | undefined | null
+) => {
+  if (fees.length === 0 || !chain) return null;
+
+  const feeAccumulator = (acc: number | null, f: (typeof fees)[number]) => {
+    if (typeof acc === "number") {
+      if (
+        isAddressEqual(
+          chain,
+          f.token.token.address,
+          chain,
+          fees[0].token.token.address
+        )
+      )
+        return f.token.amount + acc;
+      else return null;
+    }
+    return null;
+  };
+
+  const total = fees.reduce(feeAccumulator, 0);
+  if (total === null) {
+    return null;
+  }
+
+  const formatted = `${formatDecimals(total)} ${fees[0].token.token.symbol}`;
+
+  return { total, formatted, tokens: fees.map((f) => f.token) };
+};
+
+export const useDeduplicatedFeeTokens = (
+  fees: Fee[]
+): {
+  token: PartialToken;
+  tokenTotal: { amount: number; formatted: string };
+  fiatTotal: { amount: number; formatted: string } | null;
+}[] => {
+  const currency = useSettingsState.useCurrency();
+  const formatFiat = useFormatFiat();
+
+  const map = new Map<
+    string,
+    { token: PartialToken; tokenAmount: number; fiatAmount: number | null }
+  >();
+
+  for (const f of fees) {
+    let value = map.get(f.token.token.symbol);
+
+    if (!value) {
+      value = {
+        token: f.token.token,
+        tokenAmount: f.token.amount,
+        fiatAmount: f.fiat?.amount ?? null,
+      };
+    }
+
+    value.tokenAmount += f.token.amount;
+    if (value.fiatAmount !== null && f.fiat?.amount) {
+      value.fiatAmount += f.fiat.amount;
+    }
+
+    map.set(f.token.token.symbol, value);
+  }
+
+  return Array.from(map.values()).map(({ token, fiatAmount, tokenAmount }) => {
+    const formattedTokenAmount = `${formatDecimals(tokenAmount)} ${token.symbol}`;
+
+    return {
+      token,
+
+      tokenTotal: {
+        amount: tokenAmount,
+        formatted: formattedTokenAmount,
+      },
+
+      fiatTotal:
+        fiatAmount !== null
+          ? {
+              amount: fiatAmount,
+              formatted: formatFiat(fiatAmount),
+            }
+          : null,
+    };
+  });
+};
+
+/**
+ *
+ */
 export const useFeesForRoute = (route: {
   isLoading: boolean;
   data: RouteResultDto | null;
-}) => {
+}): {
+  isLoading: boolean;
+  data: Fee[];
+} => {
   const fromToken = useSelectedToken();
-  const toToken = useDestinationToken();
-  const currency = useSettingsState.useCurrency();
   const getTokenPrice = useGetTokenPrice();
   const chain = useFromChain();
+  const formatFiat = useFormatFiat();
 
   const fees = isRouteQuote(route.data?.result)
     ? route.data.result.fees
@@ -35,14 +173,21 @@ export const useFeesForRoute = (route: {
             return null;
           }
           const feeToken = isAddressEqual(
+            chain,
             x.tokenAddress as Address,
+            chain,
             zeroAddress
           )
             ? {
                 ...chain.nativeCurrency,
-                logoURI: chainIcons[chain?.id ?? 0] ?? "",
+                logoURI: "",
+                address: zeroAddress,
+                chainId: chain.id,
               }
             : fromToken;
+          if (!feeToken) {
+            return null;
+          }
 
           const amount = parseFloat(
             formatUnits(BigInt(x.amount), feeToken?.decimals ?? 18)
@@ -50,9 +195,7 @@ export const useFeesForRoute = (route: {
 
           const price = getTokenPrice(feeToken);
           const fiat = price ? amount * price : null;
-          const fiatFormatted = fiat
-            ? `${currencySymbolMap[currency]}${fiat.toLocaleString("en")}`
-            : null;
+          const fiatFormatted = fiat ? formatFiat(fiat) : null;
 
           const tokenFormatted = `${formatDecimals(
             amount
@@ -61,7 +204,9 @@ export const useFeesForRoute = (route: {
           return {
             name: x.name,
             fiat:
-              fiat !== null ? { formatted: fiatFormatted, amount: fiat } : null,
+              fiat !== null && fiatFormatted !== null
+                ? { formatted: fiatFormatted, amount: fiat }
+                : null,
             token: {
               formatted: tokenFormatted,
               amount,
@@ -72,35 +217,8 @@ export const useFeesForRoute = (route: {
         .filter(isPresent)
     : [];
 
-  const feeAccumulator = (acc: number | null, f: (typeof fees)[number]) => {
-    if (typeof acc === "number") {
-      if (f.fiat) return f.fiat.amount + acc;
-      else return null;
-    }
-    return null;
-  };
-  const totalFiat = fees.reduce(feeAccumulator, 0);
-
-  const totalFiatFormatted =
-    totalFiat !== null
-      ? `${currencySymbolMap[currency]}${totalFiat.toLocaleString("en")}`
-      : null;
-
-  const totalToken = fees.reduce((acc, f) => f.token.amount + acc, 0);
-  const totalTokenFormatted = `${formatDecimals(totalToken)} ${
-    fees[0]?.token.token?.symbol
-  }`;
-
   return {
     isLoading: route.isLoading,
-    data: {
-      fees,
-      totals: {
-        fiat: totalFiat,
-        fiatFormatted: totalFiatFormatted,
-        token: totalToken,
-        tokenFormatted: totalTokenFormatted,
-      },
-    },
+    data: fees,
   };
 };

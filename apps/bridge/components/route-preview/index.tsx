@@ -67,18 +67,16 @@ export const RoutePreview = () => {
             transition={{ duration: 0.2, ease: "easeInOut" }}
             className={`flex flex-col gap-2 relative`}
           >
-            <div className="p-4 border rounded-xl">
-              <Route
-                provider={route.data!.id}
-                quote={route.data!.result}
-                allowDetailClicks
-                onRoutesClick={
-                  validRoutesCount > 1
-                    ? () => routeSelectorModal.open()
-                    : undefined
-                }
-              />
-            </div>
+            <Route
+              provider={route.data!.id}
+              quote={route.data!.result}
+              allowDetailClicks
+              onRoutesClick={
+                validRoutesCount > 1
+                  ? () => routeSelectorModal.open()
+                  : undefined
+              }
+            />
           </motion.div>
         )}
     </AnimatePresence>

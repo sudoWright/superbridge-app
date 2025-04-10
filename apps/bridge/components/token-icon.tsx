@@ -1,13 +1,18 @@
 import clsx from "clsx";
 import { useEffect, useState } from "react";
+import { zeroAddress } from "viem";
 
-import { BridgeableTokenDto, ChainNativeCurrencyDto } from "@/codegen/model";
+import { BridgeableTokenDto } from "@/codegen/model";
+import { chainIcons } from "@/config/chain-icon-overrides";
 
 export const TokenIcon = ({
   token,
   className,
 }: {
-  token: Pick<BridgeableTokenDto, "logoURI" | "symbol"> | null | undefined;
+  token:
+    | Pick<BridgeableTokenDto, "logoURI" | "symbol" | "address" | "chainId">
+    | null
+    | undefined;
   className?: string;
 }) => {
   const [error, setError] = useState(false);
@@ -15,6 +20,10 @@ export const TokenIcon = ({
   useEffect(() => {
     setError(false);
   }, [token?.logoURI]);
+
+  if (token?.address === zeroAddress) {
+    return <NativeTokenIcon token={token} className={className} />;
+  }
 
   if (error || !token?.logoURI) {
     return (
@@ -48,7 +57,10 @@ export const NativeTokenIcon = ({
   token,
   className,
 }: {
-  token: (ChainNativeCurrencyDto & { logoURI?: string }) | null | undefined;
+  token:
+    | Pick<BridgeableTokenDto, "logoURI" | "symbol" | "address" | "chainId">
+    | null
+    | undefined;
   className?: string;
 }) => {
   const [error, setError] = useState(false);
@@ -57,7 +69,10 @@ export const NativeTokenIcon = ({
     setError(false);
   }, [token?.logoURI]);
 
-  const src = token?.logoURI ?? nativeTokenIconMap[token?.symbol ?? ""];
+  const src =
+    token?.logoURI ||
+    nativeTokenIconMap[token?.symbol ?? ""] ||
+    chainIcons[token?.chainId ?? 0];
 
   if (error || !src) {
     return (

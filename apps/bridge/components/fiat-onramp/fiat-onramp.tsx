@@ -188,7 +188,7 @@ export const FiatOnramp = () => {
             <div className="flex items-center">
               {fiatInput ? (
                 <span className="text-4xl leading-none placeholder:text-muted-foreground text-foreground">
-                  {currencySymbolMap[fiatCurrency]}
+                  {currencySymbolMap[fiatCurrency].symbol}
                 </span>
               ) : null}
               <input
@@ -251,7 +251,7 @@ export const FiatOnramp = () => {
                     </>
                   ) : (
                     <>
-                      {currencySymbolMap[fiatCurrency]}
+                      {currencySymbolMap[fiatCurrency].symbol}
                       {!!parsedAmount
                         ? formatDecimals(parsedAmount * price)
                         : 0}

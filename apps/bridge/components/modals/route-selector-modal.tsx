@@ -35,7 +35,7 @@ export const RouteSelectorModal = () => {
               <div
                 key={route.id}
                 onClick={() => onSelect(route.id)}
-                className="p-4 border border-muted rounded-xl hover:scale-[1.015] transition-all cursor-pointer"
+                className="hover:scale-[1.015] transition-all cursor-pointer"
               >
                 <Route
                   key={route.id}

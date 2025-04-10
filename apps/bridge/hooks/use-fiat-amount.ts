@@ -23,3 +23,19 @@ export const useFiatAmount = () => {
     fiatAmount,
   };
 };
+
+export const useFormatFiat = () => {
+  const currency = useSettingsState.useCurrency();
+
+  return (fiat: number) => {
+    const currencyData = currencySymbolMap[currency];
+
+    if (fiat > 0 && fiat < 0.01 && currencyData.subunit) {
+      return `${currencyData.symbol}${fiat.toLocaleString("en", { maximumFractionDigits: 4 })}`;
+    }
+
+    const formatted = `${currencyData.symbol}${fiat.toLocaleString("en", { maximumFractionDigits: 2 })}`;
+
+    return formatted;
+  };
+};

@@ -63,13 +63,22 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  if (req.nextUrl.pathname.startsWith("/api")) {
-    // forward to API handlers
-    return NextResponse.next();
-  }
+  const fallback = [
+    "/api",
+    "/development",
+    "/client-terms",
+    "/client-privacy",
+    "/privacy",
+    "/terms",
+    "/help",
+    "/support",
+    "/register",
+    "/docs",
+    "/blog",
+  ];
 
-  if (req.nextUrl.pathname.startsWith("/development")) {
-    // forward to development paths
+  if (fallback.find((path) => req.nextUrl.pathname.startsWith(path))) {
+    // forward to API handlers
     return NextResponse.next();
   }
 
