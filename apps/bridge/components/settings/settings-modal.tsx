@@ -14,7 +14,7 @@ import { currencySymbolMap } from "@/constants/currency-symbol-map";
 import { useIsHyperlanePlayground } from "@/hooks/apps/use-is-hyperlane";
 import {
   useIsSuperbridge,
-  useIsSuperbridgeMainnet,
+  useIsSuperbridgeTestnet,
 } from "@/hooks/apps/use-is-superbridge";
 import { useDeployments } from "@/hooks/deployments/use-deployments";
 import { useHasSlippageSetting } from "@/hooks/use-has-slippage-setting";
@@ -38,7 +38,7 @@ import { TokenLists } from "./token-lists";
 export const SettingsModal = () => {
   const { t, i18n } = useTranslation();
   const isSuperbridge = useIsSuperbridge();
-  const isSuperbridgeMainnet = useIsSuperbridgeMainnet();
+  const isSuperbridgeTestnet = useIsSuperbridgeTestnet();
   const isHyperlanePlayground = useIsHyperlanePlayground();
   const trackEvent = useTrackEvent();
   const isWidget = useIsWidget();
@@ -293,7 +293,7 @@ export const SettingsModal = () => {
               </Select>
             </div>
 
-            {isSuperbridgeMainnet && (
+            {isSuperbridge && (
               <div className="flex items-center justify-between p-4">
                 <div className="flex gap-2 items-center">
                   <svg
@@ -332,7 +332,7 @@ export const SettingsModal = () => {
               </div>
             )}
 
-            {isSuperbridge && <TokenLists />}
+            {(isSuperbridge || isSuperbridgeTestnet) && <TokenLists />}
             {isHyperlanePlayground && <CustomWarpRoutes />}
 
             {darkModeEnabled && (

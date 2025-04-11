@@ -16,7 +16,7 @@ import {
   SuperbridgeConfigDto,
 } from "@/codegen/model";
 import { AppConfig } from "@/types/app-config";
-import { isSuperbridgeMainnet } from "@/utils/is-superbridge";
+import { isSuperbridge } from "@/utils/is-superbridge";
 
 export type InjectedState = {
   id: string;
@@ -79,7 +79,7 @@ export const createInjectedStore = (initState: InjectedState) => {
         s.toChainId = deployment.l2ChainId;
       }
 
-      if (isSuperbridgeMainnet(s.id) && deployment.type === "testnet") {
+      if (isSuperbridge(s.id) && deployment.type === "testnet") {
         s.superbridgeTestnets = true;
       }
     }

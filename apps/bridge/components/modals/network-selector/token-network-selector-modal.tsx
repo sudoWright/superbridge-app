@@ -1,6 +1,6 @@
 import { ChainDto } from "@/codegen/model";
 import {
-  useIsSuperbridgeMainnet,
+  useIsSuperbridge,
   useIsSuperbridgeTestnet,
 } from "@/hooks/apps/use-is-superbridge";
 import { useSortedChains } from "@/hooks/network-selector/sort";
@@ -14,12 +14,12 @@ import { useInjectedStore } from "@/state/injected";
 import { NetworkSelector } from "./network-selector";
 
 const useComingSoonChains = () => {
-  const isSuperbridgeMainnet = useIsSuperbridgeMainnet();
+  const isSuperbridge = useIsSuperbridge();
   const isSuperbridgeTestnet = useIsSuperbridgeTestnet();
 
   const testnets = useInjectedStore((s) => s.superbridgeTestnets);
 
-  if (isSuperbridgeMainnet) {
+  if (isSuperbridge) {
     return testnets ? [] : [];
   }
 
