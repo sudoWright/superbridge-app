@@ -8,6 +8,7 @@ import {
   isEcoBridge,
   isHyperlaneBridge,
   isLzBridge,
+  isRelayBridge,
 } from "@/utils/guards";
 
 import { useTxAmount } from "./use-tx-amount";
@@ -41,7 +42,7 @@ export function useTxAmountOutput(
     };
   }
 
-  if (isLzBridge(tx) || isEcoBridge(tx)) {
+  if (isLzBridge(tx) || isEcoBridge(tx) || isRelayBridge(tx)) {
     const formatted = formatDecimals(
       parseFloat(
         formatUnits(BigInt(tx.receiveAmount), fromToken?.decimals ?? 18)

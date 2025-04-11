@@ -25,7 +25,6 @@ import {
   IconGithub,
   IconMenu,
   IconX,
-  SBLogo,
   SBLogoSmall,
   StickerSB,
 } from "../icons";
@@ -54,6 +53,14 @@ export function HeaderLinks() {
     {
       url: "https://hyperlane.superbridge.app",
       label: "Hyperlane",
+    },
+    {
+      url: "https://relay.superbridge.app",
+      label: "Relay",
+    },
+    {
+      url: "https://across.superbridge.app",
+      label: "Relay",
     },
   ];
 

@@ -21,5 +21,6 @@ export interface GetActivityV5Dto {
   id?: string;
   lz?: GetLzActivityDto;
   opInteropDomains?: string[];
+  relayChainIds?: number[];
   svmAddress?: string;
 }

@@ -12,6 +12,7 @@ import {
   HyperlaneMailboxDto,
   LzDomainDto,
   OpInteropDomainDto,
+  RelayDomainDto,
   SuperbridgeConfigDto,
 } from "@/codegen/model";
 import { AppConfig } from "@/types/app-config";
@@ -32,6 +33,7 @@ export type InjectedState = {
   hyperlaneMailboxes: HyperlaneMailboxDto[];
   opInteropDomains: OpInteropDomainDto[];
   ecoDomains: EcoDomainDto[];
+  relayDomains: RelayDomainDto[];
   fromChainId: number;
   toChainId: number;
   chains: ChainDto[];

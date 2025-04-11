@@ -8,6 +8,7 @@ import {
   HyperlaneTransactionType,
   LzTransactionType,
   OptimismTransactionType,
+  RelayTransactionType,
   RouteProvider,
 } from "@/codegen/model";
 import { chainIcons } from "@/config/chain-icon-overrides";
@@ -30,6 +31,7 @@ const icons = {
   [RouteProvider.Lz]: "/img/lz/icon.png",
   [RouteProvider.Ccip]: "/img/lz/icon.png",
   [RouteProvider.Eco]: "/img/eco/icon.jpg",
+  [RouteProvider.Relay]: "/img/providers/relay.svg",
 };
 
 export const routeProviderToTransactionType = {
@@ -49,6 +51,7 @@ export const routeProviderToTransactionType = {
   [RouteProvider.Lz]: LzTransactionType["lz-bridge"],
   [RouteProvider.Ccip]: CctpTransactionType["cctp-bridge"],
   [RouteProvider.Eco]: EcoTransactionType["eco-bridge"],
+  [RouteProvider.Relay]: RelayTransactionType["relay-bridge"],
 };
 
 export const RouteProviderName = ({

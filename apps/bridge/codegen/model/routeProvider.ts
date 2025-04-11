@@ -23,4 +23,5 @@ export const RouteProvider = {
   Lz: 'Lz',
   Ccip: 'Ccip',
   Eco: 'Eco',
+  Relay: 'Relay',
 } as const;

@@ -29,6 +29,7 @@ export const createInjectedState = (props: {
     opInteropDomains: dto?.opInteropDomains ?? [],
     ecoDomains: dto?.ecoDomains ?? [],
     lzDomains: dto?.lzDomains ?? [],
+    relayDomains: dto?.relayDomains ?? [],
     superbridgeConfig:
       dto?.highlightedTokens && dto?.banner
         ? { banner: dto?.banner, highlightedTokens: dto?.highlightedTokens }

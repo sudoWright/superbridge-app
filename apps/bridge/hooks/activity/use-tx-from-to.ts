@@ -9,6 +9,7 @@ import {
   isHyperlaneBridge,
   isLzBridge,
   isOpInteropBridge,
+  isRelayBridge,
   isWithdrawal,
 } from "@/utils/guards";
 
@@ -71,7 +72,8 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
     (isOpInteropBridge(tx) ||
       isEcoBridge(tx) ||
       isAcrossBridge(tx) ||
-      isCctpBridge(tx))
+      isCctpBridge(tx) ||
+      isRelayBridge(tx))
   ) {
     fromChainId = tx.fromChainId;
     toChainId = tx.toChainId;

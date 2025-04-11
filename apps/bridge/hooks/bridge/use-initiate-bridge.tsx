@@ -1,6 +1,6 @@
 import { useConnection } from "@solana/wallet-adapter-react";
 import { waitForTransactionReceipt } from "@wagmi/core";
-import { Hex, zeroAddress } from "viem";
+import { Hex, withRetry, zeroAddress } from "viem";
 import { useConfig } from "wagmi";
 
 import { RouteProvider } from "@/codegen/model";
@@ -90,6 +90,7 @@ export const useInitiateBridge = () => {
       !bridge.valid ||
       !recipient ||
       statusCheck ||
+      !from ||
       !isRouteQuote(route.data?.result)
     ) {
       return;
@@ -162,6 +163,37 @@ export const useInitiateBridge = () => {
         { from: from!, to: to! }
       );
       if (pending) addPendingTransaction(pending);
+
+      if (route.data!.id === RouteProvider.Relay) {
+        withRetry(
+          () =>
+            fetch(
+              from.testnet
+                ? "https://api.testnets.relay.link/transactions/index"
+                : "https://api.relay.link/transactions/index",
+              {
+                method: "POST",
+                headers: {
+                  "content-type": "application/json",
+                },
+                body: JSON.stringify({
+                  chainId: from.id.toString(),
+                  txHash: hash,
+                }),
+              }
+            ),
+          {
+            retryCount: 3,
+            delay: 500,
+          }
+        ).catch(() => {
+          toast({
+            title: "Unable to notify Relay API",
+            description:
+              "This transaction might not show in your activity history. Please reach out to Superbridge support for more information",
+          });
+        });
+      }
 
       if (typeof response == "object") {
         try {

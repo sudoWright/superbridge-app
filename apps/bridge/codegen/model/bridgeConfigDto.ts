@@ -19,6 +19,7 @@ import type { LinkDto } from './linkDto';
 import type { LzDomainDto } from './lzDomainDto';
 import type { PaidDeploymentMetadataDto } from './paidDeploymentMetadataDto';
 import type { OpInteropDomainDto } from './opInteropDomainDto';
+import type { RelayDomainDto } from './relayDomainDto';
 import type { BridgeConfigDtoTheme } from './bridgeConfigDtoTheme';
 import type { BridgeConfigDtoTos } from './bridgeConfigDtoTos';
 
@@ -46,6 +47,7 @@ export interface BridgeConfigDto {
   metadata: PaidDeploymentMetadataDto;
   name: string;
   opInteropDomains: OpInteropDomainDto[];
+  relayDomains: RelayDomainDto[];
   supportsOnRamp: boolean;
   /** @nullable */
   theme: BridgeConfigDtoTheme;

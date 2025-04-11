@@ -14,6 +14,7 @@ import { useEcoProgressRows } from "./eco";
 import { useHyperlaneProgressRows } from "./hyperlane";
 import { useLzProgressRows } from "./lz";
 import { useOpInteropProgressRows } from "./op-interop";
+import { useRelayProgressRows } from "./relay";
 
 export const useProgressRows = (tx: Transaction | null) => {
   const deployment = useTxDeployment(tx);
@@ -36,6 +37,7 @@ export const useProgressRows = (tx: Transaction | null) => {
   const ccipProgressRows = useCcipProgressRows(tx);
   const opInteropProgressRows = useOpInteropProgressRows(tx);
   const ecoProgressRows = useEcoProgressRows(tx);
+  const relayProgressRows = useRelayProgressRows(tx);
 
   return (
     arbitrumDeposit ||
@@ -49,6 +51,7 @@ export const useProgressRows = (tx: Transaction | null) => {
     lzProgressRows ||
     ccipProgressRows ||
     opInteropProgressRows ||
-    ecoProgressRows
+    ecoProgressRows ||
+    relayProgressRows
   );
 };

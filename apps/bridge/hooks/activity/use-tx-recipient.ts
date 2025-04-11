@@ -11,6 +11,7 @@ import {
   isHyperlaneBridge,
   isLzBridge,
   isOpInteropBridge,
+  isRelayBridge,
 } from "@/utils/guards";
 
 import { useTxFromTo } from "./use-tx-from-to";
@@ -33,7 +34,12 @@ export const getTxRecipient = (
     return parseEncodedAddress(tx.to, toChain);
   }
 
-  if (isCcipBridge(tx) || isOpInteropBridge(tx) || isEcoBridge(tx))
+  if (
+    isCcipBridge(tx) ||
+    isOpInteropBridge(tx) ||
+    isEcoBridge(tx) ||
+    isRelayBridge(tx)
+  )
     return tx.to;
   if (isCctpBridge(tx)) return tx.recipient;
   if (isForcedWithdrawal(tx)) return tx.deposit.metadata.to;

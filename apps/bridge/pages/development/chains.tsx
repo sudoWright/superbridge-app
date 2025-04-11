@@ -54,6 +54,7 @@ export default function ChainsPage() {
         hyperlaneMailboxes: [],
         opInteropDomains: [],
         ecoDomains: [],
+        relayDomains: [],
         app: {
           head: {
             description: "",

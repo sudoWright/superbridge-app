@@ -14,6 +14,7 @@ const names = {
   [RouteProvider.Lz]: "LayerZero",
   [RouteProvider.Ccip]: "CCIP",
   [RouteProvider.Eco]: "Eco",
+  [RouteProvider.Relay]: "Relay",
 };
 
 export const useProviderName = (

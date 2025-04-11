@@ -12,6 +12,7 @@ import { useEcoDomains } from "./eco/use-eco-domains";
 import { useHyperlaneActivityRequest } from "./hyperlane/use-hyperlane-activity-request";
 import { useLzActivityRequest } from "./lz/use-lz-activity-request";
 import { useOptimismInteropDomains } from "./optimism/use-optimism-interop-domains";
+import { useRelayDomains } from "./relay/use-relay-domains";
 import { useId } from "./use-metadata";
 import { useEvmAddress } from "./wallets/use-evm-address";
 import { useSvmAddress } from "./wallets/use-svm-address";
@@ -28,6 +29,7 @@ export const useTransactions = () => {
   const ccipDomains = useCcipDomains();
   const opInteropDomains = useOptimismInteropDomains();
   const ecoDomains = useEcoDomains();
+  const relayDomains = useRelayDomains();
 
   const {
     data,
@@ -46,6 +48,7 @@ export const useTransactions = () => {
       acrossDomains.map((x) => x.id),
       cctpDomains.map((x) => x.id),
       ccipDomains.map((x) => x.id),
+      relayDomains.map((x) => x.id),
       hyperlane.mailboxIds,
       hyperlane.routers,
       lz.domainIds,
@@ -74,6 +77,7 @@ export const useTransactions = () => {
         deploymentIds: deployments.map((d) => d.id),
         opInteropDomains: opInteropDomains.map((x) => x.id),
         ecoDomains: ecoDomains.map((x) => x.id),
+        relayChainIds: relayDomains.map((x) => x.chainId),
         hyperlane,
         lz,
         cursor: pageParam || null,

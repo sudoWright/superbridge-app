@@ -15,6 +15,7 @@ import {
   LzDomainDto,
   OpInteropBridgeDto,
   PortalDepositDto,
+  RelayBridgeDto,
   RouteProvider,
 } from "@/codegen/model";
 import { MessageStatus } from "@/constants";
@@ -234,6 +235,30 @@ export const buildPendingTx = (
       to: sender,
       duration: 10_000,
       token: fromToken.address,
+      receive: undefined,
+    };
+    return b;
+  }
+
+  if (provider === RouteProvider.Relay) {
+    const b: RelayBridgeDto = {
+      id: Math.random().toString(),
+      // @ts-expect-error
+      send: {
+        transactionHash: hash,
+      },
+      createdAt: new Date().toString(),
+      updatedAt: new Date().toString(),
+      fromChainId: from.id,
+      toChainId: to.id,
+      type: "relay-bridge",
+      amount: weiAmount.toString(),
+      receiveAmount: receiveAmount.toString(),
+      from: recipient,
+      to: sender,
+      duration: 10_000,
+      token: fromToken.address,
+      receiveToken: toToken.address,
       receive: undefined,
     };
     return b;

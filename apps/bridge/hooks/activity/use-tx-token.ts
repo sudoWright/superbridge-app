@@ -14,6 +14,7 @@ import {
   isHyperlaneBridge,
   isLzBridge,
   isOpInteropBridge,
+  isRelayBridge,
 } from "@/utils/guards";
 import { isAddressEqual } from "@/utils/is-address-equal";
 import { isBridgeable } from "@/utils/is-bridgeable";
@@ -73,7 +74,12 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
 
   const { from, to } = chains;
 
-  if (isCctpBridge(tx) || isCcipBridge(tx) || isEcoBridge(tx)) {
+  if (
+    isCctpBridge(tx) ||
+    isCcipBridge(tx) ||
+    isEcoBridge(tx) ||
+    isRelayBridge(tx)
+  ) {
     return getToken(
       tokens.data,
       {

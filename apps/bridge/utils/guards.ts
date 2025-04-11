@@ -29,6 +29,8 @@ import {
   PasswordRequiredDto,
   PausedRouteErrorDto,
   PortalDepositDto,
+  RelayBridgeDto,
+  RelayTransactionType,
   RouteQuoteDto,
   RouteStepForcedWithdrawalDto,
   RouteStepReceiveDto,
@@ -164,6 +166,12 @@ export const isEcoBridge = (
   tx: Pick<Transaction, "type">
 ): tx is EcoBridgeDto => {
   return tx.type === EcoTransactionType["eco-bridge"];
+};
+
+export const isRelayBridge = (
+  tx: Pick<Transaction, "type">
+): tx is RelayBridgeDto => {
+  return tx.type === RelayTransactionType["relay-bridge"];
 };
 
 export const isCcipBridge = (

@@ -12,6 +12,7 @@ import {
   LzBridgeV2Dto,
   OpInteropBridgeDto,
   PortalDepositDto,
+  RelayBridgeDto,
 } from "@/codegen/model";
 
 import { AcrossBridgeDto } from "./across";
@@ -35,6 +36,7 @@ type All =
   | HyperlaneBridgeDto
   | LzBridgeV2Dto
   | CcipBridgeDto
-  | EcoBridgeDto;
+  | EcoBridgeDto
+  | RelayBridgeDto;
 
 export type Transaction = All & { mock?: true };
