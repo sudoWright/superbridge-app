@@ -28,6 +28,7 @@ import { useDeployment } from "../deployments/use-deployment";
 import { useHyperlaneMailboxes } from "../hyperlane/use-hyperlane-mailboxes";
 import { useLzDomains } from "../lz/use-lz-domains";
 import { useRecipient, useSender } from "../recipient/use-recipient";
+import { useRelayDomains } from "../relay/use-relay-domains";
 import { useSelectedBridgeRoute } from "../routes/use-selected-bridge-route";
 import { useNativeToken } from "../tokens/use-native-token";
 import { useInitiatingChainId } from "../use-initiating-chain-id";
@@ -70,6 +71,7 @@ export const useInitiateBridge = () => {
   const balances = useTokenBalances();
   const receive = useReceiveAmount();
   const isSmartWallet = useIsSmartWallet();
+  const relayDomains = useRelayDomains();
 
   const gasToken = useNativeToken();
   const { connection } = useConnection();
@@ -164,35 +166,38 @@ export const useInitiateBridge = () => {
       );
       if (pending) addPendingTransaction(pending);
 
-      if (route.data!.id === RouteProvider.Relay) {
-        withRetry(
-          () =>
-            fetch(
-              from.testnet
-                ? "https://api.testnets.relay.link/transactions/index"
-                : "https://api.relay.link/transactions/index",
-              {
-                method: "POST",
-                headers: {
-                  "content-type": "application/json",
-                },
-                body: JSON.stringify({
-                  chainId: from.id.toString(),
-                  txHash: hash,
-                }),
-              }
-            ),
-          {
-            retryCount: 3,
-            delay: 500,
-          }
-        ).catch(() => {
-          toast({
-            title: "Unable to notify Relay API",
-            description:
-              "This transaction might not show in your activity history. Please reach out to Superbridge support for more information",
+      if (route.data.id === RouteProvider.Relay) {
+        const domain = relayDomains.find((d) => d.chainId === from.id);
+        if (domain) {
+          withRetry(
+            () =>
+              fetch(
+                from.testnet
+                  ? "https://api.testnets.relay.link/transactions/index"
+                  : "https://api.relay.link/transactions/index",
+                {
+                  method: "POST",
+                  headers: {
+                    "content-type": "application/json",
+                  },
+                  body: JSON.stringify({
+                    chainId: domain.relayChainId.toString(),
+                    txHash: hash,
+                  }),
+                }
+              ),
+            {
+              retryCount: 3,
+              delay: 500,
+            }
+          ).catch(() => {
+            toast({
+              title: "Unable to notify Relay API",
+              description:
+                "This transaction might not show in your activity history. Please reach out to Superbridge support for more information",
+            });
           });
-        });
+        }
       }
 
       if (typeof response == "object") {

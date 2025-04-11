@@ -9,4 +9,5 @@
 export interface RelayDomainDto {
   chainId: number;
   id: string;
+  relayChainId: number;
 }

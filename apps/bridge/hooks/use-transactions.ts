@@ -77,7 +77,7 @@ export const useTransactions = () => {
         deploymentIds: deployments.map((d) => d.id),
         opInteropDomains: opInteropDomains.map((x) => x.id),
         ecoDomains: ecoDomains.map((x) => x.id),
-        relayChainIds: relayDomains.map((x) => x.chainId),
+        relayChainIds: relayDomains.map((x) => x.relayChainId),
         hyperlane,
         lz,
         cursor: pageParam || null,
