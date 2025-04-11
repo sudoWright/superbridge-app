@@ -60,7 +60,7 @@ export function HeaderLinks() {
     },
     {
       url: "https://across.superbridge.app",
-      label: "Relay",
+      label: "Across",
     },
   ];
 
