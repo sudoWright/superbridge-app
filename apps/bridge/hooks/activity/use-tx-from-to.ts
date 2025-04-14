@@ -17,6 +17,7 @@ import { useCcipDomains } from "../ccip/use-ccip-domains";
 import { useDeployments } from "../deployments/use-deployments";
 import { useHyperlaneMailboxes } from "../hyperlane/use-hyperlane-mailboxes";
 import { useLzDomains } from "../lz/use-lz-domains";
+import { useRelayDomains } from "../relay/use-relay-domains";
 import { useChain } from "../use-chain";
 
 export const useTxFromTo = (tx: Transaction | undefined | null) => {
@@ -24,6 +25,7 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
   const hyperlaneMailboxes = useHyperlaneMailboxes();
   const lzDomains = useLzDomains();
   const ccipDomains = useCcipDomains();
+  const relayDomains = useRelayDomains();
 
   let fromChainId = 0;
   let toChainId = 0;
@@ -55,6 +57,13 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
       ccipDomains.find((x) => x.selector === tx.toSelector)?.chainId ?? 0;
   }
 
+  if (tx && isRelayBridge(tx)) {
+    fromChainId =
+      relayDomains.find((x) => x.relayChainId === tx.fromChainId)?.chainId ?? 0;
+    toChainId =
+      relayDomains.find((x) => x.relayChainId === tx.toChainId)?.chainId ?? 0;
+  }
+
   if (tx && isDeposit(tx)) {
     const deployment = deployments.find((d) => tx?.deploymentId === d.id);
     fromChainId = deployment?.l1ChainId ?? 0;
@@ -72,8 +81,7 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
     (isOpInteropBridge(tx) ||
       isEcoBridge(tx) ||
       isAcrossBridge(tx) ||
-      isCctpBridge(tx) ||
-      isRelayBridge(tx))
+      isCctpBridge(tx))
   ) {
     fromChainId = tx.fromChainId;
     toChainId = tx.toChainId;

@@ -2,11 +2,11 @@ import { useTranslation } from "react-i18next";
 
 import { useTxAmount } from "@/hooks/activity/use-tx-amount";
 import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
-import { useChain } from "@/hooks/use-chain";
 import { Transaction } from "@/types/transaction";
 
 import { isRelayBridge } from "../../utils/guards";
 import { useTxAmountOutput } from "../activity/use-tx-amount-output";
+import { useTxFromTo } from "../activity/use-tx-from-to";
 import { ActivityStep, buildWaitStep } from "./common";
 
 export const useRelayProgressRows = (
@@ -14,24 +14,23 @@ export const useRelayProgressRows = (
 ): ActivityStep[] | null => {
   const { t } = useTranslation();
 
-  const fromChain = useChain(tx && isRelayBridge(tx) ? tx.fromChainId : null);
-  const toChain = useChain(tx && isRelayBridge(tx) ? tx.toChainId : null);
+  const chains = useTxFromTo(tx);
   const token = useTxMultichainToken(tx);
-  const inputAmount = useTxAmount(tx, token?.[fromChain?.id ?? 0]);
-  const outputAmount = useTxAmountOutput(tx, token?.[toChain?.id ?? 0]);
+  const inputAmount = useTxAmount(tx, token?.[chains?.from?.id ?? 0]);
+  const outputAmount = useTxAmountOutput(tx, token?.[chains?.to?.id ?? 0]);
 
-  if (!tx || !isRelayBridge(tx) || !fromChain || !toChain) {
+  if (!tx || !isRelayBridge(tx) || !chains?.from || !chains?.to) {
     return null;
   }
 
   return [
     {
       label: t("confirmationModal.startBridgeOn", {
-        from: fromChain.name,
+        from: chains.from.name,
       }),
       hash: tx.send.timestamp ? tx.send.transactionHash : undefined,
       pendingHash: tx.send.timestamp ? undefined : tx.send.transactionHash,
-      chain: fromChain,
+      chain: chains.from,
       button: undefined,
       token,
       amount: inputAmount,
@@ -39,12 +38,12 @@ export const useRelayProgressRows = (
     buildWaitStep(tx.send.timestamp, tx.receive?.timestamp, tx.duration),
     {
       label: t("confirmationModal.getAmountOn", {
-        to: toChain.name,
+        to: chains.to.name,
         formatted: outputAmount?.text,
       }),
       hash: tx.receive?.transactionHash,
       pendingHash: undefined,
-      chain: toChain,
+      chain: chains.to,
       button: undefined,
       token,
       amount: outputAmount,

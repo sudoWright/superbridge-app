@@ -16,6 +16,7 @@ import {
   OpInteropBridgeDto,
   PortalDepositDto,
   RelayBridgeDto,
+  RelayDomainDto,
   RouteProvider,
 } from "@/codegen/model";
 import { MessageStatus } from "@/constants";
@@ -40,6 +41,7 @@ export const buildPendingTx = (
   hyperlaneMailboxes: HyperlaneMailboxDto[],
   ccipDomains: CcipDomainDto[],
   lzDomains: LzDomainDto[],
+  relayDomains: RelayDomainDto[],
   { from, to }: { from: ChainDto; to: ChainDto }
 ) => {
   if (!fromToken || !toToken) {
@@ -241,6 +243,11 @@ export const buildPendingTx = (
   }
 
   if (provider === RouteProvider.Relay) {
+    const fromDomain = relayDomains.find((x) => x.chainId === from.id);
+    const toDomain = relayDomains.find((x) => x.chainId === to.id);
+    if (!fromDomain || !toDomain) {
+      return null;
+    }
     const b: RelayBridgeDto = {
       id: Math.random().toString(),
       // @ts-expect-error
@@ -249,8 +256,8 @@ export const buildPendingTx = (
       },
       createdAt: new Date().toString(),
       updatedAt: new Date().toString(),
-      fromChainId: from.id,
-      toChainId: to.id,
+      fromChainId: fromDomain.relayChainId,
+      toChainId: toDomain.relayChainId,
       type: "relay-bridge",
       amount: weiAmount.toString(),
       receiveAmount: receiveAmount.toString(),

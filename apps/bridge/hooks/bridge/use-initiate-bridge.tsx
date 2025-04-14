@@ -162,6 +162,7 @@ export const useInitiateBridge = () => {
         hyperlaneMailboxes,
         ccipDomains,
         lzDomains,
+        relayDomains,
         { from: from!, to: to! }
       );
       if (pending) addPendingTransaction(pending);
