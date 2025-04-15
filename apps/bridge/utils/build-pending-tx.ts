@@ -303,7 +303,7 @@ export const buildPendingTx = (
     return null;
   }
 
-  const metadata = isEth(fromToken)
+  const metadata = isEth(toToken)
     ? {
         type: "eth-deposit",
         from: sender,
