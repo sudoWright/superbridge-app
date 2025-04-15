@@ -32,9 +32,29 @@ const getToken = (
     chain: ChainDto;
     tokenAddress: string;
   },
-  destChain?: ChainDto
+  destChain?: ChainDto,
+  destTokenAddress?: string
 ) => {
-  const full = tokens.find(
+  const fullTokenBridgeableMatch = tokens.find(
+    (t) =>
+      destChain &&
+      destTokenAddress &&
+      t[chain.id]?.address &&
+      t[destChain?.id]?.address &&
+      isAddressEqual(chain, t[chain.id]!.address, chain, tokenAddress) &&
+      isAddressEqual(
+        chain,
+        t[destChain.id]!.address,
+        chain,
+        destTokenAddress
+      ) &&
+      isBridgeable(t[chain.id]!, t[destChain.id]!)
+  );
+  if (fullTokenBridgeableMatch) {
+    return fullTokenBridgeableMatch;
+  }
+
+  const bridgeableMatch = tokens.find(
     (t) =>
       destChain &&
       t[chain.id]?.address &&
@@ -42,6 +62,9 @@ const getToken = (
       isAddressEqual(chain, t[chain.id]!.address, chain, tokenAddress) &&
       isBridgeable(t[chain.id]!, t[destChain.id]!)
   );
+  if (bridgeableMatch) {
+    return bridgeableMatch;
+  }
 
   const partial = tokens.find(
     (t) =>
@@ -49,7 +72,7 @@ const getToken = (
       isAddressEqual(chain, t[chain.id]!.address, chain, tokenAddress)
   );
 
-  return full || partial;
+  return partial;
 };
 
 const getNativeToken = (
@@ -164,16 +187,20 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
     })
     .with({ type: "token-deposit" }, (m) => {
       const dto = m as TokenDepositDto;
-      const tokenAddress = isDeposit(tx)
+      const fromTokenAddress = isDeposit(tx)
         ? dto.data.l1TokenAddress
         : dto.data.l2TokenAddress;
+      const toTokenAddress = isDeposit(tx)
+        ? dto.data.l2TokenAddress
+        : dto.data.l1TokenAddress;
       return getToken(
         tokens.data,
         {
           chain: from,
-          tokenAddress,
+          tokenAddress: fromTokenAddress,
         },
-        to
+        to,
+        toTokenAddress
       );
     })
     .otherwise(() => null);
