@@ -59,6 +59,10 @@ export function HeaderLinks() {
       label: "Relay",
     },
     {
+      url: "https://eco.superbridge.app",
+      label: "Eco",
+    },
+    {
       url: "https://across.superbridge.app",
       label: "Across",
     },
