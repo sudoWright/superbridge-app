@@ -15,6 +15,7 @@ import {
   isLzBridge,
   isOpInteropBridge,
   isRelayBridge,
+  isSignetDeposit,
 } from "@/utils/guards";
 import { isAddressEqual } from "@/utils/is-address-equal";
 import { isBridgeable } from "@/utils/is-bridgeable";
@@ -78,7 +79,8 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
     isCctpBridge(tx) ||
     isCcipBridge(tx) ||
     isEcoBridge(tx) ||
-    isRelayBridge(tx)
+    isRelayBridge(tx) ||
+    isSignetDeposit(tx)
   ) {
     return getToken(
       tokens.data,

@@ -10,6 +10,7 @@ import {
   OptimismTransactionType,
   RelayTransactionType,
   RouteProvider,
+  SignetTransactionType,
 } from "@/codegen/model";
 import { chainIcons } from "@/config/chain-icon-overrides";
 import { depositRoutes, nativeRoutes } from "@/constants/routes";
@@ -32,6 +33,7 @@ const icons = {
   [RouteProvider.Ccip]: "/img/lz/icon.png",
   [RouteProvider.Eco]: "/img/eco/icon.jpg",
   [RouteProvider.Relay]: "/img/providers/relay.svg",
+  [RouteProvider.Signet]: "/img/providers/signet.svg",
 };
 
 export const routeProviderToTransactionType = {
@@ -52,6 +54,7 @@ export const routeProviderToTransactionType = {
   [RouteProvider.Ccip]: CctpTransactionType["cctp-bridge"],
   [RouteProvider.Eco]: EcoTransactionType["eco-bridge"],
   [RouteProvider.Relay]: RelayTransactionType["relay-bridge"],
+  [RouteProvider.Signet]: SignetTransactionType["signet-deposit"],
 };
 
 export const RouteProviderName = ({

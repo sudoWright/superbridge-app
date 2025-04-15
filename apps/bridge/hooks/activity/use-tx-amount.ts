@@ -13,6 +13,7 @@ import {
   isLzBridge,
   isOpInteropBridge,
   isRelayBridge,
+  isSignetDeposit,
 } from "@/utils/guards";
 
 export function useTxAmount(
@@ -40,7 +41,8 @@ export function useTxAmount(
     isLzBridge(tx) ||
     isCcipBridge(tx) ||
     isEcoBridge(tx) ||
-    isRelayBridge(tx)
+    isRelayBridge(tx) ||
+    isSignetDeposit(tx)
   ) {
     amount = tx.amount;
     decimals = token?.decimals ?? 18;

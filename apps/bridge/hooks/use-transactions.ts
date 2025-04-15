@@ -13,6 +13,7 @@ import { useHyperlaneActivityRequest } from "./hyperlane/use-hyperlane-activity-
 import { useLzActivityRequest } from "./lz/use-lz-activity-request";
 import { useOptimismInteropDomains } from "./optimism/use-optimism-interop-domains";
 import { useRelayDomains } from "./relay/use-relay-domains";
+import { useSignetChildren, useSignetHosts } from "./signet/use-signet-hosts";
 import { useId } from "./use-metadata";
 import { useEvmAddress } from "./wallets/use-evm-address";
 import { useSvmAddress } from "./wallets/use-svm-address";
@@ -30,6 +31,8 @@ export const useTransactions = () => {
   const opInteropDomains = useOptimismInteropDomains();
   const ecoDomains = useEcoDomains();
   const relayDomains = useRelayDomains();
+  const signetHosts = useSignetHosts();
+  const signetChildren = useSignetChildren();
 
   const {
     data,
@@ -49,6 +52,8 @@ export const useTransactions = () => {
       cctpDomains.map((x) => x.id),
       ccipDomains.map((x) => x.id),
       relayDomains.map((x) => x.id),
+      signetHosts.map((x) => x.id),
+      signetChildren.map((x) => x.id),
       hyperlane.mailboxIds,
       hyperlane.routers,
       lz.domainIds,
@@ -78,6 +83,8 @@ export const useTransactions = () => {
         opInteropDomains: opInteropDomains.map((x) => x.id),
         ecoDomains: ecoDomains.map((x) => x.id),
         relayChainIds: relayDomains.map((x) => x.relayChainId),
+        signetHosts: signetHosts.map((x) => x.id),
+        signetChildren: signetChildren.map((x) => x.id),
         hyperlane,
         lz,
         cursor: pageParam || null,

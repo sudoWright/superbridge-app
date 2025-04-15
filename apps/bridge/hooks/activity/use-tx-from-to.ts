@@ -10,6 +10,7 @@ import {
   isLzBridge,
   isOpInteropBridge,
   isRelayBridge,
+  isSignetDeposit,
   isWithdrawal,
 } from "@/utils/guards";
 
@@ -19,6 +20,7 @@ import { useHyperlaneMailboxes } from "../hyperlane/use-hyperlane-mailboxes";
 import { useLzDomains } from "../lz/use-lz-domains";
 import { useRelayDomains } from "../relay/use-relay-domains";
 import { useChain } from "../use-chain";
+import { useChains } from "../use-chains";
 
 export const useTxFromTo = (tx: Transaction | undefined | null) => {
   const deployments = useDeployments();
@@ -81,7 +83,8 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
     (isOpInteropBridge(tx) ||
       isEcoBridge(tx) ||
       isAcrossBridge(tx) ||
-      isCctpBridge(tx))
+      isCctpBridge(tx) ||
+      isSignetDeposit(tx))
   ) {
     fromChainId = tx.fromChainId;
     toChainId = tx.toChainId;
@@ -89,7 +92,6 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
 
   const from = useChain(fromChainId);
   const to = useChain(toChainId);
-
   if (!from || !to) {
     return null;
   }

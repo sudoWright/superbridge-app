@@ -13,6 +13,7 @@ import {
   isOptimismForcedWithdrawal,
   isOptimismWithdrawal,
   isRelayBridge,
+  isSignetDeposit,
 } from "@/utils/guards";
 
 export const useTxProvider = (tx: Transaction | undefined | null) => {
@@ -30,5 +31,6 @@ export const useTxProvider = (tx: Transaction | undefined | null) => {
   if (isCcipBridge(tx)) return RouteProvider.Ccip;
   if (isEcoBridge(tx)) return RouteProvider.Eco;
   if (isRelayBridge(tx)) return RouteProvider.Relay;
+  if (isSignetDeposit(tx)) return RouteProvider.Signet;
   return RouteProvider.Hyperlane;
 };

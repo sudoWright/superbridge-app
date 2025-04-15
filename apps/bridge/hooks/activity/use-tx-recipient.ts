@@ -12,6 +12,7 @@ import {
   isLzBridge,
   isOpInteropBridge,
   isRelayBridge,
+  isSignetDeposit,
 } from "@/utils/guards";
 
 import { useTxFromTo } from "./use-tx-from-to";
@@ -38,7 +39,8 @@ export const getTxRecipient = (
     isCcipBridge(tx) ||
     isOpInteropBridge(tx) ||
     isEcoBridge(tx) ||
-    isRelayBridge(tx)
+    isRelayBridge(tx) ||
+    isSignetDeposit(tx)
   )
     return tx.to;
   if (isCctpBridge(tx)) return tx.recipient;

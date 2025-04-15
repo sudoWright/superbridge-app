@@ -52,7 +52,7 @@ export const useSvmGasBalance = (
       const result = await connection.getBalance(new PublicKey(address));
       return BigInt(result);
     },
-    enabled: !!address && chain?.solana,
+    enabled: !!address && !!chain?.solana,
   });
 };
 

@@ -55,6 +55,8 @@ export default function ChainsPage() {
         opInteropDomains: [],
         ecoDomains: [],
         relayDomains: [],
+        signetChildren: [],
+        signetHosts: [],
         app: {
           head: {
             description: "",

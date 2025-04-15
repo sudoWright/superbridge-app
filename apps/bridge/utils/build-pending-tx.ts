@@ -18,6 +18,7 @@ import {
   RelayBridgeDto,
   RelayDomainDto,
   RouteProvider,
+  SignetDepositDto,
 } from "@/codegen/model";
 import { MessageStatus } from "@/constants";
 import { ArbitrumMessageStatus } from "@/constants/arbitrum-message-status";
@@ -266,6 +267,33 @@ export const buildPendingTx = (
       duration: 10_000,
       token: fromToken.address,
       receiveToken: toToken.address,
+      receive: undefined,
+    };
+    return b;
+  }
+
+  if (provider === RouteProvider.Signet) {
+    const fromDomain = relayDomains.find((x) => x.chainId === from.id);
+    const toDomain = relayDomains.find((x) => x.chainId === to.id);
+    if (!fromDomain || !toDomain) {
+      return null;
+    }
+    const b: SignetDepositDto = {
+      id: Math.random().toString(),
+      // @ts-expect-error
+      send: {
+        transactionHash: hash,
+      },
+      createdAt: new Date().toString(),
+      updatedAt: new Date().toString(),
+      fromChainId: fromDomain.relayChainId,
+      toChainId: toDomain.relayChainId,
+      type: "signet-deposit",
+      amount: weiAmount.toString(),
+      from: recipient,
+      to: sender,
+      duration: 10_000,
+      token: fromToken.address,
       receive: undefined,
     };
     return b;

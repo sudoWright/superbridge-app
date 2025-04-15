@@ -37,6 +37,8 @@ import {
   RouteStepTransactionDto,
   RouteStepType,
   RouteStepWaitDto,
+  SignetDepositDto,
+  SignetTransactionType,
   TrialDeploymentStatus,
 } from "@/codegen/model";
 import { InjectedState } from "@/state/injected";
@@ -172,6 +174,12 @@ export const isRelayBridge = (
   tx: Pick<Transaction, "type">
 ): tx is RelayBridgeDto => {
   return tx.type === RelayTransactionType["relay-bridge"];
+};
+
+export const isSignetDeposit = (
+  tx: Pick<Transaction, "type">
+): tx is SignetDepositDto => {
+  return tx.type === SignetTransactionType["signet-deposit"];
 };
 
 export const isCcipBridge = (

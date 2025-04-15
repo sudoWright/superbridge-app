@@ -13,6 +13,8 @@ import {
   LzDomainDto,
   OpInteropDomainDto,
   RelayDomainDto,
+  SignetChildDto,
+  SignetHostDto,
   SuperbridgeConfigDto,
 } from "@/codegen/model";
 import { AppConfig } from "@/types/app-config";
@@ -34,6 +36,8 @@ export type InjectedState = {
   opInteropDomains: OpInteropDomainDto[];
   ecoDomains: EcoDomainDto[];
   relayDomains: RelayDomainDto[];
+  signetHosts: SignetHostDto[];
+  signetChildren: SignetChildDto[];
   fromChainId: number;
   toChainId: number;
   chains: ChainDto[];

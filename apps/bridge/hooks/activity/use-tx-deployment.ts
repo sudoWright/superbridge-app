@@ -9,6 +9,7 @@ import {
   isLzBridge,
   isOpInteropBridge,
   isRelayBridge,
+  isSignetDeposit,
 } from "@/utils/guards";
 
 import { useDeploymentById } from "../deployments/use-deployment-by-id";
@@ -24,7 +25,8 @@ export const useTxDeployment = (tx: Transaction | undefined | null) => {
         isOpInteropBridge(tx) ||
         isCcipBridge(tx) ||
         isEcoBridge(tx) ||
-        isRelayBridge(tx)
+        isRelayBridge(tx) ||
+        isSignetDeposit(tx)
         ? ""
         : isForcedWithdrawal(tx)
           ? tx.deposit.deploymentId

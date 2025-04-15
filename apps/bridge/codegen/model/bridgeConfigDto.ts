@@ -20,6 +20,8 @@ import type { LzDomainDto } from './lzDomainDto';
 import type { PaidDeploymentMetadataDto } from './paidDeploymentMetadataDto';
 import type { OpInteropDomainDto } from './opInteropDomainDto';
 import type { RelayDomainDto } from './relayDomainDto';
+import type { SignetChildDto } from './signetChildDto';
+import type { SignetHostDto } from './signetHostDto';
 import type { BridgeConfigDtoTheme } from './bridgeConfigDtoTheme';
 import type { BridgeConfigDtoTos } from './bridgeConfigDtoTos';
 
@@ -48,6 +50,8 @@ export interface BridgeConfigDto {
   name: string;
   opInteropDomains: OpInteropDomainDto[];
   relayDomains: RelayDomainDto[];
+  signetChildren: SignetChildDto[];
+  signetHosts: SignetHostDto[];
   supportsOnRamp: boolean;
   /** @nullable */
   theme: BridgeConfigDtoTheme;

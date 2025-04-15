@@ -22,5 +22,7 @@ export interface GetActivityV5Dto {
   lz?: GetLzActivityDto;
   opInteropDomains?: string[];
   relayChainIds?: number[];
+  signetChildren?: string[];
+  signetHosts?: string[];
   svmAddress?: string;
 }
