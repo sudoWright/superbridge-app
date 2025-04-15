@@ -21,6 +21,7 @@ import {
   flowTestnet,
   fraxtal,
   fraxtalTestnet,
+  hemi,
   holesky,
   inEVM,
   linea,
@@ -47,6 +48,7 @@ import {
   swan,
   swanProximaTestnet,
   swanSaturnTestnet,
+  tron,
   zircuitTestnet,
   zora,
   zoraSepolia,
@@ -970,8 +972,9 @@ const astarZkTheme = {
 const abstractTheme = {
   icon: "/img/abstract/icon.svg",
   card: {
-    className: "bg-[#00DD73]",
-    title: "text-black",
+    className:
+      "bg-gradient-to-br from-[#74ffde] via-[#00de73] via-[#41f09c] via-[#03d26e] to-[#00c466]",
+    title: "text-white",
   },
 };
 
@@ -1177,6 +1180,66 @@ const kaiaTheme = {
   },
 };
 
+const roninTheme = {
+  icon: "/img/ronin/icon.png",
+  card: {
+    className: "bg-[#111417]",
+    title: "text-white",
+  },
+};
+
+const morph2Theme = {
+  icon: "/img/morph2/icon.svg",
+  card: {
+    className: "bg-[#B5FC82]",
+    title: "text-black",
+  },
+};
+
+const tronTheme = {
+  icon: "/img/tron/icon.svg",
+  card: {
+    className: "bg-gradient-to-b from-[#ED0A28] to-[#3A0E08]",
+    title: "text-white",
+  },
+};
+
+const cornTheme = {
+  icon: "/img/corn/icon.svg",
+  card: {
+    className: "bg-[#F7931A]",
+    title: "text-white",
+    overlay: {
+      className:
+        "bg-[url('/img/corn/bg-card.svg')] bg-cover opacity-[0.02] z-50 hover:animate-bg-corn hover:opacity-5",
+    },
+  },
+};
+
+const hemiTheme = {
+  icon: "/img/hemi/icon.svg",
+  card: {
+    className: "bg-[#FFEBD4]",
+    title: "text-black",
+  },
+};
+
+const b3Theme = {
+  icon: "/img/b3/icon.svg",
+  card: {
+    className: "bg-[#3368EF]",
+    title: "text-white",
+  },
+};
+
+const hychainTheme = {
+  icon: "/img/hychain/icon.svg",
+  card: {
+    className: "bg-gradient-to-bl from-[#FFB26A] via-[#F66AFF] to-[#7D4AD1]",
+    title: "text-black",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1360,4 +1423,13 @@ export const cardThemes: {
   [5371]: settlusTheme,
   [5373]: settlusTheme,
   [8217]: kaiaTheme,
+  [2020]: roninTheme,
+  [2741]: abstractTheme,
+  [2818]: morph2Theme,
+  [728126428]: tronTheme,
+  [5112]: hamTheme,
+  [21000000]: cornTheme,
+  [43111]: hemiTheme,
+  [8333]: b3Theme,
+  [2911]: hychainTheme,
 };

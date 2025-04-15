@@ -117,6 +117,10 @@ module.exports = {
           "0%": { "background-position": "0 0" },
           "100%": { "background-position": "0 32px" },
         },
+        "bg-corn": {
+          "0%": { "background-position": "0 0" },
+          "100%": { "background-position": "0 4px" },
+        },
         float: {
           "0%": { transform: "translateY(5%)" },
           "50%": { transform: "translateY(-5%)" },
@@ -135,6 +139,7 @@ module.exports = {
         spinner: "spinner 2s linear infinite",
         "sb-grid": "move-grid 2s linear infinite",
         float: "float 4s ease-in-out infinite",
+        "bg-corn": "bg-corn 0.2s linear infinite",
       },
     },
   },
