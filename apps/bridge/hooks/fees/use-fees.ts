@@ -4,7 +4,6 @@ import { Address, formatUnits, zeroAddress } from "viem";
 import { BridgeableTokenDto, ChainDto, RouteResultDto } from "@/codegen/model";
 import { useSelectedBridgeRoute } from "@/hooks/routes/use-selected-bridge-route";
 import { useGetTokenPrice } from "@/hooks/use-prices";
-import { useSettingsState } from "@/state/settings";
 import { formatDecimals } from "@/utils/format-decimals";
 import { isRouteQuote } from "@/utils/guards";
 import { isAddressEqual } from "@/utils/is-address-equal";
@@ -37,7 +36,6 @@ type Fee = {
 };
 
 export const useTotalFiatValue = (fees: Fee[]) => {
-  const currency = useSettingsState.useCurrency();
   const formatFiat = useFormatFiat();
 
   if (fees.length === 0) return null;
@@ -102,7 +100,6 @@ export const useDeduplicatedFeeTokens = (
   tokenTotal: { amount: number; formatted: string };
   fiatTotal: { amount: number; formatted: string } | null;
 }[] => {
-  const currency = useSettingsState.useCurrency();
   const formatFiat = useFormatFiat();
 
   const map = new Map<
@@ -119,11 +116,11 @@ export const useDeduplicatedFeeTokens = (
         tokenAmount: f.token.amount,
         fiatAmount: f.fiat?.amount ?? null,
       };
-    }
-
-    value.tokenAmount += f.token.amount;
-    if (value.fiatAmount !== null && f.fiat?.amount) {
-      value.fiatAmount += f.fiat.amount;
+    } else {
+      value.tokenAmount += f.token.amount;
+      if (value.fiatAmount !== null && f.fiat?.amount) {
+        value.fiatAmount += f.fiat.amount;
+      }
     }
 
     map.set(f.token.token.symbol, value);
