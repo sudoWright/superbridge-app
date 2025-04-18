@@ -31,7 +31,7 @@ export const XterioBanner = () => {
           <div className="flex gap-1 mt-2.5">
             <Button asChild size={"xs"}>
               <a
-                href="https://xterio.gitbook.io/xterio/xterio-chain-migration"
+                href="https://info.xter.io/xterio-chain-migration"
                 target="_blank"
               >
                 More info
