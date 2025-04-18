@@ -100,32 +100,36 @@ export const FeeBreakdownModal = () => {
               </div>
             ) : (
               <>
-                {fees.data.map((f) => {
-                  return (
-                    <div
-                      key={f.name}
-                      className="flex items-center justify-between gap-3 p-3 w-full"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <TokenIcon
-                          token={f.token.token}
-                          className="h-5 w-5 !text-[8px]"
-                        />
-                        <span className="capitalize text-xs">{t(f.name)}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        {f.fiat?.formatted && (
-                          <span className="text-xs text-muted-foreground">
-                            {f.fiat.formatted}
+                {fees.data
+                  .filter((f) => f.token.amount > 0)
+                  .map((f) => {
+                    return (
+                      <div
+                        key={f.name}
+                        className="flex items-center justify-between gap-3 p-3 w-full"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <TokenIcon
+                            token={f.token.token}
+                            className="h-5 w-5 !text-[8px]"
+                          />
+                          <span className="capitalize text-xs">
+                            {t(f.name)}
                           </span>
-                        )}
-                        <span className="text-xs text-foreground">
-                          {f.token.formatted}
-                        </span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          {f.fiat?.formatted && (
+                            <span className="text-xs text-muted-foreground">
+                              {f.fiat.formatted}
+                            </span>
+                          )}
+                          <span className="text-xs text-foreground">
+                            {f.token.formatted}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
               </>
             )}
           </div>
