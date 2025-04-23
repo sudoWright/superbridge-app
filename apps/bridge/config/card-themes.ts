@@ -1240,6 +1240,15 @@ const hychainTheme = {
   },
 };
 
+const cotiTheme = {
+  icon: "/img/coti/icon.svg",
+  card: {
+    className: "bg-gradient-to-b from-[#011C4F] to-[#0397BD]",
+
+    title: "text-white",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1432,4 +1441,5 @@ export const cardThemes: {
   [43111]: hemiTheme,
   [8333]: b3Theme,
   [2911]: hychainTheme,
+  [2632500]: cotiTheme,
 };
