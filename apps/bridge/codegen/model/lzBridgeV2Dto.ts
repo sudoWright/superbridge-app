@@ -11,7 +11,6 @@ import type { LzTransactionType } from './lzTransactionType';
 
 export interface LzBridgeV2Dto {
   amount: string;
-  createdAt: string;
   duration: number;
   from: string;
   fromChainId: number;
@@ -19,7 +18,7 @@ export interface LzBridgeV2Dto {
   id: string;
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
-  receiveAmount: string;
+  receiveAmount?: string;
   receiveToken?: string;
   send: ConfirmationDtoV2;
   to: string;
@@ -27,5 +26,4 @@ export interface LzBridgeV2Dto {
   toEid: number;
   token: string;
   type: LzTransactionType;
-  updatedAt: string;
 }

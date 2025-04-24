@@ -12,7 +12,6 @@ import type { OptimismTransactionType } from './optimismTransactionType';
 
 export interface OpInteropBridgeDto {
   amount: string;
-  createdAt: string;
   duration: number;
   from: string;
   fromChainId: number;
@@ -27,5 +26,4 @@ export interface OpInteropBridgeDto {
   toChainId: number;
   token: string;
   type: OptimismTransactionType;
-  updatedAt: string;
 }

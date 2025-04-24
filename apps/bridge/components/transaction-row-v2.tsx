@@ -2,11 +2,7 @@ import clsx from "clsx";
 import { formatDistanceToNowStrict } from "date-fns";
 import { useEffect, useState } from "react";
 
-import {
-  ConfirmationDto,
-  ConfirmationDtoV2,
-  TransactionStatus,
-} from "@/codegen/model";
+import { ConfirmationDtoV2, TransactionStatus } from "@/codegen/model";
 import { ArbitrumMessageStatus } from "@/constants/arbitrum-message-status";
 import { useIsExpiredAndReturnedBridge } from "@/hooks/across/use-is-expired-and-returned";
 import { useFinalisingTx } from "@/hooks/activity/use-finalising-tx";
@@ -28,11 +24,8 @@ import { Transaction } from "@/types/transaction";
 import { isOptimism } from "@/utils/deployments/is-mainnet";
 import { formatDurationToNow } from "@/utils/get-period";
 import {
-  isAcrossBridge,
   isArbitrumWithdrawal,
   isCctpBridge,
-  isDeposit,
-  isHyperlaneBridge,
   isOptimismForcedWithdrawal,
   isOptimismWithdrawal,
 } from "@/utils/guards";
@@ -244,9 +237,9 @@ type PendingConfirmationDto = {
 };
 
 const isConfirmed = (
-  tx: PendingConfirmationDto | ConfirmationDto | ConfirmationDtoV2
-): tx is ConfirmationDto | ConfirmationDtoV2 => {
-  return !!(tx as ConfirmationDto).timestamp;
+  tx: PendingConfirmationDto | ConfirmationDtoV2
+): tx is ConfirmationDtoV2 => {
+  return !!(tx as ConfirmationDtoV2).timestamp;
 };
 
 const useIsSuccessfulBridge = (tx: Transaction) => {
@@ -261,10 +254,6 @@ const useIsInProgress = (tx: Transaction) => {
 };
 
 const useAction = (tx: Transaction) => {
-  if (isAcrossBridge(tx) || isHyperlaneBridge(tx) || isDeposit(tx)) {
-    return null;
-  }
-
   if (isOptimismWithdrawal(tx) || isOptimismForcedWithdrawal(tx)) {
     const status = isOptimismWithdrawal(tx) ? tx.status : tx.withdrawal?.status;
     if (!status) {

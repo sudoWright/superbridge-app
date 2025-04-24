@@ -12,7 +12,6 @@ import type { AcrossTransactionType } from './acrossTransactionType';
 
 export interface AcrossBridgeDto {
   amount: string;
-  createdAt: string;
   deposit: ConfirmationDtoV2;
   duration: number;
   fill?: ConfirmationDtoV2;
@@ -22,12 +21,11 @@ export interface AcrossBridgeDto {
   metadata: AcrossBridgeMetadataDto;
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
-  receiveAmount: string;
-  receiveToken: string;
+  receiveAmount?: string;
+  receiveToken?: string;
   send: ConfirmationDtoV2;
   to: string;
   toChainId: number;
   token: string;
   type: AcrossTransactionType;
-  updatedAt: string;
 }

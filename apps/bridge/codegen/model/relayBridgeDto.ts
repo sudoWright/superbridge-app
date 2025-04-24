@@ -17,8 +17,8 @@ export interface RelayBridgeDto {
   id: string;
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
-  receiveAmount?: string;
-  receiveToken?: string;
+  receiveAmount: string;
+  receiveToken: string;
   send: ConfirmationDtoV2;
   to: string;
   toChainId: number;

@@ -11,7 +11,6 @@ import type { HyperlaneTransactionType } from './hyperlaneTransactionType';
 
 export interface HyperlaneBridgeDto {
   amount: string;
-  createdAt: string;
   duration: number;
   from: string;
   fromChainId: number;
@@ -28,5 +27,4 @@ export interface HyperlaneBridgeDto {
   toDomain: number;
   token: string;
   type: HyperlaneTransactionType;
-  updatedAt: string;
 }

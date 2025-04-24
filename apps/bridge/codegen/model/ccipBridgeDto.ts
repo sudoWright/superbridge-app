@@ -11,7 +11,6 @@ import type { CcipTransactionType } from './ccipTransactionType';
 
 export interface CcipBridgeDto {
   amount: string;
-  createdAt: string;
   duration: number;
   from: string;
   fromChainId: number;
@@ -19,7 +18,7 @@ export interface CcipBridgeDto {
   id: string;
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
-  receiveAmount: string;
+  receiveAmount?: string;
   receiveToken?: string;
   send: ConfirmationDtoV2;
   to: string;
@@ -27,5 +26,4 @@ export interface CcipBridgeDto {
   token: string;
   toSelector: string;
   type: CcipTransactionType;
-  updatedAt: string;
 }
