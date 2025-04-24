@@ -4,12 +4,16 @@ import { useTxAmount } from "@/hooks/activity/use-tx-amount";
 import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
 import { Transaction } from "@/types/transaction";
 
-import { isSignetDeposit } from "../../utils/guards";
+import {
+  isDeposit,
+  isForcedWithdrawal,
+  isWithdrawal,
+} from "../../utils/guards";
 import { useTxAmountOutput } from "../activity/use-tx-amount-output";
 import { useTxFromTo } from "../activity/use-tx-from-to";
 import { ActivityStep, buildWaitStep } from "./common";
 
-export const useSignetProgressRows = (
+export const useGeneralProgressRows = (
   tx: Transaction | null
 ): ActivityStep[] | null => {
   const { t } = useTranslation();
@@ -19,7 +23,13 @@ export const useSignetProgressRows = (
   const inputAmount = useTxAmount(tx, token?.[chains?.from?.id ?? 0]);
   const outputAmount = useTxAmountOutput(tx, token?.[chains?.to?.id ?? 0]);
 
-  if (!tx || !isSignetDeposit(tx) || !chains?.from || !chains?.to) {
+  if (
+    !tx ||
+    isDeposit(tx) ||
+    isWithdrawal(tx) ||
+    isForcedWithdrawal(tx) ||
+    !chains
+  ) {
     return null;
   }
 

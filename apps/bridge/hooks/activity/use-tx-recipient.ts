@@ -3,17 +3,7 @@ import { isAddress } from "viem";
 
 import { ChainDto } from "@/codegen/model";
 import { Transaction } from "@/types/transaction";
-import {
-  isCcipBridge,
-  isCctpBridge,
-  isEcoBridge,
-  isForcedWithdrawal,
-  isHyperlaneBridge,
-  isLzBridge,
-  isOpInteropBridge,
-  isRelayBridge,
-  isSignetDeposit,
-} from "@/utils/guards";
+import { isForcedWithdrawal } from "@/utils/guards";
 
 import { useTxFromTo } from "./use-tx-from-to";
 
@@ -30,22 +20,8 @@ export const getTxRecipient = (
   toChain: ChainDto | null | undefined
 ) => {
   if (!tx || !toChain) return null;
-
-  if (isLzBridge(tx) || isHyperlaneBridge(tx)) {
-    return parseEncodedAddress(tx.to, toChain);
-  }
-
-  if (
-    isCcipBridge(tx) ||
-    isOpInteropBridge(tx) ||
-    isEcoBridge(tx) ||
-    isRelayBridge(tx) ||
-    isSignetDeposit(tx)
-  )
-    return tx.to;
-  if (isCctpBridge(tx)) return tx.recipient;
   if (isForcedWithdrawal(tx)) return tx.deposit.metadata.to;
-  return tx.metadata.to;
+  return parseEncodedAddress(tx.to, toChain);
 };
 
 export const useTxRecipient = (

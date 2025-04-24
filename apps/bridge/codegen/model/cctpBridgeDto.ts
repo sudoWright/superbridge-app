@@ -6,6 +6,8 @@
  * OpenAPI spec version: 1.0
  */
 import type { ConfirmationDto } from './confirmationDto';
+import type { RouteProvider } from './routeProvider';
+import type { ConfirmationDtoV2 } from './confirmationDtoV2';
 import type { CctpTransactionType } from './cctpTransactionType';
 
 export interface CctpBridgeDto {
@@ -13,11 +15,18 @@ export interface CctpBridgeDto {
   bridge: ConfirmationDto;
   createdAt: string;
   duration: number;
+  from: string;
   fromChainId: number;
   id: string;
+  provider: RouteProvider;
+  receive?: ConfirmationDto;
+  receiveAmount?: string;
+  receiveToken?: string;
   recipient: string;
   relay?: ConfirmationDto;
+  send: ConfirmationDtoV2;
   sender: string;
+  to: string;
   toChainId: number;
   token: string;
   type: CctpTransactionType;

@@ -5,20 +5,25 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
-import type { ConfirmationDto } from './confirmationDto';
+import type { ConfirmationDtoV2 } from './confirmationDtoV2';
 import type { ArbitrumDepositEthDtoMetadata } from './arbitrumDepositEthDtoMetadata';
+import type { RouteProvider } from './routeProvider';
 import type { ArbitrumTransactionType } from './arbitrumTransactionType';
 
 export interface ArbitrumDepositEthDto {
   createdAt: string;
   deploymentId: string;
-  deposit: ConfirmationDto;
-  duration: number;
+  deposit: ConfirmationDtoV2;
+  from: string;
   fromChainId: number;
   id: string;
   l2TransactionHash: string;
   metadata: ArbitrumDepositEthDtoMetadata;
-  relay?: ConfirmationDto;
+  provider: RouteProvider;
+  receive?: ConfirmationDtoV2;
+  relay?: ConfirmationDtoV2;
+  send: ConfirmationDtoV2;
+  to: string;
   toChainId: number;
   type: ArbitrumTransactionType;
   updatedAt: string;

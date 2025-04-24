@@ -5,6 +5,7 @@ import {
   ForcedWithdrawalDto,
   OptimismTransactionType,
   PortalDepositDto,
+  RouteProvider,
   TransactionStatus,
 } from "@/codegen/model";
 import { Transaction } from "@/types/transaction";
@@ -35,6 +36,7 @@ const justSubmittedDeposit: PortalDepositDto = {
   updatedAt: new Date().toString(),
   deploymentId: "c0a97bd5-35b4-451f-b6c1-f9317421ab01", // OP Mainnet
   type: OptimismTransactionType.deposit,
+  provider: RouteProvider.OptimismDeposit,
   l2TransactionHash: "0x",
   metadata: ethDepositMetadata,
   duration: 1,
@@ -61,6 +63,7 @@ const justSubmittedWithdrawal: BridgeWithdrawalDto = {
   updatedAt: new Date().toString(),
   deploymentId: "c0a97bd5-35b4-451f-b6c1-f9317421ab01", // OP Mainnet
   type: OptimismTransactionType.withdrawal,
+  provider: RouteProvider.OptimismWithdrawal,
   metadata: ethDepositMetadata,
   // @ts-expect-error
   withdrawal: unconfirmedTx,
@@ -98,16 +101,19 @@ const completedWithdrawal: BridgeWithdrawalDto = {
 const justSubmittedForceWithdrawal: ForcedWithdrawalDto = {
   id: "123",
   type: "forced-withdrawal",
+  provider: RouteProvider.OptimismForcedWithdrawal,
   deposit: justSubmittedDeposit,
 };
 const forcedWithdrawalWaitingForWithdrawal: ForcedWithdrawalDto = {
   id: "124",
   type: "forced-withdrawal",
+  provider: RouteProvider.OptimismForcedWithdrawal,
   deposit: successfulDeposit,
 };
 const completedForceWithdrawal: ForcedWithdrawalDto = {
   id: "125",
   type: "forced-withdrawal",
+  provider: RouteProvider.OptimismForcedWithdrawal,
   deposit: successfulDeposit,
   withdrawal: completedWithdrawal,
 };

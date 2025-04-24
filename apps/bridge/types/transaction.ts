@@ -41,4 +41,4 @@ type All =
   | RelayBridgeDto
   | SignetDepositDto;
 
-export type Transaction = All & { mock?: true };
+export type Transaction = All;

@@ -9,13 +9,8 @@ import { Transaction } from "@/types/transaction";
 
 import { isOptimismWithdrawal } from "../../utils/guards";
 import { useAcrossProgressRows } from "./across";
-import { useCcipProgressRows } from "./ccip";
 import { useEcoProgressRows } from "./eco";
-import { useHyperlaneProgressRows } from "./hyperlane";
-import { useLzProgressRows } from "./lz";
-import { useOpInteropProgressRows } from "./op-interop";
-import { useRelayProgressRows } from "./relay";
-import { useSignetProgressRows } from "./signet";
+import { useGeneralProgressRows } from "./general";
 
 export const useProgressRows = (tx: Transaction | null) => {
   const deployment = useTxDeployment(tx);
@@ -33,13 +28,8 @@ export const useProgressRows = (tx: Transaction | null) => {
   const arbitrumWithdrawal = useArbitrumWithdrawalProgressRows(tx, deployment);
   const cctp = useCctpProgressRows(tx);
   const across = useAcrossProgressRows(tx);
-  const hyperlaneProgressRows = useHyperlaneProgressRows(tx);
-  const lzProgressRows = useLzProgressRows(tx);
-  const ccipProgressRows = useCcipProgressRows(tx);
-  const opInteropProgressRows = useOpInteropProgressRows(tx);
-  const ecoProgressRows = useEcoProgressRows(tx);
-  const relayProgressRows = useRelayProgressRows(tx);
-  const signetProgressRows = useSignetProgressRows(tx);
+  const eco = useEcoProgressRows(tx);
+  const general = useGeneralProgressRows(tx);
 
   return (
     arbitrumDeposit ||
@@ -49,12 +39,7 @@ export const useProgressRows = (tx: Transaction | null) => {
     optimismWithdrawal ||
     cctp ||
     across ||
-    hyperlaneProgressRows ||
-    lzProgressRows ||
-    ccipProgressRows ||
-    opInteropProgressRows ||
-    ecoProgressRows ||
-    relayProgressRows ||
-    signetProgressRows
+    eco ||
+    general
   );
 };

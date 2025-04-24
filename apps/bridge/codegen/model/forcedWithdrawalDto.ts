@@ -6,12 +6,14 @@
  * OpenAPI spec version: 1.0
  */
 import type { PortalDepositDto } from './portalDepositDto';
+import type { RouteProvider } from './routeProvider';
 import type { OptimismTransactionType } from './optimismTransactionType';
 import type { BridgeWithdrawalDto } from './bridgeWithdrawalDto';
 
 export interface ForcedWithdrawalDto {
   deposit: PortalDepositDto;
   id: string;
+  provider: RouteProvider;
   type: OptimismTransactionType;
   withdrawal?: BridgeWithdrawalDto;
 }

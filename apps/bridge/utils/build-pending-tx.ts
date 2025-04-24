@@ -56,6 +56,10 @@ export const buildPendingTx = (
       deposit: {
         transactionHash: hash,
       },
+      // @ts-expect-error
+      send: {
+        transactionHash: hash,
+      },
       fromChainId: from.id,
       toChainId: to.id,
       createdAt: new Date().toString(),
@@ -72,9 +76,17 @@ export const buildPendingTx = (
           outputTokenAddress: toToken?.address ?? "",
         },
       },
+      from: sender,
+      to: recipient,
+      receive: undefined,
       duration: 1000 * 60 * 2,
       type: "across-bridge",
       fill: undefined,
+      amount: weiAmount.toString(),
+      receiveAmount: receiveAmount.toString(),
+      receiveToken: toToken.address,
+      token: fromToken.address,
+      provider,
     };
     return b;
   }
@@ -104,6 +116,12 @@ export const buildPendingTx = (
       from: sender,
       to: recipient,
       token: fromToken.hyperlane?.router ?? "",
+      fromChainId: from.id,
+      toChainId: to.id,
+      provider,
+      hyperlaneMessageId: "",
+      receiveAmount: receiveAmount.toString(),
+      receiveToken: toToken.hyperlane?.router ?? "",
     };
     return b;
   }
@@ -135,6 +153,11 @@ export const buildPendingTx = (
 
       to: recipient,
       token: fromToken.address,
+
+      fromChainId: from.id,
+      toChainId: to.id,
+      receiveToken: toToken.address,
+      provider,
     };
     return b;
   }
@@ -166,6 +189,10 @@ export const buildPendingTx = (
 
       to: recipient,
       token: fromToken.address,
+      provider,
+      fromChainId: from.id,
+      toChainId: to.id,
+      receiveToken: toToken.address,
     };
     return b;
   }
@@ -177,19 +204,27 @@ export const buildPendingTx = (
       bridge: {
         transactionHash: hash,
       },
+      // @ts-expect-error
+      send: {
+        transactionHash: hash,
+      },
+      receive: undefined,
+      receiveAmount: undefined,
       createdAt: new Date().toString(),
       updatedAt: new Date().toString(),
       amount: weiAmount.toString(),
-      from,
-      to,
       fromChainId: from.id,
       toChainId: to.id,
       type: "cctp-bridge",
       relay: undefined,
       token: fromToken.address,
+      from: sender,
+      to: recipient,
       recipient,
       sender: sender,
       duration: 60_000 * 25,
+      provider,
+      receiveToken: toToken.address,
     };
     return b;
   }
@@ -216,6 +251,12 @@ export const buildPendingTx = (
         outputAmount: weiAmount.toString(),
         type: "op-interop-bridge",
       },
+      provider,
+      token: fromToken.address,
+      receiveToken: toToken.address,
+      amount: weiAmount.toString(),
+      receiveAmount: undefined,
+      receive: undefined,
     };
     return b;
   }
@@ -239,6 +280,9 @@ export const buildPendingTx = (
       duration: 10_000,
       token: fromToken.address,
       receive: undefined,
+      provider,
+      receiveToken: toToken.address,
+      refund: undefined,
     };
     return b;
   }
@@ -268,6 +312,7 @@ export const buildPendingTx = (
       token: fromToken.address,
       receiveToken: toToken.address,
       receive: undefined,
+      provider,
     };
     return b;
   }
@@ -295,6 +340,9 @@ export const buildPendingTx = (
       duration: 10_000,
       token: fromToken.address,
       receive: undefined,
+      provider,
+      receiveToken: toToken.address,
+      receiveAmount: undefined,
     };
     return b;
   }
@@ -340,9 +388,24 @@ export const buildPendingTx = (
           deposit: {
             transactionHash: hash,
           },
+          // @ts-expect-error
+          send: {
+            transactionHash: hash,
+          },
+          from: sender,
+          to: recipient,
           status: MessageStatus.UNCONFIRMED_L1_TO_L2_MESSAGE,
           deploymentId: deployment.id,
+          provider,
+          token: fromToken.address,
+          fromChainId: from.id,
+          toChainId: to.id,
+          receiveToken: toToken.address,
+          receive: undefined,
+          relay: undefined,
         },
+        provider,
+        id: Math.random().toString(),
       };
       return w;
     } else {
@@ -359,11 +422,18 @@ export const buildPendingTx = (
         withdrawal: {
           transactionHash: hash,
         },
+        // @ts-expect-error
+        send: {
+          transactionHash: hash,
+        },
         metadata,
         status: MessageStatus.STATE_ROOT_NOT_PUBLISHED,
         deploymentId: deployment.id,
-        finalizeDuration: deployment.finalizeDuration,
-        proveDuration: deployment.proveDuration!,
+        provider,
+        token: fromToken.address,
+        fromChainId: from.id,
+        toChainId: to.id,
+        receiveToken: toToken.address,
       };
       return w;
     }
@@ -379,10 +449,21 @@ export const buildPendingTx = (
       deposit: {
         transactionHash: hash,
       },
+      // @ts-expect-error
+      send: {
+        transactionHash: hash,
+      },
       metadata,
       status: MessageStatus.UNCONFIRMED_L1_TO_L2_MESSAGE,
       deploymentId: deployment.id,
-      duration: deployment.depositDuration,
+      from: sender,
+      to: recipient,
+      provider,
+      token: fromToken.address,
+      fromChainId: from.id,
+      toChainId: to.id,
+      receiveToken: toToken.address,
+      l2TransactionHash: "",
     };
     return a;
   }
@@ -394,13 +475,23 @@ export const buildPendingTx = (
       deposit: {
         transactionHash: hash,
       },
+      // @ts-expect-error
+      send: {
+        transactionHash: hash,
+      },
       id: Math.random().toString(),
       createdAt: new Date().toString(),
       updatedAt: new Date().toString(),
-      l2TransactionHash: "0x",
+      l2TransactionHash: "",
       metadata,
       deploymentId: deployment.id,
-      duration: deployment.depositDuration,
+      from: sender,
+      to: recipient,
+      provider,
+      token: fromToken.address,
+      fromChainId: from.id,
+      toChainId: to.id,
+      receiveToken: toToken.address,
     };
 
     return a;
@@ -416,10 +507,20 @@ export const buildPendingTx = (
       withdrawal: {
         transactionHash: hash,
       },
+      // @ts-expect-error
+      send: {
+        transactionHash: hash,
+      },
       metadata,
       status: ArbitrumMessageStatus.UNCONFIRMED,
       deploymentId: deployment.id,
-      duration: deployment.finalizeDuration,
+      from: sender,
+      to: recipient,
+      provider,
+      token: fromToken.address,
+      fromChainId: from.id,
+      toChainId: to.id,
+      receiveToken: toToken.address,
     };
     return w;
   }

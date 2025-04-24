@@ -5,23 +5,28 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
-import type { ConfirmationDto } from './confirmationDto';
+import type { ConfirmationDtoV2 } from './confirmationDtoV2';
 import type { BridgeWithdrawalDtoMetadata } from './bridgeWithdrawalDtoMetadata';
 import type { ProveConfirmationDto } from './proveConfirmationDto';
+import type { RouteProvider } from './routeProvider';
 import type { OptimismTransactionType } from './optimismTransactionType';
 
 export interface BridgeWithdrawalDto {
   createdAt: string;
   deploymentId: string;
-  finalise?: ConfirmationDto;
-  finalizeDuration: number;
+  finalise?: ConfirmationDtoV2;
+  from: string;
+  fromChainId: number;
   id: string;
   metadata: BridgeWithdrawalDtoMetadata;
   prove?: ProveConfirmationDto;
-  proveDuration: number;
+  provider: RouteProvider;
+  receive?: ConfirmationDtoV2;
+  send: ConfirmationDtoV2;
   status: number;
+  to: string;
   toChainId: number;
   type: OptimismTransactionType;
   updatedAt: string;
-  withdrawal: ConfirmationDto;
+  withdrawal: ConfirmationDtoV2;
 }

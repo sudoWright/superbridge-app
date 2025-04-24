@@ -7,17 +7,27 @@
  */
 import type { ConfirmationDtoV2 } from './confirmationDtoV2';
 import type { AcrossBridgeMetadataDto } from './acrossBridgeMetadataDto';
+import type { RouteProvider } from './routeProvider';
 import type { AcrossTransactionType } from './acrossTransactionType';
 
 export interface AcrossBridgeDto {
+  amount: string;
   createdAt: string;
   deposit: ConfirmationDtoV2;
   duration: number;
   fill?: ConfirmationDtoV2;
+  from: string;
   fromChainId: number;
   id: string;
   metadata: AcrossBridgeMetadataDto;
+  provider: RouteProvider;
+  receive?: ConfirmationDtoV2;
+  receiveAmount: string;
+  receiveToken: string;
+  send: ConfirmationDtoV2;
+  to: string;
   toChainId: number;
+  token: string;
   type: AcrossTransactionType;
   updatedAt: string;
 }

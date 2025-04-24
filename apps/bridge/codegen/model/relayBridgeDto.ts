@@ -5,7 +5,8 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
-import type { ConfirmationDto } from './confirmationDto';
+import type { RouteProvider } from './routeProvider';
+import type { ConfirmationDtoV2 } from './confirmationDtoV2';
 import type { RelayTransactionType } from './relayTransactionType';
 
 export interface RelayBridgeDto {
@@ -14,10 +15,11 @@ export interface RelayBridgeDto {
   from: string;
   fromChainId: number;
   id: string;
-  receive?: ConfirmationDto;
-  receiveAmount: string;
-  receiveToken: string;
-  send: ConfirmationDto;
+  provider: RouteProvider;
+  receive?: ConfirmationDtoV2;
+  receiveAmount?: string;
+  receiveToken?: string;
+  send: ConfirmationDtoV2;
   to: string;
   toChainId: number;
   token: string;

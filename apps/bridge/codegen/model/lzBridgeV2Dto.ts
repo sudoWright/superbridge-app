@@ -5,7 +5,8 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
-import type { ConfirmationDto } from './confirmationDto';
+import type { RouteProvider } from './routeProvider';
+import type { ConfirmationDtoV2 } from './confirmationDtoV2';
 import type { LzTransactionType } from './lzTransactionType';
 
 export interface LzBridgeV2Dto {
@@ -13,11 +14,14 @@ export interface LzBridgeV2Dto {
   createdAt: string;
   duration: number;
   from: string;
+  fromChainId: number;
   fromEid: number;
   id: string;
-  receive?: ConfirmationDto;
+  provider: RouteProvider;
+  receive?: ConfirmationDtoV2;
   receiveAmount: string;
-  send: ConfirmationDto;
+  receiveToken?: string;
+  send: ConfirmationDtoV2;
   to: string;
   toChainId: number;
   toEid: number;

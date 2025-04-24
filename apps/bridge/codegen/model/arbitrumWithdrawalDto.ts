@@ -5,20 +5,26 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
-import type { ConfirmationDto } from './confirmationDto';
+import type { ConfirmationDtoV2 } from './confirmationDtoV2';
 import type { ArbitrumWithdrawalDtoMetadata } from './arbitrumWithdrawalDtoMetadata';
+import type { RouteProvider } from './routeProvider';
 import type { ArbitrumTransactionType } from './arbitrumTransactionType';
 
 export interface ArbitrumWithdrawalDto {
   createdAt: string;
   deploymentId: string;
-  duration: number;
-  finalise?: ConfirmationDto;
+  finalise?: ConfirmationDtoV2;
+  from: string;
+  fromChainId: number;
   id: string;
   metadata: ArbitrumWithdrawalDtoMetadata;
+  provider: RouteProvider;
+  receive?: ConfirmationDtoV2;
+  send: ConfirmationDtoV2;
   status: number;
+  to: string;
   toChainId: number;
   type: ArbitrumTransactionType;
   updatedAt: string;
-  withdrawal: ConfirmationDto;
+  withdrawal: ConfirmationDtoV2;
 }

@@ -4,17 +4,7 @@ import { EthDepositDto, TokenDepositDto } from "@/codegen/model";
 import { Token } from "@/types/token";
 import { Transaction } from "@/types/transaction";
 import { formatDecimals } from "@/utils/format-decimals";
-import {
-  isCcipBridge,
-  isCctpBridge,
-  isEcoBridge,
-  isForcedWithdrawal,
-  isHyperlaneBridge,
-  isLzBridge,
-  isOpInteropBridge,
-  isRelayBridge,
-  isSignetDeposit,
-} from "@/utils/guards";
+import { isDeposit, isForcedWithdrawal, isWithdrawal } from "@/utils/guards";
 
 export function useTxAmount(
   tx: Transaction | null | undefined,
@@ -28,30 +18,7 @@ export function useTxAmount(
     return null;
   }
 
-  if (isCctpBridge(tx)) {
-    amount = tx.amount;
-    decimals = 6;
-    symbol = token?.symbol ?? "USDC";
-  } else if (tx.type === "across-bridge") {
-    amount = tx.metadata.data.inputAmount;
-    decimals = token?.decimals ?? 18;
-    symbol = token?.symbol ?? "ETH";
-  } else if (
-    isHyperlaneBridge(tx) ||
-    isLzBridge(tx) ||
-    isCcipBridge(tx) ||
-    isEcoBridge(tx) ||
-    isRelayBridge(tx) ||
-    isSignetDeposit(tx)
-  ) {
-    amount = tx.amount;
-    decimals = token?.decimals ?? 18;
-    symbol = token?.symbol ?? "ETH";
-  } else if (isOpInteropBridge(tx)) {
-    amount = tx.metadata.inputAmount;
-    decimals = token?.decimals ?? 18;
-    symbol = token?.symbol ?? "ETH";
-  } else {
+  if (isDeposit(tx) || isWithdrawal(tx) || isForcedWithdrawal(tx)) {
     const metadata =
       isForcedWithdrawal(tx) && tx.withdrawal
         ? tx.withdrawal.metadata
@@ -69,6 +36,10 @@ export function useTxAmount(
       decimals = token?.decimals ?? 18;
       symbol = token?.symbol;
     }
+  } else {
+    amount = tx.amount;
+    decimals = token?.decimals ?? 18;
+    symbol = token?.symbol ?? "ETH";
   }
 
   const formatted = formatDecimals(

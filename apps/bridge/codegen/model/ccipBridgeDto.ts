@@ -5,7 +5,8 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
-import type { ConfirmationDto } from './confirmationDto';
+import type { RouteProvider } from './routeProvider';
+import type { ConfirmationDtoV2 } from './confirmationDtoV2';
 import type { CcipTransactionType } from './ccipTransactionType';
 
 export interface CcipBridgeDto {
@@ -13,11 +14,14 @@ export interface CcipBridgeDto {
   createdAt: string;
   duration: number;
   from: string;
+  fromChainId: number;
   fromSelector: string;
   id: string;
-  receive?: ConfirmationDto;
+  provider: RouteProvider;
+  receive?: ConfirmationDtoV2;
   receiveAmount: string;
-  send: ConfirmationDto;
+  receiveToken?: string;
+  send: ConfirmationDtoV2;
   to: string;
   toChainId: number;
   token: string;

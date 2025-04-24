@@ -1,21 +1,14 @@
-import { match } from "ts-pattern";
-
-import { ChainDto, TokenDepositDto } from "@/codegen/model";
+import { ChainDto, EthDepositDto, TokenDepositDto } from "@/codegen/model";
 import { useTxFromTo } from "@/hooks/activity/use-tx-from-to";
 import { MultiChainToken } from "@/types/token";
 import { Transaction } from "@/types/transaction";
 import {
   isAcrossBridge,
-  isCcipBridge,
-  isCctpBridge,
   isDeposit,
-  isEcoBridge,
   isForcedWithdrawal,
   isHyperlaneBridge,
   isLzBridge,
-  isOpInteropBridge,
-  isRelayBridge,
-  isSignetDeposit,
+  isWithdrawal,
 } from "@/utils/guards";
 import { isAddressEqual } from "@/utils/is-address-equal";
 import { isBridgeable } from "@/utils/is-bridgeable";
@@ -98,47 +91,8 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
 
   const { from, to } = chains;
 
-  if (
-    isCctpBridge(tx) ||
-    isCcipBridge(tx) ||
-    isEcoBridge(tx) ||
-    isRelayBridge(tx) ||
-    isSignetDeposit(tx)
-  ) {
-    return getToken(
-      tokens.data,
-      {
-        chain: chains.from,
-        tokenAddress: tx.token,
-      },
-      chains.to
-    );
-  }
-
-  if (isOpInteropBridge(tx)) {
-    return getToken(
-      tokens.data,
-      {
-        chain: chains.from,
-        tokenAddress: tx.metadata.inputTokenAddress,
-      },
-      chains.to
-    );
-  }
-
-  if (isAcrossBridge(tx)) {
-    if (tx.metadata.data.isEth) {
-      return getNativeToken(tokens.data, from.id, to.id);
-    }
-
-    return getToken(
-      tokens.data,
-      {
-        chain: from,
-        tokenAddress: tx.metadata.data.inputTokenAddress,
-      },
-      to
-    );
+  if (isAcrossBridge(tx) && tx.metadata.data.isEth) {
+    return getNativeToken(tokens.data, from.id, to.id);
   }
 
   if (isHyperlaneBridge(tx)) {
@@ -174,36 +128,50 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
     return t ?? null;
   }
 
-  const metadata =
-    isForcedWithdrawal(tx) && tx.withdrawal
-      ? tx.withdrawal.metadata
-      : isForcedWithdrawal(tx)
-        ? tx.deposit.metadata
-        : tx.metadata;
+  if (isDeposit(tx) || isWithdrawal(tx) || isForcedWithdrawal(tx)) {
+    const metadata: EthDepositDto | TokenDepositDto | null =
+      isForcedWithdrawal(tx) && tx.withdrawal
+        ? tx.withdrawal.metadata
+        : isForcedWithdrawal(tx)
+          ? tx.deposit.metadata
+          : tx.metadata;
 
-  return match(metadata)
-    .with({ type: "eth-deposit" }, () => {
-      return getNativeToken(tokens.data, from.id, to.id);
-    })
-    .with({ type: "token-deposit" }, (m) => {
-      const dto = m as TokenDepositDto;
-      const fromTokenAddress = isDeposit(tx)
-        ? dto.data.l1TokenAddress
-        : dto.data.l2TokenAddress;
-      const toTokenAddress = isDeposit(tx)
-        ? dto.data.l2TokenAddress
-        : dto.data.l1TokenAddress;
-      return getToken(
-        tokens.data,
-        {
-          chain: from,
-          tokenAddress: fromTokenAddress,
-        },
-        to,
-        toTokenAddress
-      );
-    })
-    .otherwise(() => null);
+    if (metadata) {
+      if (metadata.type === "eth-deposit") {
+        return getNativeToken(tokens.data, from.id, to.id);
+      }
+      if (metadata.type === "token-deposit") {
+        const dto = metadata as TokenDepositDto;
+        const fromTokenAddress = isDeposit(tx)
+          ? dto.data.l1TokenAddress
+          : dto.data.l2TokenAddress;
+        const toTokenAddress = isDeposit(tx)
+          ? dto.data.l2TokenAddress
+          : dto.data.l1TokenAddress;
+        return getToken(
+          tokens.data,
+          {
+            chain: from,
+            tokenAddress: fromTokenAddress,
+          },
+          to,
+          toTokenAddress
+        );
+      }
+    }
+
+    return null;
+  }
+
+  return getToken(
+    tokens.data,
+    {
+      chain: from,
+      tokenAddress: tx.token,
+    },
+    to,
+    tx.receiveToken
+  );
 }
 
 export function useTxToken(tx: Transaction | null | undefined) {

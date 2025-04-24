@@ -374,11 +374,6 @@ export const TransactionRowV2 = ({ tx }: { tx: Transaction }) => {
         modal.open(getInitiatingHash(tx));
       }}
     >
-      {tx.mock && (
-        <div className="absolute left-4 bottom-4 text-purple-500 text-xs opacity-30">
-          •
-        </div>
-      )}
       <TokenIcon
         token={token ?? null}
         className="h-10 w-10 lg:h-12 lg:w-12 shrink-0 lg:mt-1"
