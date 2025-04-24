@@ -8,4 +8,5 @@
 
 export interface EthDepositDataDto {
   amount: string;
+  receiveAmount?: string;
 }

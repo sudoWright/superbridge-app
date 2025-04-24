@@ -12,6 +12,7 @@ import type { RouteProvider } from './routeProvider';
 import type { OptimismTransactionType } from './optimismTransactionType';
 
 export interface BridgeWithdrawalDto {
+  amount: string;
   createdAt: string;
   deploymentId: string;
   finalise?: ConfirmationDtoV2;
@@ -22,6 +23,7 @@ export interface BridgeWithdrawalDto {
   prove?: ProveConfirmationDto;
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
+  receiveAmount?: string;
   send: ConfirmationDtoV2;
   status: number;
   to: string;

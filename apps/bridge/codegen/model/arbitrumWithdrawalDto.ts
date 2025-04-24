@@ -11,6 +11,7 @@ import type { RouteProvider } from './routeProvider';
 import type { ArbitrumTransactionType } from './arbitrumTransactionType';
 
 export interface ArbitrumWithdrawalDto {
+  amount: string;
   createdAt: string;
   deploymentId: string;
   finalise?: ConfirmationDtoV2;
@@ -20,6 +21,7 @@ export interface ArbitrumWithdrawalDto {
   metadata: ArbitrumWithdrawalDtoMetadata;
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
+  receiveAmount?: string;
   send: ConfirmationDtoV2;
   status: number;
   to: string;

@@ -11,6 +11,7 @@ import type { RouteProvider } from './routeProvider';
 import type { ArbitrumTransactionType } from './arbitrumTransactionType';
 
 export interface ArbitrumDepositEthDto {
+  amount: string;
   createdAt: string;
   deploymentId: string;
   deposit: ConfirmationDtoV2;
@@ -21,6 +22,7 @@ export interface ArbitrumDepositEthDto {
   metadata: ArbitrumDepositEthDtoMetadata;
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
+  receiveAmount?: string;
   relay?: ConfirmationDtoV2;
   send: ConfirmationDtoV2;
   to: string;

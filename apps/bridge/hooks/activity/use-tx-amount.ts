@@ -1,10 +1,9 @@
 import { formatUnits } from "viem";
 
-import { EthDepositDto, TokenDepositDto } from "@/codegen/model";
 import { Token } from "@/types/token";
 import { Transaction } from "@/types/transaction";
 import { formatDecimals } from "@/utils/format-decimals";
-import { isDeposit, isForcedWithdrawal, isWithdrawal } from "@/utils/guards";
+import { isForcedWithdrawal } from "@/utils/guards";
 
 export function useTxAmount(
   tx: Transaction | null | undefined,
@@ -18,29 +17,14 @@ export function useTxAmount(
     return null;
   }
 
-  if (isDeposit(tx) || isWithdrawal(tx) || isForcedWithdrawal(tx)) {
-    const metadata =
-      isForcedWithdrawal(tx) && tx.withdrawal
-        ? tx.withdrawal.metadata
-        : isForcedWithdrawal(tx)
-          ? tx.deposit.metadata
-          : tx.metadata;
-
-    if (metadata.type === "eth-deposit") {
-      amount = (metadata as EthDepositDto).data.amount;
-      decimals = 18;
-      symbol = token?.symbol ?? "ETH";
-    } else {
-      const dto = metadata as TokenDepositDto;
-      amount = dto.data.amount;
-      decimals = token?.decimals ?? 18;
-      symbol = token?.symbol;
-    }
-  } else {
-    amount = tx.amount;
-    decimals = token?.decimals ?? 18;
-    symbol = token?.symbol ?? "ETH";
-  }
+  amount =
+    isForcedWithdrawal(tx) && tx.withdrawal
+      ? tx.withdrawal.amount
+      : isForcedWithdrawal(tx)
+        ? tx.deposit.amount
+        : tx.amount;
+  decimals = token?.decimals ?? 18;
+  symbol = token?.symbol ?? "ETH";
 
   const formatted = formatDecimals(
     parseFloat(formatUnits(BigInt(amount), decimals))

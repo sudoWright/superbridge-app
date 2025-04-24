@@ -10,4 +10,5 @@ export interface TokenDepositDataDto {
   amount: string;
   l1TokenAddress: string;
   l2TokenAddress: string;
+  receiveAmount?: string;
 }

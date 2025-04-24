@@ -8,6 +8,7 @@ import { useChain } from "@/hooks/use-chain";
 import { Transaction } from "@/types/transaction";
 
 import { isOptimismDeposit } from "../../utils/guards";
+import { useTxAmountOutput } from "../activity/use-tx-amount-output";
 import { ActivityStep, buildWaitStep } from "./common";
 
 export const useOptimismDepositProgressRows = (
@@ -19,7 +20,7 @@ export const useOptimismDepositProgressRows = (
   const l2 = useChain(deployment?.l2ChainId);
   const token = useTxMultichainToken(tx);
   const inputAmount = useTxAmount(tx, token?.[l1?.id ?? 0]);
-  const outputAmount = useTxAmount(tx, token?.[l2?.id ?? 0]);
+  const outputAmount = useTxAmountOutput(tx, token?.[l2?.id ?? 0]);
 
   if (!tx || !isOptimismDeposit(tx) || !deployment || !l1 || !l2) {
     return null;

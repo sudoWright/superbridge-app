@@ -3,7 +3,7 @@ import { formatUnits } from "viem";
 import { Token } from "@/types/token";
 import { Transaction } from "@/types/transaction";
 import { formatDecimals } from "@/utils/format-decimals";
-import { isDeposit, isForcedWithdrawal, isWithdrawal } from "@/utils/guards";
+import { isForcedWithdrawal } from "@/utils/guards";
 
 import { useTxAmount } from "./use-tx-amount";
 import { useTxToken } from "./use-tx-token";
@@ -19,7 +19,7 @@ export function useTxAmountOutput(
     return null;
   }
 
-  if (isDeposit(tx) || isWithdrawal(tx) || isForcedWithdrawal(tx)) {
+  if (isForcedWithdrawal(tx)) {
     return null;
   }
 

@@ -358,6 +358,7 @@ export const buildPendingTx = (
         to: recipient,
         data: {
           amount: weiAmount.toString(),
+          receiveAmount: receiveAmount.toString(),
         },
       }
     : {
@@ -366,6 +367,7 @@ export const buildPendingTx = (
         to: recipient,
         data: {
           amount: weiAmount.toString(),
+          receiveAmount: receiveAmount.toString(),
           l1TokenAddress: withdrawing ? toToken.address : fromToken.address,
           l2TokenAddress: withdrawing ? fromToken.address : toToken.address,
         },
@@ -403,6 +405,8 @@ export const buildPendingTx = (
           receiveToken: toToken.address,
           receive: undefined,
           relay: undefined,
+          amount: metadata.data.amount,
+          receiveAmount: metadata.data.receiveAmount,
         },
         provider,
         id: Math.random().toString(),
@@ -434,6 +438,8 @@ export const buildPendingTx = (
         fromChainId: from.id,
         toChainId: to.id,
         receiveToken: toToken.address,
+        amount: metadata.data.amount,
+        receiveAmount: metadata.data.receiveAmount,
       };
       return w;
     }
@@ -464,6 +470,8 @@ export const buildPendingTx = (
       toChainId: to.id,
       receiveToken: toToken.address,
       l2TransactionHash: "",
+      amount: metadata.data.amount,
+      receiveAmount: metadata.data.receiveAmount,
     };
     return a;
   }
@@ -492,6 +500,8 @@ export const buildPendingTx = (
       fromChainId: from.id,
       toChainId: to.id,
       receiveToken: toToken.address,
+      amount: metadata.data.amount,
+      receiveAmount: metadata.data.receiveAmount,
     };
 
     return a;
@@ -521,6 +531,8 @@ export const buildPendingTx = (
       fromChainId: from.id,
       toChainId: to.id,
       receiveToken: toToken.address,
+      amount: metadata.data.amount,
+      receiveAmount: metadata.data.receiveAmount,
     };
     return w;
   }
