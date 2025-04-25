@@ -1249,6 +1249,14 @@ const cotiTheme = {
   },
 };
 
+const miracleTheme = {
+  icon: "/img/miracle/icon.svg",
+  card: {
+    className: "bg-gradient-to-b from-[#8E5FED] to-[#AC83FF]",
+    title: "text-white",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1442,4 +1450,5 @@ export const cardThemes: {
   [8333]: b3Theme,
   [2911]: hychainTheme,
   [2632500]: cotiTheme,
+  [92278]: miracleTheme,
 };
