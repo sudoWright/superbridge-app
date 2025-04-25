@@ -29,7 +29,12 @@ export function useTokenBalances() {
   const { connection } = useConnection();
 
   const splBalances = useQuery({
-    queryKey: ["spl balances", svmAddress, from?.id],
+    queryKey: [
+      "spl balances",
+      svmAddress,
+      from?.id,
+      tokens.data?.map((t) => t[from?.id ?? 0]?.address),
+    ],
     queryFn: async () => {
       if (!from?.solana || !svmAddress) return [];
 
