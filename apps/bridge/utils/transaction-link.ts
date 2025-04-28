@@ -1,12 +1,10 @@
-import { Chain } from "viem";
-
 import { ChainDto } from "@/codegen/model";
 import { useSettingsState } from "@/state/settings";
 
 const statelessTransactionLink = (
   type: "tx" | "address",
   payload: string,
-  chain: Chain | ChainDto | undefined | null,
+  chain: ChainDto | undefined | null,
   preferredExplorer: string
 ) => {
   const etherscan = chain?.blockExplorers?.etherscan?.url;
@@ -37,25 +35,19 @@ const statelessTransactionLink = (
 
   return {
     name: defaultName,
-    link: `${defaultUrl}/${
-      // @ts-expect-error
-      chain?.solana && type === "account" ? "account" : type
-    }/${payload}`,
+    link: `${defaultUrl}/${type}/${payload}${chain?.solana && chain?.testnet ? "?cluster=devnet" : ""}`,
   };
 };
 
 export const transactionLink = (
   payload: string,
-  chain: Chain | ChainDto | undefined | null
+  chain: ChainDto | undefined | null
 ) => {
   const preferredExplorer = useSettingsState.getState().preferredExplorer;
   return statelessTransactionLink("tx", payload, chain, preferredExplorer).link;
 };
 
-export const addressLink = (
-  payload: string,
-  chain: Chain | ChainDto | undefined
-) => {
+export const addressLink = (payload: string, chain: ChainDto | undefined) => {
   const preferredExplorer = useSettingsState.getState().preferredExplorer;
   return statelessTransactionLink("address", payload, chain, preferredExplorer);
 };
@@ -63,7 +55,7 @@ export const addressLink = (
 export const useExplorerLink = (
   type: "tx" | "address",
   payload: string,
-  chain: Chain | ChainDto | undefined | null
+  chain: ChainDto | undefined | null
 ) => {
   const preferredExplorer = useSettingsState.usePreferredExplorer();
   return statelessTransactionLink(type, payload, chain, preferredExplorer);
