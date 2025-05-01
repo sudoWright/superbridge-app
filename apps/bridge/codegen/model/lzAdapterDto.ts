@@ -5,9 +5,11 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
+import type { LzAdapterDtoConfirmations } from './lzAdapterDtoConfirmations';
 import type { LzSolanaAdapterDto } from './lzSolanaAdapterDto';
 
 export interface LzAdapterDto {
   adapter: string;
+  confirmations: LzAdapterDtoConfirmations;
   solana?: LzSolanaAdapterDto;
 }

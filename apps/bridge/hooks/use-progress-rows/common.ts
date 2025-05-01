@@ -90,7 +90,7 @@ export const buildWaitStep = (
   }
 
   if (start && end) {
-    const a: WaitStepDone = { duration, done: true };
+    const a: WaitStepDone = { duration: end - start, done: true };
     return a;
   }
 

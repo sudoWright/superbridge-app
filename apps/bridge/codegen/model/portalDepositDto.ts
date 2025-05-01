@@ -23,11 +23,13 @@ export interface PortalDepositDto {
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
   receiveAmount?: string;
+  receiveToken?: string;
   relay?: ConfirmationDtoV2;
   send: ConfirmationDtoV2;
   status: number;
   to: string;
   toChainId: number;
+  token: string;
   type: OptimismTransactionType;
   updatedAt: string;
 }

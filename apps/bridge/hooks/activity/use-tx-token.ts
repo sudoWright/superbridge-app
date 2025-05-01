@@ -114,7 +114,7 @@ export function useTxMultichainToken(tx: Transaction | null | undefined) {
     const t = tokens.data.find((x) => {
       const src = x[from.id];
 
-      const adapter = src?.lz?.adapter || src?.lzV2?.adapter;
+      const adapter = src?.lzV2?.adapter;
       if (!adapter) {
         return false;
       }

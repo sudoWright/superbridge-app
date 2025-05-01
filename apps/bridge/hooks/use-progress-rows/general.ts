@@ -10,6 +10,7 @@ import {
   isWithdrawal,
 } from "../../utils/guards";
 import { useTxAmountOutput } from "../activity/use-tx-amount-output";
+import { useTxDuration } from "../activity/use-tx-duration";
 import { useTxFromTo } from "../activity/use-tx-from-to";
 import { ActivityStep, buildWaitStep } from "./common";
 
@@ -22,6 +23,7 @@ export const useGeneralProgressRows = (
   const token = useTxMultichainToken(tx);
   const inputAmount = useTxAmount(tx, token?.[chains?.from?.id ?? 0]);
   const outputAmount = useTxAmountOutput(tx, token?.[chains?.to?.id ?? 0]);
+  const duration = useTxDuration(tx);
 
   if (
     !tx ||
@@ -45,7 +47,11 @@ export const useGeneralProgressRows = (
       token,
       amount: inputAmount,
     },
-    buildWaitStep(tx.send.timestamp, tx.receive?.timestamp, tx.duration),
+    buildWaitStep(
+      tx.send.timestamp,
+      tx.receive?.timestamp,
+      duration || tx.duration
+    ),
     {
       label: t("confirmationModal.getAmountOn", {
         to: chains.to.name,

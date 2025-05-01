@@ -95,7 +95,6 @@ export const useBridgeRoutes = () => {
       toToken?.hyperlane?.router,
 
       fromToken?.opBridgedUsdc?.adapter,
-      fromToken?.lz?.adapter,
       fromToken?.sky?.bridge,
     ],
     queryFn: () => {
@@ -142,13 +141,6 @@ export const useBridgeRoutes = () => {
               }
             : undefined,
 
-        lz:
-          fromToken?.lz?.adapter && toToken?.lz?.adapter
-            ? {
-                fromAdapter: fromToken.lz.adapter,
-                toAdapter: toToken.lz.adapter,
-              }
-            : undefined,
         lzV2:
           fromToken?.lzV2 && toToken?.lzV2
             ? {

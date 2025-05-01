@@ -6,7 +6,4 @@
  * OpenAPI spec version: 1.0
  */
 
-export interface LzRouteRequestDto {
-  fromAdapter: string;
-  toAdapter: string;
-}
+export type LzAdapterDtoConfirmations = {[key: string]: number};

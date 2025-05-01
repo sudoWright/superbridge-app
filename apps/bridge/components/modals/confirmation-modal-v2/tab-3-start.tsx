@@ -5,7 +5,7 @@ import { match } from "ts-pattern";
 import { formatUnits } from "viem";
 import { useAccount } from "wagmi";
 
-import { RouteStepType } from "@/codegen/model";
+import { RouteProvider, RouteStepType } from "@/codegen/model";
 import { BridgeInfo } from "@/components/bridge-info";
 import {
   IconArrowUpRight,
@@ -71,6 +71,7 @@ import {
   isRouteTransactionStep,
   isRouteWaitStep,
 } from "@/utils/guards";
+import { lzDurationOverride } from "@/utils/lz-duration-override";
 
 const useNeedsApprove = () => {
   const approvalAddress = useApprovalAddress();
@@ -247,7 +248,10 @@ const usePreSubmissionProgressRows = () => {
 
             if (isRouteWaitStep(x)) {
               const step: WaitStepNotStarted = {
-                duration: x.duration,
+                duration:
+                  route.data?.id === RouteProvider.Lz
+                    ? lzDurationOverride(from, to, fromToken)
+                    : x.duration,
               };
               return step;
             }

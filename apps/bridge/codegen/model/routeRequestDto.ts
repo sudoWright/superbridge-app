@@ -7,7 +7,6 @@
  */
 import type { CcipRouteRequestDto } from './ccipRouteRequestDto';
 import type { HyperlaneRouteRequestDto } from './hyperlaneRouteRequestDto';
-import type { LzRouteRequestDto } from './lzRouteRequestDto';
 import type { LzRouteRequestV2Dto } from './lzRouteRequestV2Dto';
 
 export interface RouteRequestDto {
@@ -23,7 +22,6 @@ export interface RouteRequestDto {
   host: string;
   hyperlane?: HyperlaneRouteRequestDto;
   hyperlaneCustomRoutesId?: string;
-  lz?: LzRouteRequestDto;
   lzV2?: LzRouteRequestV2Dto;
   opBridgedUsdcAdapter?: string;
   recipient: string;

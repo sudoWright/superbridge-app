@@ -20,9 +20,7 @@ export const useLzActivityRequest = (): GetLzActivityDto => {
       domainIds: domains.map((m) => m.id),
       adapters: tokens.data
         .flatMap((x) =>
-          Object.values(x).map(
-            (y: BridgeableTokenDto) => y.lz?.adapter || y.lzV2?.adapter
-          )
+          Object.values(x).map((y: BridgeableTokenDto) => y.lzV2?.adapter)
         )
         .filter(isPresent),
     };

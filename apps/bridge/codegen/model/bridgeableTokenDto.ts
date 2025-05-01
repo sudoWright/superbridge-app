@@ -7,8 +7,8 @@
  */
 import type { CcipPoolDto } from './ccipPoolDto';
 import type { HyperlaneRouterDto } from './hyperlaneRouterDto';
-import type { OpBridgedUsdcDto } from './opBridgedUsdcDto';
 import type { LzAdapterDto } from './lzAdapterDto';
+import type { OpBridgedUsdcDto } from './opBridgedUsdcDto';
 import type { BridgeableTokenDtoOpBridgedUsdcV2 } from './bridgeableTokenDtoOpBridgedUsdcV2';
 import type { SkyBridgeDto } from './skyBridgeDto';
 
@@ -22,7 +22,6 @@ export interface BridgeableTokenDto {
   hyperlane?: HyperlaneRouterDto;
   isSpl2022?: boolean;
   logoURI: string;
-  lz?: OpBridgedUsdcDto;
   lzV2?: LzAdapterDto;
   name: string;
   opBridgedUsdc?: OpBridgedUsdcDto;

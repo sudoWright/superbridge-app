@@ -9,16 +9,16 @@ import type { GetHyperlaneActivityDto } from './getHyperlaneActivityDto';
 import type { GetLzActivityDto } from './getLzActivityDto';
 
 export interface GetActivityV5Dto {
-  acrossDomains: string[];
+  acrossDomains?: string[];
   ccipDomains?: string[];
-  cctpDomains: string[];
+  cctpDomains?: string[];
   /** @nullable */
-  cursor: string | null;
-  deploymentIds: string[];
+  cursor?: string | null;
+  deploymentIds?: string[];
   ecoDomains?: string[];
   evmAddress?: string;
   hyperlane?: GetHyperlaneActivityDto;
-  id?: string;
+  id: string;
   lz?: GetLzActivityDto;
   opInteropDomains?: string[];
   relayChainIds?: number[];

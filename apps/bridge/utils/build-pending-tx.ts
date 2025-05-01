@@ -27,6 +27,8 @@ import { Token } from "@/types/token";
 import { isArbitrum, isOptimism } from "@/utils/deployments/is-mainnet";
 import { isEth } from "@/utils/tokens/is-eth";
 
+import { lzDurationOverride } from "./lz-duration-override";
+
 export const buildPendingTx = (
   deployment: DeploymentDto | null,
   sender: string,
@@ -145,7 +147,7 @@ export const buildPendingTx = (
       receiveAmount: receiveAmount.toString(),
       type: "lz-bridge",
       receive: undefined,
-      duration: 1000 * 60 * 2,
+      duration: lzDurationOverride(from, to, fromToken),
 
       from: sender,
       fromEid: fromDomain.eId,

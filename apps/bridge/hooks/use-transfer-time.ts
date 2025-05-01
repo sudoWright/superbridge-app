@@ -1,19 +1,33 @@
+import { RouteProvider } from "@/codegen/model";
 import { isRouteQuote, isRouteWaitStep } from "@/utils/guards";
+import { lzDurationOverride } from "@/utils/lz-duration-override";
 
 import { Period, getPeriod } from "../utils/get-period";
 import { useSelectedBridgeRoute } from "./routes/use-selected-bridge-route";
+import { useSelectedToken } from "./tokens";
+import { useFromChain, useToChain } from "./use-chain";
 import { useTransformPeriodText } from "./use-transform-period-text";
 
 export const useApproxTotalBridgeTimeForRoute = (
   route: ReturnType<typeof useSelectedBridgeRoute>
 ) => {
+  const token = useSelectedToken();
+  const from = useFromChain();
+  const to = useToChain();
+
   let data: null | Period = null;
 
   if (route.data?.result && isRouteQuote(route.data.result)) {
-    const ms = route.data?.result.steps.reduce(
-      (accum, x) => (isRouteWaitStep(x) ? x.duration + accum : accum),
-      0
-    );
+    let ms = 0;
+    if (route.data.id === RouteProvider.Lz) {
+      ms = lzDurationOverride(from, to, token);
+    } else {
+      ms = route.data.result.steps.reduce(
+        (accum, x) => (isRouteWaitStep(x) ? x.duration + accum : accum),
+        0
+      );
+    }
+
     data = getPeriod(ms / 1000);
   }
 

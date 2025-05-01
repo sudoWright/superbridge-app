@@ -24,10 +24,12 @@ export interface BridgeWithdrawalDto {
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
   receiveAmount?: string;
+  receiveToken?: string;
   send: ConfirmationDtoV2;
   status: number;
   to: string;
   toChainId: number;
+  token: string;
   type: OptimismTransactionType;
   updatedAt: string;
   withdrawal: ConfirmationDtoV2;
