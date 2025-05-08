@@ -51,6 +51,7 @@ export const TokenIcon = ({
 const nativeTokenIconMap: { [symbol: string]: string | undefined } = {
   ETH: "/img/networks/ethereum.svg",
   SOL: "/img/networks/solana.png",
+  USDe: "/img/gas-tokens/usde.png",
 };
 
 export const NativeTokenIcon = ({
