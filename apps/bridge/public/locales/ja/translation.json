@@ -105,7 +105,8 @@
     "remainingHours_one": "残り~{{count}}時間",
     "remainingHours_other": "残り~{{count}}時間",
     "remainingDays_one": "残り~{{count}}日",
-    "remainingDays_other": "残り~{{count}}日"
+    "remainingDays_other": "残り~{{count}}日",
+    "findANetwork": "検索"
   },
 
   "tokens": {

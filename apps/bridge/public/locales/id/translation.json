@@ -105,7 +105,8 @@
     "remainingHours_one": "~{{count}} jam tersisa",
     "remainingHours_other": "~{{count}} jam tersisa",
     "remainingDays_one": "~{{count}} hari tersisa",
-    "remainingDays_other": "~{{count}} hari tersisa"
+    "remainingDays_other": "~{{count}} hari tersisa",
+    "findANetwork": "Cari"
   },
 
   "tokens": {

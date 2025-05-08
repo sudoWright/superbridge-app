@@ -29,11 +29,14 @@ interface SettingsState {
 
   slippage: number;
   setSlippage: (slippage: number) => void;
+
+  recentChainIds: number[];
+  addRecentChainId: (id: number) => void;
 }
 
 const SettingsState = create<SettingsState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       preferredExplorer: "etherscan",
       setPreferredExplorer: (preferredExplorer) => set({ preferredExplorer }),
 
@@ -51,6 +54,16 @@ const SettingsState = create<SettingsState>()(
 
       slippage: 1,
       setSlippage: (slippage) => set({ slippage }),
+
+      recentChainIds: [],
+      addRecentChainId: (chainId) => {
+        const recentChainIds = [...get().recentChainIds].filter(
+          (id) => id !== chainId
+        );
+
+        recentChainIds.unshift(chainId);
+        set({ recentChainIds: recentChainIds.slice(0, 8) });
+      },
     }),
     {
       name: "settings",

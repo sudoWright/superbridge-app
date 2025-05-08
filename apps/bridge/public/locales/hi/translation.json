@@ -105,7 +105,8 @@
     "remainingHours_one": "~{{count}} घंटा शेष",
     "remainingHours_other": "~{{count}} घंटे शेष",
     "remainingDays_one": "~{{count}} दिन शेष",
-    "remainingDays_other": "~{{count}} दिन शेष"
+    "remainingDays_other": "~{{count}} दिन शेष",
+    "findANetwork": "खोजें"
   },
 
   "tokens": {

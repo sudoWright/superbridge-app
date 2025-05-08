@@ -20,7 +20,7 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
 
   if (process.env["NODE_ENV"] === "development") {
     // change this to load different apps
-    domain = "testnets.superbridge.app";
+    domain = "superbridge.app";
   }
 
   const config = await bridgeControllerGetBridgeConfigByDomainV4({

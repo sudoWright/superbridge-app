@@ -105,7 +105,8 @@
     "remainingHours_one": "~{{count}} heure restante",
     "remainingHours_other": "~{{count}} heures restantes",
     "remainingDays_one": "~{{count}} jour restant",
-    "remainingDays_other": "~{{count}} jours restants"
+    "remainingDays_other": "~{{count}} jours restants",
+    "findANetwork": "Rechercher"
   },
 
   "tokens": {

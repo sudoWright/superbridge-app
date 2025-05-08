@@ -105,7 +105,8 @@
     "remainingHours_one": "~{{count}} ชั่วโมงที่เหลือ",
     "remainingHours_other": "~{{count}} ชั่วโมงที่เหลือ",
     "remainingDays_one": "~{{count}} วันที่เหลือ",
-    "remainingDays_other": "~{{count}} วันที่เหลือ"
+    "remainingDays_other": "~{{count}} วันที่เหลือ",
+    "findANetwork": "ค้นหา"
   },
 
   "tokens": {

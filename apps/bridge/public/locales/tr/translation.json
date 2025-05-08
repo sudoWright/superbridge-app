@@ -105,7 +105,8 @@
     "remainingHours_one": "~{{count}} saat kaldı",
     "remainingHours_other": "~{{count}} saat kaldı",
     "remainingDays_one": "~{{count}} gün kaldı",
-    "remainingDays_other": "~{{count}} gün kaldı"
+    "remainingDays_other": "~{{count}} gün kaldı",
+    "findANetwork": "Ara"
   },
 
   "tokens": {

@@ -61,6 +61,7 @@ export const TokenNetworkSelectorModal = () => {
       if (chain.id === to?.id) {
         trackEvent({ event: "to-chain-select", name: from!.name });
         setToChainId(from!.id);
+        setDisplayTokenNetworkSelector(false);
         return;
       }
 

@@ -105,7 +105,8 @@
     "remainingHours_one": "Còn ~{{count}} giờ",
     "remainingHours_other": "Còn ~{{count}} giờ",
     "remainingDays_one": "Còn ~{{count}} ngày",
-    "remainingDays_other": "Còn ~{{count}} ngày"
+    "remainingDays_other": "Còn ~{{count}} ngày",
+    "findANetwork": "Tìm kiếm"
   },
 
   "tokens": {

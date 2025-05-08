@@ -10,6 +10,7 @@ import {
   moltenTheme,
   shapeTheme,
 } from "@/config/card-themes";
+import { CHAIN_IDS } from "@/constants/chain-ids";
 import { useHyperlaneMailboxes } from "@/hooks/hyperlane/use-hyperlane-mailboxes";
 
 import { NetworkIcon } from "./network-icon";
@@ -63,7 +64,7 @@ export const ChainCard = ({
         transition: { x: { type: "spring", stiffness: 600, damping: 8 } },
       }}
       className={clsx(
-        "relative w-full  aspect-[3.25/4] shrink-0 flex flex-col shrink-0 cursor-pointer overflow-hidden rounded-2xl shadow-sm",
+        "relative w-full  aspect-[3.25/4] shrink-0 flex flex-col shrink-0 cursor-pointer overflow-hidden rounded-2xl lg:rounded-3xl shadow-sm",
         theme.card.className
       )}
     >
@@ -113,6 +114,16 @@ export const ChainCard = ({
         >
           {chain.name}
         </h3>
+
+        {/* {CHAIN_IDS.conduit.includes(chain.id) && (
+          <span className={clsx(theme.card.title)}>Conduit</span>
+        )}
+        {CHAIN_IDS.altLayer.includes(chain.id) && (
+          <span className={clsx(theme.card.title)}>Alt Layer</span>
+        )}
+        {CHAIN_IDS.alchemy.includes(chain.id) && (
+          <span className={clsx(theme.card.title)}>Alchemy</span>
+        )} */}
 
         {comingSoon && (
           <span className="rounded-full absolute bottom-4 py-1 px-2 py-0 text-[9px] bg-black/30 text-white leading-none inline-flex">

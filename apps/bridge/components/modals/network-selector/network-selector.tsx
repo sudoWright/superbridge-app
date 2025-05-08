@@ -1,10 +1,28 @@
-import { motion } from "framer-motion";
+import clsx from "clsx";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDebounce } from "use-debounce";
 
 import { ChainDto } from "@/codegen/model";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { CHAIN_IDS } from "@/constants/chain-ids";
+import { useIsHyperlanePlayground } from "@/hooks/apps/use-is-hyperlane";
+import { useIsLzPlayground } from "@/hooks/apps/use-is-lz";
+import { useIsUltra } from "@/hooks/apps/use-is-superbridge";
+import { useSettingsState } from "@/state/settings";
 
 import { ChainCard } from "../../chain-card";
-import { IconClose } from "../../icons";
+import {
+  IconClose,
+  IconEVM,
+  IconEverything,
+  IconPopular,
+  IconSVM,
+  IconSearch,
+  IconSuperchain,
+} from "../../icons";
 
 // Animations
 const container = {
@@ -30,6 +48,45 @@ const container = {
   },
 };
 
+const searchContainer = {
+  hidden: {
+    opacity: 0,
+    scale: 0.85,
+    transition: {
+      type: "easeIn",
+      duration: 0.15,
+    },
+  },
+  show: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 20,
+    },
+  },
+};
+
+const searchInput = {
+  hidden: {
+    width: "240px",
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 30,
+    },
+  },
+  show: {
+    width: "100%",
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 30,
+    },
+  },
+};
+
 const PlacehoderItem = {
   hidden: { opacity: 0, scale: 0.85 },
   show: {
@@ -43,6 +100,162 @@ const PlacehoderItem = {
   },
 };
 
+const filterContainer = {
+  hidden: {
+    opacity: 0,
+    transition: {
+      type: "easeIn",
+      duration: 0.15,
+    },
+  },
+  show: {
+    opacity: 1,
+    transition: {
+      type: "easeIn",
+      duration: 0.15,
+    },
+  },
+};
+
+const useHasFilters = (chains: ChainDto[]) => {
+  const isUltra = useIsUltra();
+  const isLz = useIsLzPlayground();
+  const isHl = useIsHyperlanePlayground();
+
+  return (isUltra || isLz || isHl) && chains.length > 8;
+};
+
+type Filter = "superchain" | "svm" | "popular" | "evm" | "everything";
+
+const filterOptions: {
+  [f in Filter]: {
+    label: string;
+    icon: JSX.Element;
+    fn: (chain: Partial<ChainDto>) => boolean;
+  };
+} = {
+  superchain: {
+    label: "Superchain",
+    icon: (
+      <IconSuperchain className="w-6 h-6 fill-foreground relative z-10 transform-gpu" />
+    ),
+    fn: (c) => CHAIN_IDS.superchain.includes(c.id ?? 0),
+  },
+  svm: {
+    label: "SVM",
+    icon: (
+      <IconSVM className="w-6 h-6 fill-foreground relative z-10 transform-gpu" />
+    ),
+    fn: (c) => !!c.solana,
+  },
+  popular: {
+    label: "Popular",
+    icon: (
+      <IconPopular className="w-6 h-6 fill-foreground relative z-10 transform-gpu" />
+    ),
+    fn: (c) => CHAIN_IDS.popular.includes(c.id ?? 0),
+  },
+  evm: {
+    label: "EVM",
+    icon: (
+      <IconEVM className="w-6 h-6 fill-foreground relative z-10 transform-gpu" />
+    ),
+    fn: (c) => !c.solana,
+  },
+  everything: {
+    label: "Everything",
+    icon: (
+      <IconEverything className="w-6 h-6 fill-foreground relative z-10 transform-gpu" />
+    ),
+    fn: (_c) => true,
+  },
+};
+
+const Filters = ({
+  chains,
+  activeFilter,
+  onSelectFilter,
+  defaultFilter,
+}: {
+  chains: ChainDto[];
+  activeFilter: Filter | null;
+  defaultFilter: Filter | null;
+  onSelectFilter: (f: Filter | null) => void;
+}) => {
+  const filters: Filter[] = [];
+
+  if (defaultFilter && chains.find((c) => filterOptions[defaultFilter].fn(c))) {
+    filters.push(defaultFilter);
+  }
+
+  if (
+    defaultFilter !== "superchain" &&
+    chains.find((c) => filterOptions.superchain.fn(c))
+  ) {
+    filters.push("superchain");
+  }
+
+  if (
+    defaultFilter !== "popular" &&
+    chains.find((c) => filterOptions.popular.fn(c))
+  ) {
+    filters.push("popular");
+  }
+
+  if (
+    chains.find((c) => filterOptions.svm.fn(c)) &&
+    chains.find((c) => filterOptions.evm.fn(c))
+  ) {
+    if (defaultFilter !== "evm") {
+      filters.push("evm");
+    }
+    if (defaultFilter !== "svm") {
+      filters.push("svm");
+    }
+  }
+
+  if (defaultFilter !== "everything") {
+    filters.push("everything");
+  }
+
+  return (
+    <div className="flex items-center justify-start md:justify-center gap-1 overflow-x-auto scroll-smooth snap-x snap-mandatory scroll-ps-6 scroll-pe-6 scroll-px-6 px-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      {filters.map((f) => (
+        <Button
+          key={f}
+          className="flex items-center rounded-full gap-2 relative overflow-hidden bg-transparent pr-5 snap-start shrink-0 transform-gpu shadow-none"
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelectFilter(f);
+          }}
+        >
+          <div
+            className={clsx(
+              "absolute inset-0 bg-card transform-gpu",
+              f === activeFilter && "opacity-100",
+              f !== activeFilter && "opacity-30"
+            )}
+          ></div>
+          <>{filterOptions[f].icon}</>
+          <span className="text-foreground text-sm font-button relative z-10 transform-gpu">
+            {filterOptions[f].label}
+          </span>
+        </Button>
+      ))}
+    </div>
+  );
+};
+
+const useDefaultFilter = (): Filter | null => {
+  const isUltra = useIsUltra();
+  const isLz = useIsLzPlayground();
+  const isHl = useIsHyperlanePlayground();
+
+  if (isUltra) return "superchain";
+  if (isLz || isHl) return "popular";
+  return null;
+};
+
 export const NetworkSelector = ({
   onSelect,
   onClose,
@@ -52,13 +265,38 @@ export const NetworkSelector = ({
   onSelect: (n: ChainDto) => void;
   onClose: () => void;
   networks: ChainDto[];
-  comingSoonNetworks: Pick<ChainDto, "id" | "name">[];
+  comingSoonNetworks: (Pick<ChainDto, "id" | "name"> & { comingSoon: true })[];
 }) => {
   const { t } = useTranslation();
 
+  const defaultFilter = useDefaultFilter();
+  const [activeFilter, setActiveFilter] = useState<Filter | null>(
+    defaultFilter
+  );
+  const hasFilters = useHasFilters(networks);
+
+  const hasSearch = networks.length > 8;
+  const [isSearching, setIsSearching] = useState(false);
+  const [search, setSearch] = useState("");
+  const [debouncedSearch] = useDebounce(search, 100);
+  const recentChainIds = useSettingsState.useRecentChainIds();
+  const addRecentChainId = useSettingsState.useAddRecentChainId();
+
+  const activeNetworks = [...networks, ...comingSoonNetworks].filter(
+    (chain) => {
+      if (isSearching) {
+        if (!debouncedSearch) return recentChainIds.includes(chain.id);
+        return chain.name.toLowerCase().includes(debouncedSearch.toLowerCase());
+      }
+
+      if (activeFilter) return filterOptions[activeFilter].fn(chain);
+      return true;
+    }
+  );
+
   return (
     <main
-      className="flex items-start justify-center scroll-smooth overflow-y-scroll w-screen h-dvh fixed inset-0 px-2 md:px-0 py-16 md:py-20 z-[25]"
+      className="flex items-start justify-center scroll-smooth overflow-y-scroll w-screen h-dvh fixed inset-0 px-0 py-20 z-[25]"
       key="bridgeMain"
       onClick={onClose}
     >
@@ -77,36 +315,142 @@ export const NetworkSelector = ({
         initial={"hidden"}
         animate={"show"}
         exit={"hidden"}
-        className="flex flex-col items-center gap-10 w-full"
+        className="flex flex-col items-center w-full"
       >
-        <div className="flex items-center gap-3 bg-card px-6 py-3 rounded-full shadow-sm">
-          <h1 className="text-2xl font-heading">
-            {t("networkSelectorModal.title")}
-          </h1>
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            variants={searchContainer}
+            initial="hidden"
+            animate="show"
+            exit="hidden"
+            className="relative w-full flex justify-center px-6 pb-10 lg:pb-16"
+            key="search-container"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {hasSearch && (
+              <motion.div
+                variants={searchInput}
+                initial={isSearching ? "show" : "hidden"}
+                animate={isSearching ? "show" : "hidden"}
+                className="relative max-w-lg"
+              >
+                {isSearching ? (
+                  <div className="flex items-center w-full h-14 bg-card rounded-full pl-6 pr-4 leading-none">
+                    <IconSearch className="w-4 h-4 fill-foreground" />
+                    <Input
+                      autoFocus
+                      className="flex-1 bg-transparent border-none shadow-none outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:ring-0 text-foreground text-lg leading-none"
+                      placeholder={t("activity.findANetwork")}
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                    />
+                    <button
+                      className="ml-2 rounded-full transition-all hover:bg-muted w-5 h-5 flex items-center justify-center"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSearch("");
+                        setIsSearching(false);
+                      }}
+                    >
+                      <IconClose className="w-2.5 h-2.5 fill-muted-foreground" />
+                    </button>
+                  </div>
+                ) : (
+                  <div
+                    className="flex items-center w-full h-14 bg-card rounded-full pl-6 pr-4 leading-none min-w-[180px] cursor-pointer hover:bg-muted transition"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsSearching(true);
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    aria-label="Find a network"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        setIsSearching(true);
+                      }
+                    }}
+                  >
+                    <IconSearch className="w-4 h-4 fill-foreground shrink-0" />
+                    <span className="text-foreground text-lg whitespace-nowrap font-button ml-4">
+                      {t("activity.findANetwork")}
+                    </span>
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </motion.div>
+        </AnimatePresence>
+        <AnimatePresence mode="wait">
+          {!isSearching && hasSearch && hasFilters && (
+            <motion.div
+              variants={filterContainer}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="w-full pb-6 lg:pb-8"
+              key="filter-container"
+            >
+              <Filters
+                chains={networks}
+                activeFilter={activeFilter}
+                defaultFilter={defaultFilter}
+                onSelectFilter={(f) => {
+                  if (f === activeFilter) return;
+                  setActiveFilter(f);
+                }}
+              />
+            </motion.div>
+          )}
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full px-4 max-w-3xl">
-          {networks.map((chain) => (
-            <ChainCard
-              key={chain.id}
-              chain={chain}
-              onSelect={(e) => {
-                e.stopPropagation();
-                onSelect(chain);
-              }}
-            />
-          ))}
-          {comingSoonNetworks.map((chain) => (
-            <ChainCard
-              key={chain.id}
-              chain={chain}
-              onSelect={(e) => e.stopPropagation()}
-              comingSoon
-            />
-          ))}
-          {comingSoonNetworks.length + networks.length < 4 &&
-            [...Array(4 - (comingSoonNetworks.length + networks.length))].map(
-              (_, i) => {
+          {isSearching && !search && recentChainIds.length > 0 && (
+            <motion.div
+              variants={filterContainer}
+              initial="hidden"
+              animate="show"
+              exit="hidden"
+              className="w-full flex justify-center pb-6 lg:pb-8"
+              key="heading-container"
+            >
+              <div className="relative rounded-full px-5 py-3 overflow-hidden">
+                <div className="absolute inset-0 bg-card opacity-30"></div>
+                <h3 className="relative z-10 text-sm font-heading">
+                  Recent searches
+                </h3>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full px-6 max-w-5xl">
+          <motion.div
+            key={`${debouncedSearch}-${activeFilter}-${isSearching}`}
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="contents"
+          >
+            {activeNetworks.map((chain) => (
+              <ChainCard
+                key={chain.id}
+                chain={chain}
+                onSelect={(e) => {
+                  e.stopPropagation();
+                  if ("comingSoon" in chain) {
+                    return;
+                  }
+
+                  if (debouncedSearch) {
+                    addRecentChainId(chain.id);
+                  }
+
+                  onSelect(chain);
+                }}
+              />
+            ))}
+
+            {activeNetworks.length < 8 &&
+              [...Array(8 - activeNetworks.length)].map((_, i) => {
                 return (
                   <motion.div
                     variants={PlacehoderItem}
@@ -114,8 +458,8 @@ export const NetworkSelector = ({
                     key={i}
                   ></motion.div>
                 );
-              }
-            )}
+              })}
+          </motion.div>
         </div>
       </motion.div>
     </main>

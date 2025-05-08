@@ -105,7 +105,8 @@
     "remainingHours_one": "~{{count}} hour remaining",
     "remainingHours_other": "~{{count}} hours remaining",
     "remainingDays_one": "~{{count}} day remaining",
-    "remainingDays_other": "~{{count}} days remaining"
+    "remainingDays_other": "~{{count}} days remaining",
+    "findANetwork": "Find a network"
   },
 
   "tokens": {

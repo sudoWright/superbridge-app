@@ -105,7 +105,8 @@
     "remainingHours_one": "약 {{count}}시간 남음",
     "remainingHours_other": "약 {{count}}시간 남음",
     "remainingDays_one": "약 {{count}}일 남음",
-    "remainingDays_other": "약 {{count}}일 남음"
+    "remainingDays_other": "약 {{count}}일 남음",
+    "findANetwork": "검색"
   },
 
   "tokens": {

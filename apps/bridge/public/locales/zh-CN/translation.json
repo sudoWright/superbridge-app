@@ -105,7 +105,8 @@
     "remainingHours_one": "剩余 ~{{count}} 小时",
     "remainingHours_other": "剩余 ~{{count}} 小时",
     "remainingDays_one": "剩余 ~{{count}} 天",
-    "remainingDays_other": "剩余 ~{{count}} 天"
+    "remainingDays_other": "剩余 ~{{count}} 天",
+    "findANetwork": "搜索"
   },
 
   "tokens": {
