@@ -14,7 +14,6 @@ export interface LzBridgeV2Dto {
   duration: number;
   from: string;
   fromChainId: number;
-  fromEid: number;
   id: string;
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
@@ -23,7 +22,6 @@ export interface LzBridgeV2Dto {
   send: ConfirmationDtoV2;
   to: string;
   toChainId: number;
-  toEid: number;
   token: string;
   type: LzTransactionType;
 }

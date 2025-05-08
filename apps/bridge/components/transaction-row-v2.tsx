@@ -2,7 +2,6 @@ import clsx from "clsx";
 import { formatDistanceToNowStrict } from "date-fns";
 import { useEffect, useState } from "react";
 
-import { ConfirmationDtoV2, TransactionStatus } from "@/codegen/model";
 import { ArbitrumMessageStatus } from "@/constants/arbitrum-message-status";
 import { useIsExpiredAndReturnedBridge } from "@/hooks/across/use-is-expired-and-returned";
 import { useFinalisingTx } from "@/hooks/activity/use-finalising-tx";
@@ -19,22 +18,26 @@ import {
 } from "@/hooks/activity/use-tx-token";
 import { useProviderName } from "@/hooks/providers/use-provider-name";
 import { useModal } from "@/hooks/use-modal";
-import { usePendingTransactions } from "@/state/pending-txs";
+import { useLocalTransactions } from "@/state/local-txs";
 import { Transaction } from "@/types/transaction";
 import { isOptimism } from "@/utils/deployments/is-mainnet";
 import { formatDurationToNow } from "@/utils/get-period";
 import {
   isArbitrumWithdrawal,
   isCctpBridge,
+  isConfirmedFailedTx,
+  isConfirmedSuccessTx,
+  isConfirmedTx,
+  isFailedCall,
   isOptimismForcedWithdrawal,
   isOptimismWithdrawal,
 } from "@/utils/guards";
-import { getInitiatingHash } from "@/utils/initiating-tx-hash";
 
 import { MessageStatus } from "../constants";
 import {
   IconCaretRight,
   IconCheckCircle,
+  IconCloseCircle,
   IconEscapeHatch,
   IconReturnCircle,
   IconSpinner,
@@ -52,7 +55,7 @@ const useNextStateChangeTimestamp = (tx: Transaction) => {
     return null;
   }
 
-  if (!isConfirmed(initiatingTx)) {
+  if (!isConfirmedTx(initiatingTx)) {
     return {
       description: "Submitting bridge",
     };
@@ -72,7 +75,10 @@ const useNextStateChangeTimestamp = (tx: Transaction) => {
       return null;
     }
 
-    if (status === MessageStatus.STATE_ROOT_NOT_PUBLISHED) {
+    if (
+      status === MessageStatus.STATE_ROOT_NOT_PUBLISHED &&
+      isConfirmedTx(withdrawal.send)
+    ) {
       return {
         description:
           !!deployment &&
@@ -80,8 +86,8 @@ const useNextStateChangeTimestamp = (tx: Transaction) => {
           deployment?.contractAddresses.disputeGameFactory
             ? "Waiting for dispute game"
             : "Waiting for state root",
-        timestamp:
-          withdrawal.withdrawal.timestamp + (deployment?.proveDuration ?? 0),
+
+        timestamp: withdrawal.send.timestamp + (deployment?.proveDuration ?? 0),
       };
     }
 
@@ -217,40 +223,29 @@ const ActionRow = ({ tx }: { tx: Transaction }) => {
           <IconTime className="w-4 h-4 fill-muted-foreground animate-wiggle-waggle" />
         </div>
       ) : (
-        isGeneralStatus(status) && (
-          <></>
-          // <Button
-          //   onClick={() => modal.open(getInitiatingHash(tx))}
-          //   size={"xs"}
-          //   variant={"secondary"}
-          // >
-          //   <IconTx className="fill-foreground w-3 h-3 md:w-4 md:h-4" />
-          // </Button>
-        )
+        isGeneralStatus(status) && <></>
       )}
     </div>
   );
 };
 
-type PendingConfirmationDto = {
-  transactionHash: string;
-};
-
-const isConfirmed = (
-  tx: PendingConfirmationDto | ConfirmationDtoV2
-): tx is ConfirmationDtoV2 => {
-  return !!(tx as ConfirmationDtoV2).timestamp;
-};
-
 const useIsSuccessfulBridge = (tx: Transaction) => {
   const finalTx = useFinalisingTx(tx);
-  return finalTx?.status === TransactionStatus.confirmed;
+  return finalTx && isConfirmedSuccessTx(finalTx);
+};
+
+const useIsFailedBridge = (tx: Transaction, index?: number) => {
+  const initialTx = useInitiatingTx(tx);
+  return (
+    !!initialTx && (isConfirmedFailedTx(initialTx) || isFailedCall(initialTx))
+  );
 };
 
 const useIsInProgress = (tx: Transaction) => {
+  const isFailed = useIsFailedBridge(tx);
   const isExpiredAndReturned = useIsExpiredAndReturnedBridge(tx);
   const finalTx = useFinalisingTx(tx);
-  return !isExpiredAndReturned && !finalTx;
+  return !isFailed && !isExpiredAndReturned && !finalTx;
 };
 
 const useAction = (tx: Transaction) => {
@@ -271,8 +266,8 @@ const useAction = (tx: Transaction) => {
     return tx.status === ArbitrumMessageStatus.CONFIRMED ? "finalize" : null;
   }
 
-  if (isCctpBridge(tx)) {
-    return tx.bridge.timestamp + tx.duration < Date.now() ? "mint" : null;
+  if (isCctpBridge(tx) && isConfirmedSuccessTx(tx.send)) {
+    return tx.send.timestamp + tx.duration < Date.now() ? "mint" : null;
   }
 
   return null;
@@ -288,13 +283,15 @@ const useProgressBars = (
     : isOptimismForcedWithdrawal(tx)
       ? tx.withdrawal?.prove
       : null;
-  const pendingFinalises = usePendingTransactions.usePendingFinalises();
+  const pendingFinalises = useLocalTransactions.usePendingFinalises();
+
+  const pendingFinalise = pendingFinalises.find((f) => f.id === tx.id);
 
   const bars: {
     status: "done" | "in-progress" | "not-started";
     name: string;
   }[] = [];
-  if (initiatingTx && isConfirmed(initiatingTx)) {
+  if (initiatingTx && isConfirmedSuccessTx(initiatingTx)) {
     bars.push({ status: "done", name: "initiating" });
   } else {
     bars.push({ status: "in-progress", name: "initiating" });
@@ -303,7 +300,7 @@ const useProgressBars = (
   if (isOptimismWithdrawal(tx) || isOptimismForcedWithdrawal(tx)) {
     if (proveTx) {
       bars.push({ status: "done", name: "prove" });
-    } else if (initiatingTx && !isConfirmed(initiatingTx)) {
+    } else if (initiatingTx && !isConfirmedSuccessTx(initiatingTx)) {
       bars.push({ status: "not-started", name: "prove" });
     } else {
       bars.push({ status: "in-progress", name: "prove" });
@@ -311,7 +308,7 @@ const useProgressBars = (
 
     if (finalisingTx) {
       bars.push({ status: "done", name: "finalise" });
-    } else if (proveTx || pendingFinalises[tx.id]) {
+    } else if (proveTx || pendingFinalise) {
       bars.push({ status: "in-progress", name: "finalise" });
     } else {
       bars.push({ status: "not-started", name: "finalise" });
@@ -320,7 +317,7 @@ const useProgressBars = (
     return bars;
   }
 
-  if (initiatingTx && !isConfirmed(initiatingTx)) {
+  if (initiatingTx && !isConfirmedTx(initiatingTx)) {
     bars.push({ status: "not-started", name: "finalise" });
   } else if (finalisingTx) {
     bars.push({ status: "done", name: "finalise" });
@@ -331,7 +328,13 @@ const useProgressBars = (
   return bars;
 };
 
-export const TransactionRowV2 = ({ tx }: { tx: Transaction }) => {
+export const TransactionRowV2 = ({
+  tx,
+  index,
+}: {
+  tx: Transaction;
+  index: number;
+}) => {
   const token = useTxToken(tx);
   const multichainToken = useTxMultichainToken(tx);
 
@@ -342,6 +345,7 @@ export const TransactionRowV2 = ({ tx }: { tx: Transaction }) => {
 
   const isSuccessful = useIsSuccessfulBridge(tx);
   const isExpiredAndReturned = useIsExpiredAndReturnedBridge(tx);
+  const isFailed = useIsFailedBridge(tx, index);
   const isInProgress = useIsInProgress(tx);
   const bars = useProgressBars(tx);
 
@@ -360,7 +364,7 @@ export const TransactionRowV2 = ({ tx }: { tx: Transaction }) => {
       tabIndex={0}
       onClick={(e) => {
         e.stopPropagation();
-        modal.open(getInitiatingHash(tx));
+        modal.open(tx.id);
       }}
     >
       <TokenIcon
@@ -371,9 +375,7 @@ export const TransactionRowV2 = ({ tx }: { tx: Transaction }) => {
         <div className="flex justify-between items-start">
           <div className="flex flex-col gap-1 lg:gap-0">
             <span className="text-xs lg:text-sm text-muted-foreground leading-none">
-              {timestamp
-                ? `${formatDistanceToNowStrict(timestamp)} ago`
-                : "Just now"}
+              {formatDistanceToNowStrict(timestamp)} ago
             </span>
             <span className="text-2xl lg:text-3xl leading-none">
               {amount?.text}
@@ -436,6 +438,14 @@ export const TransactionRowV2 = ({ tx }: { tx: Transaction }) => {
               <span className="text-xs lg:text-sm">
                 Bridge expired & returned
               </span>
+            </div>
+          </div>
+        )}
+        {isFailed && (
+          <div className="flex justify-between items-center">
+            <div className="flex gap-2 items-center rounded-full border pl-2 pr-3 py-1.5">
+              <IconCloseCircle className="fill-destructive w-4 h-4" />
+              <span className="text-xs lg:text-sm">Bridge failed</span>
             </div>
           </div>
         )}

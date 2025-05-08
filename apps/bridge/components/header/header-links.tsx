@@ -14,7 +14,10 @@ import {
 import { useIsHyperlanePlayground } from "@/hooks/apps/use-is-hyperlane";
 import { useIsLzPlayground } from "@/hooks/apps/use-is-lz";
 import { useIsPepe } from "@/hooks/apps/use-is-pepe";
-import { useIsSuperbridge } from "@/hooks/apps/use-is-superbridge";
+import {
+  useIsSuperbridge,
+  useIsSuperbridgeTestnet,
+} from "@/hooks/apps/use-is-superbridge";
 import { useIsWidget } from "@/hooks/use-is-widget";
 import { useApp } from "@/hooks/use-metadata";
 import { useModal } from "@/hooks/use-modal";
@@ -34,12 +37,14 @@ export function HeaderLinks() {
   const legalModal = useModal("Legal");
   const app = useApp();
   const isSuperbridge = useIsSuperbridge();
+  const isSuperbridgeTestnet = useIsSuperbridgeTestnet();
   const isLz = useIsLzPlayground();
   const isHyperlane = useIsHyperlanePlayground();
   const isPepe = useIsPepe();
   const isWidget = useIsWidget();
 
-  const isPlayground = isSuperbridge || isLz || isHyperlane;
+  const isPlayground =
+    isSuperbridge || isLz || isHyperlane || isSuperbridgeTestnet;
 
   const appLinks = [
     {

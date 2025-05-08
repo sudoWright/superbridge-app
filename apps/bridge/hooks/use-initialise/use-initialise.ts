@@ -2,22 +2,19 @@ import { useEffect } from "react";
 import { useAccountEffect } from "wagmi";
 
 import { useConfigState } from "@/state/config";
-import { usePendingTransactions } from "@/state/pending-txs";
+import { useLocalTransactions } from "@/state/local-txs";
 import { isMainnet, isOptimism } from "@/utils/deployments/is-mainnet";
 
 import { useInitialiseBridgeState } from "../bridge/use-initialise-bridge-state";
 import { useDeployment } from "../deployments/use-deployment";
 import { useActivityEffects } from "../use-activity-effects";
-import { useIsContractAccount } from "../use-is-contract-account";
 import { useInitialiseQueryParams } from "./use-initialise-query-params";
 
 export const useInitialise = () => {
-  const isContractAccount = useIsContractAccount();
-
   const deployment = useDeployment();
   const setEasyMode = useConfigState.useSetEasyMode();
   const setForceViaL1 = useConfigState.useSetForceViaL1();
-  const clearPendingTransactionsStorage = usePendingTransactions.useLogout();
+  const clearPendingTransactionsStorage = useLocalTransactions.useLogout();
 
   useActivityEffects();
   useInitialiseQueryParams();
@@ -28,12 +25,6 @@ export const useInitialise = () => {
       clearPendingTransactionsStorage();
     },
   });
-
-  useEffect(() => {
-    if (isContractAccount === true) {
-      setForceViaL1(false);
-    }
-  }, [isContractAccount]);
 
   // reset settings when changing deployment
   useEffect(() => {

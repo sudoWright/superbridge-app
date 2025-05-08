@@ -3,6 +3,7 @@ import { useMemo } from "react";
 
 import { bridgeControllerGetActivityV5 } from "@/codegen";
 import { ActivityV5Dto } from "@/codegen/model";
+import { Transaction } from "@/types/transaction";
 
 import { useAcrossDomains } from "./across/use-across-domains";
 import { useCcipDomains } from "./ccip/use-ccip-domains";
@@ -99,7 +100,8 @@ export const useTransactions = () => {
 
   return {
     transactions: useMemo(() => {
-      return data?.pages.flatMap((p) => p.transactions) ?? [];
+      return (data?.pages.flatMap((p) => p.transactions) ??
+        []) as Transaction[];
       // const txs = [
       //   // ...(process.env.NODE_ENV === "development" ? MOCK_TRANSACTIONS : []),
       //   ...(data?.pages.flatMap((p) => p.transactions) ?? []),

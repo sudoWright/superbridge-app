@@ -1,15 +1,15 @@
 import { createSelectorHooks } from "auto-zustand-selectors-hook";
-import { Address } from "viem";
 import { createStore } from "zustand/vanilla";
 
+import { Confirmation } from "@/types/transaction";
+
 export type BridgeState = {
-  approveTransactionHash: Address | null;
-  approveTransactionHashTimestamp: number;
-  approveGasTokenTransactionHash: Address | null;
-  bridgeTransactionHash: string | null;
+  approveConfirmation: Confirmation | null;
+  approveGasTokenConfirmation: Confirmation | null;
   waitingForBridgeSignature: boolean;
   waitingForApproveSignature: boolean;
   waitingForApproveGasTokenSignature: boolean;
+  bridgeSubmitted: boolean;
 
   confirmationModalOpen: boolean;
   confirmationModalExtraTabs: ConfirmationModalExtraTabs[];
@@ -22,12 +22,12 @@ export type ConfirmationModalExtraTabs =
   | "expensive-gas";
 
 export type BridgeActions = {
-  setApproveTransactionHash: (hash: Address | null) => void;
-  setApproveGasTokenTransactionHash: (hash: Address | null) => void;
-  setBridgeTransactionHash: (hash: string | null) => void;
+  setApproveConfirmation: (c: Confirmation | null) => void;
+  setApproveGasTokenConfirmation: (c: Confirmation | null) => void;
   setWaitingForBridgeSignature: (bool: boolean) => void;
   setWaitingForApproveSignature: (bool: boolean) => void;
   setWaitingForApproveGasTokenSignature: (bool: boolean) => void;
+  setBridgeSubmitted: (b: boolean) => void;
   reset: () => void;
 
   openConfirmationModal: () => void;
@@ -37,10 +37,9 @@ export type BridgeActions = {
 export type BridgeStore = BridgeState & BridgeActions;
 
 export const defaultInitState: BridgeState = {
-  approveTransactionHash: null,
-  approveTransactionHashTimestamp: 0,
-  approveGasTokenTransactionHash: null,
-  bridgeTransactionHash: null,
+  approveConfirmation: null,
+  approveGasTokenConfirmation: null,
+  bridgeSubmitted: false,
   waitingForApproveGasTokenSignature: false,
   waitingForApproveSignature: false,
   waitingForBridgeSignature: false,
@@ -54,19 +53,18 @@ export const createBridgeStore = (
 ) => {
   return createStore<BridgeStore>()((set, get) => ({
     ...initState,
-    setApproveGasTokenTransactionHash: (approveGasTokenTransactionHash) =>
+    setApproveConfirmation: (approveConfirmation) =>
       set({
-        approveGasTokenTransactionHash,
+        approveConfirmation,
         waitingForApproveGasTokenSignature: false,
       }),
-    setApproveTransactionHash: (approveTransactionHash) =>
+    setApproveGasTokenConfirmation: (approveGasTokenConfirmation) =>
       set({
-        approveTransactionHash,
-        waitingForApproveSignature: false,
-        approveTransactionHashTimestamp: Date.now(),
+        approveGasTokenConfirmation,
+        waitingForApproveGasTokenSignature: false,
       }),
-    setBridgeTransactionHash: (bridgeTransactionHash) =>
-      set({ bridgeTransactionHash, waitingForBridgeSignature: false }),
+    setBridgeSubmitted: (bridgeSubmitted) =>
+      set({ bridgeSubmitted, waitingForBridgeSignature: false }),
     setWaitingForBridgeSignature: (waitingForBridgeSignature) =>
       set({ waitingForBridgeSignature }),
     setWaitingForApproveSignature: (waitingForApproveSignature) =>

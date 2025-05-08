@@ -1,6 +1,5 @@
 import { Transaction } from "@/types/transaction";
 import {
-  isArbitrumForcedWithdrawal,
   isArbitrumWithdrawal,
   isDeposit,
   isLzBridge,
@@ -34,7 +33,6 @@ export const useTxDuration = (
     );
 
   if (isArbitrumWithdrawal(tx)) return deployment?.finalizeDuration;
-  if (isArbitrumForcedWithdrawal(tx)) return 0;
   if (isLzBridge(tx)) {
     return lzDurationOverride(chains?.from, chains?.to, token);
   }

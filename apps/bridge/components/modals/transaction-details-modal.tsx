@@ -22,9 +22,9 @@ import { useProgressRows } from "@/hooks/use-progress-rows";
 import { isWaitStep } from "@/hooks/use-progress-rows/common";
 import { useTransactions } from "@/hooks/use-transactions";
 import { useTransformPeriodText } from "@/hooks/use-transform-period-text";
-import { usePendingTransactions } from "@/state/pending-txs";
+import { useLocalTransactions } from "@/state/local-txs";
+import { Transaction } from "@/types/transaction";
 import { getPeriod } from "@/utils/get-period";
-import { getInitiatingHash } from "@/utils/initiating-tx-hash";
 
 import { BridgeInfo } from "../bridge-info";
 import { IconArrowUpRight, IconEscapeHatch, IconHelp } from "../icons";
@@ -41,19 +41,35 @@ import {
 } from "../ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 
-const useTransactionByInitiatingHash = (hash: string | undefined) => {
+const useTransactionById = (id: string | undefined) => {
   const { transactions } = useTransactions();
-  const pendingTransactions = usePendingTransactions.useTransactions();
+  const pendingTransactions = useLocalTransactions.useTransactions();
   return (
-    transactions.find((x) => getInitiatingHash(x) === hash) ||
-    pendingTransactions.find((x) => getInitiatingHash(x) === hash)
+    transactions.find((x) => id === x.id) ||
+    pendingTransactions.find((x) => id === x.id)
+  );
+};
+
+const Rows = ({ tx }: { tx: Transaction | undefined }) => {
+  const rows = useProgressRows(tx ?? null);
+
+  return (
+    <>
+      {rows?.map((item) => (
+        <LineItem
+          key={isWaitStep(item) ? item.duration.toString() : item.label}
+          step={item}
+          tx={tx!}
+        />
+      ))}
+    </>
   );
 };
 
 const Content = () => {
   const { t } = useTranslation();
   const modal = useModal("TransactionDetails");
-  const tx = useTransactionByInitiatingHash(modal.data);
+  const tx = useTransactionById(modal.data);
 
   const multichainToken = useTxMultichainToken(tx);
   const token = useTxToken(tx);
@@ -77,8 +93,6 @@ const Content = () => {
     {},
     getPeriod((duration ?? 1) / 1000)
   );
-
-  const rows = useProgressRows(tx ?? null);
 
   const helpCenterLink = useHelpCenterLinkByProvider(provider);
   const providerExplorerLink = useTxProviderExplorerLink(tx);
@@ -144,13 +158,7 @@ const Content = () => {
 
           <TabsContent value="steps">
             <div className="flex flex-col p-5 pt-2 gap-1">
-              {rows?.map((item) => (
-                <LineItem
-                  key={isWaitStep(item) ? item.duration.toString() : item.label}
-                  step={item}
-                  tx={tx!}
-                />
-              ))}
+              <Rows tx={tx} />
             </div>
           </TabsContent>
           <TabsContent value="info">

@@ -1,7 +1,7 @@
 import { BridgeableTokenDto, RouteProvider } from "@/codegen/model";
 import { isStargateToken } from "@/utils/tokens/is-stargate-token";
 
-const names = {
+export const providerNames = {
   [RouteProvider.Across]: "Across",
   [RouteProvider.Cctp]: "CCTP",
   [RouteProvider.ArbitrumDeposit]: "Native Bridge",
@@ -29,5 +29,5 @@ export const useProviderName = (
     return "Stargate";
   }
 
-  return names[provider];
+  return providerNames[provider];
 };

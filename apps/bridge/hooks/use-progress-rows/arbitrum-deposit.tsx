@@ -1,14 +1,38 @@
 import { useTranslation } from "react-i18next";
+import { useChainId } from "wagmi";
 
 import { DeploymentDto } from "@/codegen/model";
+import { Button } from "@/components/ui/button";
 import { useTxAmount } from "@/hooks/activity/use-tx-amount";
 import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
 import { useChain } from "@/hooks/use-chain";
-import { usePendingTransactions } from "@/state/pending-txs";
-import { Transaction } from "@/types/transaction";
+import { useLocalTransactions } from "@/state/local-txs";
+import { ArbitrumDepositBridge, Transaction } from "@/types/transaction";
 
-import { isArbitrumDeposit } from "../../utils/guards";
-import { ActivityStep, ButtonComponent, buildWaitStep } from "./common";
+import { isArbitrumDeposit, isConfirmedTx } from "../../utils/guards";
+import { useRedeemArbitrum } from "../arbitrum/use-arbitrum-redeem";
+import { useSwitchChain } from "../use-switch-chain";
+import { ActivityStep, buildWaitStep } from "./common";
+
+const FinaliseButton =
+  (tx: ArbitrumDepositBridge | null, deployment: DeploymentDto | null) =>
+  () => {
+    const { t } = useTranslation();
+    const redeem = useRedeemArbitrum(tx);
+    const switchChain = useSwitchChain();
+    const chainId = useChainId();
+    const l2 = useChain(deployment?.l2ChainId);
+
+    return chainId === l2?.id ? (
+      <Button className="rounded-full" onClick={redeem.write} size={"sm"}>
+        {t("buttons.redeem")}
+      </Button>
+    ) : (
+      <Button onClick={() => switchChain(l2!)} size={"sm"}>
+        {t("buttons.switchChain")}
+      </Button>
+    );
+  };
 
 export const useArbitrumDepositProgressRows = (
   tx: Transaction | null,
@@ -17,40 +41,40 @@ export const useArbitrumDepositProgressRows = (
   const { t } = useTranslation();
   const l1 = useChain(deployment?.l1ChainId);
   const l2 = useChain(deployment?.l2ChainId);
-  const pendingFinalises = usePendingTransactions.usePendingFinalises();
+  const pendingFinalises = useLocalTransactions.usePendingFinalises();
   const token = useTxMultichainToken(tx);
-  const inputAmount = useTxAmount(tx, token?.[l1?.id ?? 0]);
   const outputAmount = useTxAmount(tx, token?.[l2?.id ?? 0]);
 
   if (!tx || !isArbitrumDeposit(tx) || !deployment || !l1 || !l2) {
     return null;
   }
 
+  const pendingFinalise = pendingFinalises.find((f) => f.id === tx.id);
+
   const receiveLabel = t("confirmationModal.getAmountOn", {
     to: l2.name,
     formatted: outputAmount?.text,
   });
 
-  const receive = tx.relay
+  const receive = tx.receive
     ? {
         label: receiveLabel,
         button: undefined,
         chain: l2,
-        hash: tx.relay.transactionHash,
+        hash: tx.receive,
         pendingHash: undefined,
         token,
         amount: outputAmount,
       }
-    : tx.deposit.timestamp && tx.deposit.timestamp < Date.now() - 1000 * 60 * 60
+    : tx.send &&
+        isConfirmedTx(tx.send) &&
+        tx.send.timestamp < Date.now() - 1000 * 60 * 60
       ? {
           label: receiveLabel,
-          button: {
-            type: ButtonComponent.Redeem,
-            enabled: true,
-          },
+          buttonComponent: FinaliseButton(tx, deployment),
           chain: l2,
           hash: undefined,
-          pendingHash: pendingFinalises[tx.id],
+          confirmation: pendingFinalise?.confirmation,
           token,
           amount: outputAmount,
         }
@@ -69,18 +93,13 @@ export const useArbitrumDepositProgressRows = (
       label: t("confirmationModal.startBridgeOn", {
         from: l1.name,
       }),
-      hash: tx.deposit.timestamp ? tx.deposit.transactionHash : undefined,
-      pendingHash: tx.deposit.timestamp
-        ? undefined
-        : tx.deposit.transactionHash,
-      button: undefined,
+      confirmation: tx.send,
       chain: l1,
-      token,
-      amount: inputAmount,
     },
     buildWaitStep(
-      tx.deposit.timestamp,
-      tx.relay?.timestamp,
+      "arb-deposit-wait",
+      tx.send,
+      tx.receive,
       deployment.depositDuration
     ),
     receive,

@@ -7,7 +7,10 @@ import { isForcedWithdrawal } from "@/utils/guards";
 
 import { useTxFromTo } from "./use-tx-from-to";
 
-export const parseEncodedAddress = (address: string, chain: ChainDto) => {
+export const parseEncodedAddress = (
+  address: string,
+  chain: Pick<ChainDto, "solana">
+) => {
   if (isAddress(address)) return address;
   if (chain.solana) {
     return new PublicKey(Buffer.from(address.slice(2), "hex")).toBase58();
@@ -17,7 +20,7 @@ export const parseEncodedAddress = (address: string, chain: ChainDto) => {
 
 export const getTxRecipient = (
   tx: Transaction | null | undefined,
-  toChain: ChainDto | null | undefined
+  toChain: Pick<ChainDto, "solana"> | null | undefined
 ) => {
   if (!tx || !toChain) return null;
   if (isForcedWithdrawal(tx)) return tx.deposit.metadata.to;

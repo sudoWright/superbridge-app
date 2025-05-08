@@ -15,6 +15,7 @@ import {
 } from "@/hooks/use-theme";
 import { useConfigState } from "@/state/config";
 
+import { DevFloatingInfo } from "./development/dev-floating-info";
 import { Footer } from "./footer";
 import { Header } from "./header";
 import { Modals } from "./modals";
@@ -129,6 +130,7 @@ export function Layout({ children }: { children: any }) {
       </div>
       <Modals />
       <Toaster />
+      <DevFloatingInfo />
     </>
   );
 }

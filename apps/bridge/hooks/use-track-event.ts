@@ -1,6 +1,12 @@
 import { sendGAEvent } from "@next/third-parties/google";
 
+import { RouteProvider } from "@/codegen/model";
 import { useMetadata } from "@/hooks/use-metadata";
+import { useConfigState } from "@/state/config";
+
+import { useSelectedToken } from "./tokens";
+import { useFromChain, useToChain } from "./use-chain";
+import { useIsWithdrawal } from "./use-withdrawing";
 
 type FromChainSelect = {
   event: "from-chain-select";
@@ -137,5 +143,41 @@ export const useTrackEvent = () => {
         posthog.capture(args.event, { ...args })
       );
     }
+  };
+};
+
+export const useTrackBridgeEvent = () => {
+  const trackEvent = useTrackEvent();
+  const withdrawing = useIsWithdrawal();
+  const from = useFromChain();
+  const to = useToChain();
+  const token = useSelectedToken();
+  const rawAmount = useConfigState.useRawAmount();
+
+  return (provider: RouteProvider, hash: string) => {
+    if (!from || !to || !token) return;
+
+    // legacy events. everything new is just done
+    // by provider
+    const type = withdrawing
+      ? "withdraw"
+      : (
+            [
+              RouteProvider.ArbitrumDeposit,
+              RouteProvider.OptimismDeposit,
+            ] as string[]
+          ).includes(provider)
+        ? "deposit"
+        : provider.toLowerCase();
+
+    trackEvent({
+      event: "bridge",
+      from: from.name,
+      to: to.name,
+      amount: parseFloat(rawAmount),
+      token: token.symbol,
+      type,
+      transactionHash: hash,
+    });
   };
 };

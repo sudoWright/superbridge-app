@@ -48,17 +48,12 @@ export const useOptimismDepositProgressRows = (
         from: l1.name,
       }),
       chain: l1,
-      hash: tx.deposit.timestamp ? tx.deposit.transactionHash : undefined,
-      pendingHash: tx.deposit.timestamp
-        ? undefined
-        : tx.deposit.transactionHash,
-      button: undefined,
-      token,
-      amount: inputAmount,
+      confirmation: tx.send,
     },
     buildWaitStep(
-      tx.deposit.timestamp,
-      tx.relay?.timestamp,
+      "op-deposit-wait",
+      tx.send,
+      tx.receive,
       deployment.depositDuration
     ),
     {
@@ -66,12 +61,8 @@ export const useOptimismDepositProgressRows = (
         to: l2.name,
         formatted: outputAmount?.text,
       }),
-      hash: tx.relay?.transactionHash,
+      confirmation: tx.receive,
       chain: l2,
-      button: undefined,
-      pendingHash: undefined,
-      token,
-      amount: outputAmount,
     },
   ];
 };

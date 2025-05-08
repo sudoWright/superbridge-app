@@ -29,18 +29,13 @@ export const useAcrossProgressRows = (
       label: t("confirmationModal.startBridgeOn", {
         from: chains?.from.name,
       }),
-      hash: tx.deposit.timestamp ? tx.deposit.transactionHash : undefined,
-      pendingHash: tx.deposit.timestamp
-        ? undefined
-        : tx.deposit.transactionHash,
+      confirmation: tx.send,
       chain: chains.from,
-      button: undefined,
-      token,
-      amount: inputAmount,
     },
     buildWaitStep(
-      tx.deposit.timestamp,
-      tx.fill?.timestamp,
+      "across-wait",
+      tx.send,
+      tx.receive,
       2 * 1000 * 60,
       isExpiredAndReturned
     ),
@@ -51,12 +46,8 @@ export const useAcrossProgressRows = (
             to: chains?.to.name,
             formatted: outputAmount?.text,
           }),
-      hash: tx.fill?.transactionHash,
-      pendingHash: undefined,
+      confirmation: tx.receive,
       chain: chains.to,
-      button: undefined,
-      token,
-      amount: outputAmount,
       isExpiredAndReturned,
     },
   ];

@@ -44,7 +44,7 @@ export function useApproveTx(
   const approvalTx = useApprovalTxForRoute(route);
   const token = useSelectedToken();
 
-  if (!approvalAddress || !token || isEth(token)) {
+  if (!token || isEth(token)) {
     return null;
   }
 
@@ -55,14 +55,18 @@ export function useApproveTx(
     };
   }
 
-  return {
-    to: token.address,
-    value: "0",
-    chainId: token.chainId,
-    data: encodeFunctionData({
-      abi: APPROVE_ABI_WITHOUT_RETURN,
-      functionName: "approve",
-      args: [approvalAddress, weiAmount],
-    }),
-  };
+  if (approvalAddress) {
+    return {
+      to: token.address,
+      value: "0",
+      chainId: token.chainId,
+      data: encodeFunctionData({
+        abi: APPROVE_ABI_WITHOUT_RETURN,
+        functionName: "approve",
+        args: [approvalAddress, weiAmount],
+      }),
+    };
+  }
+
+  return null;
 }

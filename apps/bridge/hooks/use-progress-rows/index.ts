@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 import { useTxDeployment } from "@/hooks/activity/use-tx-deployment";
 import { useArbitrumDepositProgressRows } from "@/hooks/use-progress-rows/arbitrum-deposit";
 import { useArbitrumWithdrawalProgressRows } from "@/hooks/use-progress-rows/arbitrum-withdrawal";

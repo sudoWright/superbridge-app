@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import { Transaction } from "@/types/transaction";
 import { isForcedWithdrawal } from "@/utils/guards";
 
@@ -23,9 +25,12 @@ export const useTxFromTo = (tx: Transaction | undefined | null) => {
 
   const from = useChain(fromChainId);
   const to = useChain(toChainId);
-  if (!from || !to) {
-    return null;
-  }
 
-  return { from, to };
+  return useMemo(() => {
+    if (!from || !to) {
+      return null;
+    }
+
+    return { from, to };
+  }, [tx, from, to]);
 };

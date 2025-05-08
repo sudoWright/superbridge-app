@@ -8,8 +8,8 @@ interface ModalsState {
   addModal: (x: ModalName) => void;
   removeModal: (x: ModalName) => void;
 
-  activeIds: { [x: string]: string | undefined };
-  setActiveId: (name: string, x: string) => void;
+  activeIds: { [x in ModalName]?: string | undefined };
+  setActiveId: (name: ModalName, x: string) => void;
 }
 
 const modalNames = [
@@ -35,7 +35,7 @@ const modalNames = [
 ] as const;
 export type ModalName = (typeof modalNames)[number];
 
-const ModalsState = create<ModalsState>()((set, get) => ({
+export const ModalsState = create<ModalsState>()((set, get) => ({
   modals: {},
   addModal: (name) =>
     set({

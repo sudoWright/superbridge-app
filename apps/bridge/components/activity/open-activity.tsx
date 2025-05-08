@@ -3,8 +3,10 @@ import { motion } from "framer-motion";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
-import { P, match } from "ts-pattern";
+import { match } from "ts-pattern";
 
+import { getInitiatingTx } from "@/hooks/activity/use-initiating-tx";
+import { useLocalTransactions } from "@/hooks/activity/use-local-transactions";
 import { useRecentlyFaultProofUpgradedDeployments } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked";
 import { useRecentlyFaultProofUpgradedDeployments2 } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked-2";
 import { useInProgressTxCount } from "@/hooks/use-in-progress-tx-count";
@@ -14,8 +16,6 @@ import { useTransactions } from "@/hooks/use-transactions";
 import { useEvmAddress } from "@/hooks/wallets/use-evm-address";
 import { useSvmAddress } from "@/hooks/wallets/use-svm-address";
 import { useConfigState } from "@/state/config";
-import { usePendingTransactions } from "@/state/pending-txs";
-import { getInitiatingHash } from "@/utils/initiating-tx-hash";
 
 import { FaultProofsWithdrawalsResetBanner } from "../banners/fault-proofs-withdrawals-reset-banner";
 import { IconClose, IconSpinner } from "../icons";
@@ -67,7 +67,7 @@ export const OpenActivity = ({}) => {
   const evmAddress = useEvmAddress();
   const svmAddress = useSvmAddress();
   const setDisplayTransactions = useConfigState.useSetDisplayTransactions();
-  const pendingTransactions = usePendingTransactions.useTransactions();
+  const pendingTransactions = useLocalTransactions();
   const {
     transactions,
     isLoading,
@@ -160,10 +160,8 @@ export const OpenActivity = ({}) => {
           statusCheck,
           isError,
           isLoading,
-          transactions,
           evmAddress,
           svmAddress,
-          pendingTransactions,
         })
           .with({ evmAddress: undefined, svmAddress: undefined }, () => (
             <div className="flex px-6 py-3 shadow-sm rounded-full justify-center items-center h-full bg-card">
@@ -193,37 +191,39 @@ export const OpenActivity = ({}) => {
               </span>
             </div>
           ))
-          .with(
-            { transactions: P.any, pendingTransactions: P.any },
-            ({ transactions, pendingTransactions }) => {
-              if (
-                transactions.length === 0 &&
-                pendingTransactions.length === 0
-              ) {
-                return (
-                  <div className="flex px-6 py-3 shadow-sm rounded-full justify-center items-center h-full bg-card">
-                    <span className="text-muted-foreground text-sm">
-                      {t("activity.noTransactions")}
-                    </span>
-                  </div>
-                );
-              }
-
+          .otherwise(() => {
+            if (transactions.length === 0 && pendingTransactions.length === 0) {
               return (
-                <div className="flex flex-col gap-3 lg:gap-4 w-full px-2 max-w-xl">
-                  <motion.div
-                    variants={item}
-                    className={
-                      "relative w-full h-full flex flex-col shrink-0 overflow-hidden rounded-3xl shadow-sm"
-                    }
-                  >
-                    <FaultProofsWithdrawalsResetBanner />
-                  </motion.div>
+                <div className="flex px-6 py-3 shadow-sm rounded-full justify-center items-center h-full bg-card">
+                  <span className="text-muted-foreground text-sm">
+                    {t("activity.noTransactions")}
+                  </span>
+                </div>
+              );
+            }
 
-                  {[...pendingTransactions, ...transactions].map((t) => {
+            return (
+              <div className="flex flex-col gap-3 lg:gap-4 w-full px-2 max-w-xl">
+                <motion.div
+                  variants={item}
+                  className={
+                    "relative w-full h-full flex flex-col shrink-0 overflow-hidden rounded-3xl shadow-sm"
+                  }
+                >
+                  <FaultProofsWithdrawalsResetBanner />
+                </motion.div>
+
+                {[...pendingTransactions, ...transactions]
+                  .sort((a, b) => {
+                    const aTimestamp = getInitiatingTx(a)?.timestamp || 0;
+                    const bTimestamp = getInitiatingTx(b)?.timestamp || 0;
+
+                    return bTimestamp - aTimestamp;
+                  })
+                  .map((t, index) => {
                     return (
                       <motion.div
-                        key={`activity-${getInitiatingHash(t)}`}
+                        key={`activity-${t.id}`}
                         variants={item}
                         // hovers must NOT be a variant or stagger animation fails
                         whileHover={{ opacity: 1, scale: 1.02 }}
@@ -232,43 +232,41 @@ export const OpenActivity = ({}) => {
                           "relative w-full h-full flex flex-col shrink-0 overflow-hidden rounded-3xl shadow-sm cursor-pointer"
                         }
                       >
-                        <TransactionRowV2 key={t.id} tx={t} />
+                        <TransactionRowV2 key={t.id} tx={t} index={index} />
                       </motion.div>
                     );
                   })}
 
-                  <span ref={ref} />
+                <span ref={ref} />
 
-                  {transactions.length !== totalTransactions && (
-                    <div className="flex justify-center items-center p-3">
-                      <div className="bg-card px-5 py-3 flex gap-1 items-center rounded-full hover:scale-105 transition-all">
-                        {isFetchingNextPage ? (
-                          <>
-                            <IconSpinner className="w-3 h-3 block text-foreground" />
-                            <span className="text-sm text-foreground leading-none font-heading">
-                              {t("loading")}
-                            </span>
-                          </>
-                        ) : (
-                          // just handling the case where the IntersectionObserver doesn't work
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              fetchNextPage();
-                            }}
-                            className="text-sm text-foreground leading-none font-heading"
-                          >
-                            {t("loadMore")}
-                          </button>
-                        )}
-                      </div>
+                {transactions.length !== totalTransactions && (
+                  <div className="flex justify-center items-center p-3">
+                    <div className="bg-card px-5 py-3 flex gap-1 items-center rounded-full hover:scale-105 transition-all">
+                      {isFetchingNextPage ? (
+                        <>
+                          <IconSpinner className="w-3 h-3 block text-foreground" />
+                          <span className="text-sm text-foreground leading-none font-heading">
+                            {t("loading")}
+                          </span>
+                        </>
+                      ) : (
+                        // just handling the case where the IntersectionObserver doesn't work
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            fetchNextPage();
+                          }}
+                          className="text-sm text-foreground leading-none font-heading"
+                        >
+                          {t("loadMore")}
+                        </button>
+                      )}
                     </div>
-                  )}
-                </div>
-              );
-            }
-          )
-          .otherwise(() => null)}
+                  </div>
+                )}
+              </div>
+            );
+          })}
       </motion.div>
     </main>
   );

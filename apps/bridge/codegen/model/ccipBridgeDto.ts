@@ -14,7 +14,6 @@ export interface CcipBridgeDto {
   duration: number;
   from: string;
   fromChainId: number;
-  fromSelector: string;
   id: string;
   provider: RouteProvider;
   receive?: ConfirmationDtoV2;
@@ -24,6 +23,5 @@ export interface CcipBridgeDto {
   to: string;
   toChainId: number;
   token: string;
-  toSelector: string;
   type: CcipTransactionType;
 }

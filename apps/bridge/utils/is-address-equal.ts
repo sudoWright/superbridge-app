@@ -3,9 +3,9 @@ import { isAddress, isAddressEqual as viemIsAddressEqual } from "viem";
 import { ChainDto } from "@/codegen/model";
 
 export const isAddressEqual = (
-  aChain: ChainDto | null,
+  aChain: Pick<ChainDto, "solana"> | null,
   aAddress: string | undefined | null,
-  bChain: ChainDto | null,
+  bChain: Pick<ChainDto, "solana"> | null,
   bAddress: string | undefined | null
 ) => {
   if (!aChain || !bChain || !aAddress || !bAddress) return false;

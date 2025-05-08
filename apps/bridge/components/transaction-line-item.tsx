@@ -1,8 +1,11 @@
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
+import { RouteProvider } from "@/codegen/model";
 import {
   IconArrowUpRight,
   IconCheckCircle,
+  IconCloseCircle,
   IconReturnCircle,
   IconSimpleGas,
   IconSpinner,
@@ -12,7 +15,6 @@ import { NetworkIcon } from "@/components/network-icon";
 import { useNetworkFeeForGasLimit } from "@/hooks/gas/use-network-fee";
 import {
   ActivityStep,
-  ButtonComponent,
   TransactionStep,
   WaitStep,
   isWaitStep,
@@ -23,21 +25,16 @@ import { Transaction } from "@/types/transaction";
 import { formatDuration, formatDurationToNow } from "@/utils/get-period";
 import {
   isAcrossBridge,
-  isArbitrumDeposit,
-  isArbitrumWithdrawal,
-  isCctpBridge,
-  isOptimismForcedWithdrawal,
-  isOptimismWithdrawal,
+  isConfirmedFailedTx,
+  isConfirmedSuccessTx,
+  isConfirmedTx,
+  isFailedCall,
+  isNotSubmittedCall,
+  isNotSubmittedSafeTx,
+  isSubmittedTx,
 } from "@/utils/guards";
 import { transactionLink } from "@/utils/transaction-link";
 
-import {
-  Finalise,
-  FinaliseArbitrum,
-  MintCctp,
-  Prove,
-  RedeemArbitrum,
-} from "./transaction-buttons";
 import { Skeleton } from "./ui/skeleton";
 
 export const useTimer = (
@@ -79,7 +76,7 @@ function WaitLineItem({
   tx,
 }: {
   step: WaitStep;
-  tx?: Pick<Transaction, "type">;
+  tx?: Pick<Transaction, "provider">;
 }) {
   const remainingDuration = useTimer(
     isWaitStepInProgress(step) ? step.startedAt : undefined,
@@ -97,7 +94,7 @@ function WaitLineItem({
         </div>
 
         <span className="text-sm font-heading leading-none">
-          {tx?.type === "across-bridge"
+          {tx?.provider === RouteProvider.Across
             ? "Wait a short moment"
             : `Wait ${formatDurationToNow(Date.now() + step.duration)}`}
         </span>
@@ -125,20 +122,21 @@ function WaitLineItem({
   );
 }
 
+const commonAnimationProps = {
+  initial: { opacity: 0, scale: 0.8 },
+  animate: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 0.8 },
+  transition: { duration: 0.2 },
+};
+
 function TransactionLineItem({
   step,
   tx,
 }: {
   step: TransactionStep;
-  tx?: Pick<Transaction, "type">;
+  tx?: Pick<Transaction, "provider">;
 }) {
   const fee = useNetworkFeeForGasLimit(step.chain.id, step.gasLimit);
-
-  // transaction steps have three basic states
-  // done, has a transaction hash
-  // submitting, has a pending transaction hash
-  // ready, has a button hash
-  // not done, ie no transaction hash
 
   return (
     <div className="flex flex-col">
@@ -151,16 +149,21 @@ function TransactionLineItem({
             </span>
 
             {/* View Txn */}
-            {step.hash && (
-              <a
-                href={transactionLink(step.hash, step.chain)}
-                target="_blank"
-                className="text-muted-foreground flex gap-1 items-center text-xs group hover:text-foreground -mt-0.5"
-              >
-                <span>View in explorer</span>
-                <IconArrowUpRight className="w-2 h-2 fill-muted-foreground group-hover:fill-foreground" />
-              </a>
-            )}
+            {step.confirmation &&
+              isConfirmedTx(step.confirmation) &&
+              step.confirmation.transactionHash !== "0x" && (
+                <a
+                  href={transactionLink(
+                    step.confirmation.transactionHash,
+                    step.chain
+                  )}
+                  target="_blank"
+                  className="text-muted-foreground flex gap-1 items-center text-xs group hover:text-foreground -mt-0.5"
+                >
+                  <span>View in explorer</span>
+                  <IconArrowUpRight className="w-2 h-2 fill-muted-foreground group-hover:fill-foreground" />
+                </a>
+              )}
 
             {step.isExpiredAndReturned && tx && isAcrossBridge(tx) && (
               <a
@@ -174,7 +177,7 @@ function TransactionLineItem({
             )}
 
             {/* Gas and fees */}
-            {!!step.gasLimit && !step.pendingHash && !step.hash && (
+            {!!step.gasLimit && !step.confirmation && (
               <div className="flex gap-1 items-center">
                 <IconSimpleGas className="w-3 h-auto fill-muted-foreground" />
                 {fee.isLoading ? (
@@ -197,54 +200,47 @@ function TransactionLineItem({
         </div>
 
         <div className="flex flex-col gap-1.5 items-end">
-          {step.isExpiredAndReturned ? (
-            <>
-              <IconReturnCircle className="fill-destructive w-6 h-6" />
-            </>
-          ) : step.hash ? (
-            <div className="flex gap-2 items-center group">
-              <IconCheckCircle className="w-6 h-6 fill-primary" />
-            </div>
-          ) : step.pendingHash ? (
-            <a
-              href={transactionLink(step.pendingHash, step.chain)}
-              target="_blank"
-            >
-              <IconSpinner className="h-6 w-6" />
-            </a>
-          ) : (
-            <>
-              {tx &&
-                step.button?.type === ButtonComponent.Prove &&
-                (isOptimismWithdrawal(tx) ||
-                  isOptimismForcedWithdrawal(tx)) && (
-                  <Prove tx={tx} enabled={step.button.enabled} />
-                )}
-              {tx &&
-                step.button?.type === ButtonComponent.Finalise &&
-                (isOptimismWithdrawal(tx) ||
-                  isOptimismForcedWithdrawal(tx)) && (
-                  <Finalise tx={tx} enabled={step.button.enabled} />
-                )}
-              {tx &&
-                step.button?.type === ButtonComponent.Finalise &&
-                isArbitrumWithdrawal(tx) && (
-                  <FinaliseArbitrum tx={tx} enabled={step.button.enabled} />
-                )}
-              {tx &&
-                step.button?.type === ButtonComponent.Mint &&
-                isCctpBridge(tx) && (
-                  <MintCctp tx={tx} enabled={step.button.enabled} />
-                )}
-              {tx &&
-                step.button?.type === ButtonComponent.Redeem &&
-                isArbitrumDeposit(tx) && (
-                  <RedeemArbitrum tx={tx} enabled={step.button.enabled} />
-                )}
-
-              {step.buttonComponent}
-            </>
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            {step.isExpiredAndReturned ? (
+              <motion.div key="expired-and-returned" {...commonAnimationProps}>
+                <IconReturnCircle className="fill-destructive w-6 h-6" />
+              </motion.div>
+            ) : step.confirmation && isConfirmedSuccessTx(step.confirmation) ? (
+              <motion.div key="confirmed" {...commonAnimationProps}>
+                <IconCheckCircle className="w-6 h-6 fill-primary" />
+              </motion.div>
+            ) : step.confirmation &&
+              (isConfirmedFailedTx(step.confirmation) ||
+                isFailedCall(step.confirmation)) ? (
+              <motion.div key="failed" {...commonAnimationProps}>
+                <IconCloseCircle className="w-6 h-6 fill-destructive" />
+              </motion.div>
+            ) : step.confirmation &&
+              (isNotSubmittedCall(step.confirmation) ||
+                isNotSubmittedSafeTx(step.confirmation)) ? (
+              <motion.div key="spinner" {...commonAnimationProps}>
+                <IconSpinner className="h-6 w-6" />
+              </motion.div>
+            ) : step.confirmation &&
+              isSubmittedTx(step.confirmation) &&
+              step.confirmation.transactionHash !== "0x" ? (
+              <motion.div key="non-clickable-spinner" {...commonAnimationProps}>
+                <a
+                  href={transactionLink(
+                    step.confirmation.transactionHash,
+                    step.chain
+                  )}
+                  target="_blank"
+                >
+                  <IconSpinner className="h-6 w-6" />
+                </a>
+              </motion.div>
+            ) : step.ButtonComponent ? (
+              <motion.div key="button" {...commonAnimationProps}>
+                <step.ButtonComponent />
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
         </div>
       </div>
     </div>
@@ -253,7 +249,7 @@ function TransactionLineItem({
 
 export function LineItem(props: {
   step: ActivityStep;
-  tx?: Pick<Transaction, "type">;
+  tx?: Pick<Transaction, "provider">;
 }) {
   return (
     <div className="px-3.5 py-3 rounded-xl bg-muted">

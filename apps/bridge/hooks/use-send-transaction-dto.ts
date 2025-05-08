@@ -1,4 +1,3 @@
-import { AxiosResponse } from "axios";
 import { useState } from "react";
 import { Address, Chain, Hex } from "viem";
 import { useAccount, usePublicClient, useWalletClient } from "wagmi";
@@ -8,11 +7,12 @@ import { ChainDto, TransactionDto } from "@/codegen/model";
 import { bridgeControllerGetGasEstimate } from "../codegen";
 import { useEstimateFeesPerGas } from "./gas/use-estimate-fees-per-gas";
 import { useHost } from "./use-metadata";
+import { useSubmitTransactionEvm } from "./use-submit-transaction";
 import { useSwitchChain } from "./use-switch-chain";
 
 export function useSendTransactionDto(
-  chain: ChainDto | undefined,
-  getTransactionDto: () => Promise<AxiosResponse<TransactionDto>>
+  chain: ChainDto | null | undefined,
+  getTransactionDto: () => Promise<TransactionDto>
 ) {
   const host = useHost();
   const account = useAccount();
@@ -20,6 +20,8 @@ export function useSendTransactionDto(
   const client = usePublicClient({ chainId: chain?.id });
   const switchChain = useSwitchChain();
   const fees = useEstimateFeesPerGas(chain);
+
+  const submitTransaction = useSubmitTransactionEvm(chain);
 
   const [loading, setLoading] = useState(false);
 
@@ -35,7 +37,7 @@ export function useSendTransactionDto(
     try {
       setLoading(true);
 
-      const { data: result } = await getTransactionDto();
+      const result = await getTransactionDto();
 
       const to = result.to as Address;
       const data = result.data as Hex;
@@ -46,7 +48,7 @@ export function useSendTransactionDto(
         transactions: [result],
       }).then((x) => BigInt(x.data.estimates[0].limit));
 
-      return await wallet.data.sendTransaction({
+      return await submitTransaction({
         to,
         data,
         chain: chain as unknown as Chain,

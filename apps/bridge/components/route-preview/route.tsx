@@ -107,9 +107,9 @@ const GasFees = ({
   );
 
   const txStepCount = txSteps.length;
-  const receivingTxStepCount = txSteps.filter(
-    (step) => step.chainId === to?.id.toString()
-  ).length;
+  const receivingTxStepCount = txSteps
+    .slice(1)
+    .filter((step) => step.chainId === to?.id.toString()).length;
 
   return (
     <div

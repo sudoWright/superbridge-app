@@ -80,7 +80,7 @@ export const ConfirmationModalV2 = () => {
   const cancel = useCancelBridge();
   const isYay = useIsYay();
 
-  const submittedHash = useBridgeState.useBridgeTransactionHash();
+  const bridgeSubmitted = useBridgeState.useBridgeSubmitted();
   const waitingForBridgeSignature =
     useBridgeState.useWaitingForBridgeSignature();
 
@@ -147,7 +147,7 @@ export const ConfirmationModalV2 = () => {
           <div className="w-10 h-10 shrink-0">
             {/* back button */}
             {activeIndex === 0 ||
-            submittedHash ||
+            bridgeSubmitted ||
             waitingForBridgeSignature ? null : (
               <button
                 onClick={() => setActiveIndex((a) => a - 1)}

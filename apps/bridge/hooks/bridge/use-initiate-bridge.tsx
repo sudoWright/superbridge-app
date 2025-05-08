@@ -1,36 +1,36 @@
 import { useConnection } from "@solana/wallet-adapter-react";
-import { waitForTransactionReceipt } from "@wagmi/core";
-import { Hex, withRetry, zeroAddress } from "viem";
+import { zeroAddress } from "viem";
 import { useConfig } from "wagmi";
 
 import { RouteProvider } from "@/codegen/model";
-import { ToastAction } from "@/components/ui/toast";
 import { useToast } from "@/components/ui/use-toast";
 import { useAllowance } from "@/hooks/approvals/use-allowance";
-import {
-  useDestinationToken,
-  useSelectedToken,
-} from "@/hooks/tokens/use-token";
+import { useSelectedToken } from "@/hooks/tokens/use-token";
+import { useBuildPendingTx } from "@/hooks/use-build-pending-tx";
 import { useChain, useFromChain, useToChain } from "@/hooks/use-chain";
 import { useStatusCheck } from "@/hooks/use-status-check";
-import { useTrackEvent } from "@/hooks/use-track-event";
+import { useTrackBridgeEvent } from "@/hooks/use-track-event";
 import { useBridgeState } from "@/state/bridge";
-import { useConfigState } from "@/state/config";
-import { usePendingTransactions } from "@/state/pending-txs";
-import { buildPendingTx } from "@/utils/build-pending-tx";
-import { isRouteQuote } from "@/utils/guards";
+import { useLocalTransactions } from "@/state/local-txs";
+import {
+  isConfirmedFailedTx,
+  isConfirmedSuccessTx,
+  isFailedCall,
+  isRouteQuote,
+  isRouteWaitStep,
+  isSubmittedTx,
+} from "@/utils/guards";
+import { lzDurationOverride } from "@/utils/lz-duration-override";
 import { nativeTokenDecimalsTo18Decimals } from "@/utils/native-token-scaling";
+import { useNotifyRelayApi } from "@/utils/relay/notify-relay-api";
 
 import { useAllowanceGasToken } from "../approvals/use-allowance-gas-token";
 import { useTokenBalances } from "../balances/use-token-balances";
-import { useCcipDomains } from "../ccip/use-ccip-domains";
-import { useDeployment } from "../deployments/use-deployment";
-import { useHyperlaneMailboxes } from "../hyperlane/use-hyperlane-mailboxes";
-import { useLzDomains } from "../lz/use-lz-domains";
+import { providerNames } from "../providers/use-provider-name";
 import { useRecipient, useSender } from "../recipient/use-recipient";
-import { useRelayDomains } from "../relay/use-relay-domains";
 import { useSelectedBridgeRoute } from "../routes/use-selected-bridge-route";
 import { useNativeToken } from "../tokens/use-native-token";
+import { watchTransaction } from "../use-activity-effects";
 import { useInitiatingChainId } from "../use-initiating-chain-id";
 import {
   SMART_WALLET_CHAIN_IDS,
@@ -38,40 +38,31 @@ import {
 } from "../use-is-contract-account";
 import { useReceiveAmount } from "../use-receive-amount";
 import { useWeiAmount } from "../use-wei-amount";
-import { useIsWithdrawal } from "../use-withdrawing";
 import { useBridge } from "./use-bridge";
 
 export const useInitiateBridge = () => {
   const bridge = useBridge();
   const from = useFromChain();
   const to = useToChain();
-  const token = useSelectedToken();
-  const trackEvent = useTrackEvent();
   const sender = useSender();
   const recipient = useRecipient();
 
+  const notifyRelayApi = useNotifyRelayApi();
+
   const weiAmount = useWeiAmount();
-  const deployment = useDeployment();
-  const withdrawing = useIsWithdrawal();
   const fromToken = useSelectedToken();
-  const toToken = useDestinationToken();
-  const forceViaL1 = useConfigState.useForceViaL1();
-  const rawAmount = useConfigState.useRawAmount();
-  const setSubmittedHash = useBridgeState.useSetBridgeTransactionHash();
+  const setBridgeSubmitted = useBridgeState.useSetBridgeSubmitted();
   const setWaitingForBridgeSignature =
     useBridgeState.useSetWaitingForBridgeSignature();
 
-  const addPendingTransaction = usePendingTransactions.useAddTransaction();
-  const updatePendingTransactionHash =
-    usePendingTransactions.useUpdateTransactionByHash();
+  const addPendingTransaction = useLocalTransactions.useAddTransaction();
+  const updateTransaction = useLocalTransactions.useUpdateTransaction();
+
   const statusCheck = useStatusCheck();
-  const hyperlaneMailboxes = useHyperlaneMailboxes();
-  const lzDomains = useLzDomains();
-  const ccipDomains = useCcipDomains();
   const balances = useTokenBalances();
   const receive = useReceiveAmount();
   const isSmartWallet = useIsSmartWallet();
-  const relayDomains = useRelayDomains();
+  const savePendingTx = useBuildPendingTx();
 
   const gasToken = useNativeToken();
   const { connection } = useConnection();
@@ -80,6 +71,7 @@ export const useInitiateBridge = () => {
   const initiatingChain = useChain(initiatingChainId);
   const wagmiConfig = useConfig();
   const route = useSelectedBridgeRoute();
+  const trackBridgeEvent = useTrackBridgeEvent();
 
   const allowance = useAllowance();
   const gasTokenAllowance = useAllowanceGasToken();
@@ -89,7 +81,6 @@ export const useInitiateBridge = () => {
     if (
       !sender ||
       !initiatingChain ||
-      !bridge.valid ||
       !recipient ||
       statusCheck ||
       !from ||
@@ -106,132 +97,73 @@ export const useInitiateBridge = () => {
     try {
       setWaitingForBridgeSignature(true);
 
-      const response = await bridge.write!();
+      const confirmation = await bridge();
+      if (!confirmation) {
+        return;
+      }
 
-      const hash =
-        typeof response === "object" && "signature" in response
-          ? response.signature
-          : response;
-      setSubmittedHash(hash);
+      setBridgeSubmitted(true);
 
-      const type =
-        route.data.id === RouteProvider.Hyperlane
-          ? "hyperlane"
-          : route.data.id === RouteProvider.Lz
-            ? "lz"
-            : route.data.id === RouteProvider.Ccip
-              ? "ccip"
-              : route.data.id === RouteProvider.Across
-                ? "across"
-                : route.data.id === RouteProvider.Cctp
-                  ? "cctp"
-                  : withdrawing
-                    ? "withdraw"
-                    : "deposit";
+      if (isSubmittedTx(confirmation)) {
+        notifyRelayApi(from.id, confirmation.transactionHash);
+        trackBridgeEvent(route.data.id, confirmation.transactionHash);
+      }
 
-      trackEvent({
-        event: "bridge",
-        from: from?.name ?? "",
-        to: to?.name ?? "",
-        amount: parseFloat(rawAmount),
-        token: token?.symbol ?? "",
-        type,
-        transactionHash: hash,
-      });
-
-      const inputAmount =
+      const pending = savePendingTx(
+        confirmation,
         !from?.solana && fromToken?.address === zeroAddress
           ? nativeTokenDecimalsTo18Decimals({
               amount: weiAmount,
               decimals: gasToken?.decimals ?? 18,
             })
-          : weiAmount;
-
-      const pending = buildPendingTx(
-        deployment,
-        sender,
-        recipient,
-        inputAmount,
+          : weiAmount,
         BigInt(receive.data?.token.raw ?? "0"),
-        fromToken,
-        toToken,
-        withdrawing,
-        hash,
-        forceViaL1,
         route.data.id,
-        hyperlaneMailboxes,
-        ccipDomains,
-        lzDomains,
-        relayDomains,
-        { from: from!, to: to! }
+        route.data.id === RouteProvider.Lz
+          ? lzDurationOverride(from, to, fromToken)
+          : route.data.result.steps
+              .filter((s) => isRouteWaitStep(s))
+              .reduce((accum, s) => s.duration + accum, 0)
       );
       if (pending) addPendingTransaction(pending);
 
-      if (route.data.id === RouteProvider.Relay) {
-        const domain = relayDomains.find((d) => d.chainId === from.id);
-        if (domain) {
-          withRetry(
-            () =>
-              fetch(
-                from.testnet
-                  ? "https://api.testnets.relay.link/transactions/index"
-                  : "https://api.relay.link/transactions/index",
-                {
-                  method: "POST",
-                  headers: {
-                    "content-type": "application/json",
-                  },
-                  body: JSON.stringify({
-                    chainId: domain.relayChainId.toString(),
-                    txHash: hash,
-                  }),
-                }
-              ),
-            {
-              retryCount: 3,
-              delay: 500,
-            }
-          ).catch(() => {
-            toast({
-              title: "Unable to notify Relay API",
-              description:
-                "This transaction might not show in your activity history. Please reach out to Superbridge support for more information",
-            });
-          });
-        }
-      }
+      watchTransaction(
+        wagmiConfig,
+        connection,
+        initiatingChain,
+        confirmation,
+        (old, newConfirmation) => {
+          if (!isConfirmedSuccessTx(newConfirmation)) {
+            updateTransaction(old, newConfirmation);
+          }
 
-      if (typeof response == "object") {
-        try {
-          await connection.confirmTransaction(response);
-        } catch {
-          toast({
-            title: "Transaction expired",
-            description: "Please try again",
-            action: (
-              <ToastAction altText="Try again" onClick={fn}>
-                Try again
-              </ToastAction>
-            ),
-          });
-          throw new Error("Transaction expired");
+          if (
+            isFailedCall(newConfirmation) ||
+            isConfirmedFailedTx(newConfirmation)
+          ) {
+            let providerName = providerNames[pending!.provider];
+            if (providerName.toLowerCase().endsWith(" bridge")) {
+              providerName = "Native";
+            }
+            toast({
+              title: "Bridge failed",
+              description: `Your ${providerName} bridge from ${from.name} to ${to?.name} failed. Please check transaction status in your wallet`,
+            });
+          }
+
+          if (isSubmittedTx(newConfirmation)) {
+            if (pending?.provider === RouteProvider.Relay) {
+              notifyRelayApi(
+                initiatingChain.id,
+                newConfirmation.transactionHash
+              );
+            }
+          }
         }
-      } else {
-        await waitForTransactionReceipt(wagmiConfig, {
-          hash: hash as Hex,
-          chainId: initiatingChain.id,
-          onReplaced: ({ replacedTransaction, transaction }) => {
-            updatePendingTransactionHash(
-              replacedTransaction.hash,
-              transaction.hash
-            );
-            setSubmittedHash(transaction.hash);
-          },
-        });
-      }
+      );
     } catch (e: any) {
+      console.log(e);
       setWaitingForBridgeSignature(false);
-      // todo: when something goes wrong we should toast an error
       if (e.message.includes("rejected")) {
         return;
       }

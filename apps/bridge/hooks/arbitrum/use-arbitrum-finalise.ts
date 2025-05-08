@@ -1,66 +1,67 @@
-import { useState } from "react";
-import { Address, Chain } from "viem";
-import { useAccount, useWalletClient } from "wagmi";
+import { useAccount, useConfig, useWalletClient } from "wagmi";
 
 import { useBridgeControllerGetArbitrumFinaliseTransactionV2 } from "@/codegen";
-import { ArbitrumWithdrawalDto } from "@/codegen/model";
-import { usePendingTransactions } from "@/state/pending-txs";
+import { toast } from "@/components/ui/use-toast";
+import { useLocalTransactions } from "@/state/local-txs";
+import { ArbitrumWithdrawalBridge } from "@/types/transaction";
+import {
+  isConfirmedFailedTx,
+  isConfirmedSuccessTx,
+  isFailedCall,
+} from "@/utils/guards";
 
+import { useTxFromTo } from "../activity/use-tx-from-to";
 import { useDeploymentById } from "../deployments/use-deployment-by-id";
-import { useChain } from "../use-chain";
-import { useSwitchChain } from "../use-switch-chain";
+import { watchTransaction } from "../use-activity-effects";
+import { useSendTransactionDto } from "../use-send-transaction-dto";
 
-export function useFinaliseArbitrum({
-  id,
-  deploymentId,
-}: ArbitrumWithdrawalDto) {
+export function useFinaliseArbitrum(tx: ArbitrumWithdrawalBridge | null) {
   const account = useAccount();
   const wallet = useWalletClient();
-  const setFinalising = usePendingTransactions.useSetFinalising();
-  const removeFinalising = usePendingTransactions.useRemoveFinalising();
+  const addFinalising = useLocalTransactions.useAddFinalising();
+  const updateFinalising = useLocalTransactions.useUpdateFinalising();
+  const removeFinalising = useLocalTransactions.useRemoveFinalising();
   const finaliseTransaction =
     useBridgeControllerGetArbitrumFinaliseTransactionV2();
-  const switchChain = useSwitchChain();
-  const deployment = useDeploymentById(deploymentId);
-  const l1 = useChain(deployment?.l1ChainId);
-
-  const [loading, setLoading] = useState(false);
+  const deployment = useDeploymentById(tx?.deploymentId);
+  const chains = useTxFromTo(tx);
+  const wagmiConfig = useConfig();
+  const { loading, onSubmit } = useSendTransactionDto(chains?.to, async () => {
+    if (!tx) throw new Error();
+    return await finaliseTransaction
+      .mutateAsync({
+        data: { id: tx.id },
+      })
+      .then((x) => x.data);
+  });
 
   const onFinalise = async () => {
-    if (!account.address || !wallet.data || !deployment || !l1) {
+    if (!account.address || !wallet.data || !deployment || !chains || !tx) {
       return;
     }
 
-    if (account.chainId !== l1.id) {
-      await switchChain(l1);
-    }
+    const confirmation = await onSubmit();
+    if (!confirmation) return;
 
-    try {
-      setLoading(true);
+    addFinalising({ id: tx.id, chainId: chains.to.id, confirmation });
 
-      const data = await finaliseTransaction.mutateAsync({ data: { id } });
-      const hash = await wallet.data.sendTransaction({
-        to: data.data.to as Address,
-        data: data.data.data as Address,
-        chain: l1 as unknown as Chain,
-      });
-      if (hash) {
-        // rainbow just returns null if cancelled
-        setFinalising(id, hash);
+    watchTransaction(
+      wagmiConfig,
+      undefined,
+      chains.to,
+      confirmation,
+      (oldC, newC) => {
+        if (isFailedCall(newC) || isConfirmedFailedTx(newC)) {
+          toast({
+            title: "Transaction failed",
+            description: "Please check transaction status in your wallet",
+          });
+          removeFinalising(tx.id);
+        } else if (!isConfirmedSuccessTx(newC)) {
+          updateFinalising(tx.id, newC);
+        }
       }
-    } catch (e: any) {
-      if (
-        e.message.includes("rejected the request") ||
-        e.message.includes("denied transaction signature")
-      ) {
-        // no error
-      } else {
-        console.log(e);
-      }
-      removeFinalising(id);
-    } finally {
-      setLoading(false);
-    }
+    );
   };
 
   return {

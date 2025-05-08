@@ -2,12 +2,12 @@ import { useTranslation } from "react-i18next";
 import { P, match } from "ts-pattern";
 import { formatUnits } from "viem";
 
+import { RouteProvider } from "@/codegen/model";
 import * as defaultAddresses from "@/constants/default-addresses";
 import { useIsAcrossRoute } from "@/hooks/across/use-is-across-route";
 import { useIsFlow } from "@/hooks/apps/use-is-flow";
 import { useGasBalance } from "@/hooks/balances/use-gas-balance";
 import { useHasInsufficientBalance } from "@/hooks/balances/use-has-insufficient-balance";
-import { useBridge } from "@/hooks/bridge/use-bridge";
 import { useBridgeDisabled } from "@/hooks/bridge/use-bridge-disabled";
 import {
   useBridgeGasEstimateData,
@@ -31,6 +31,8 @@ import { useFromChain, useToChain } from "@/hooks/use-chain";
 import { useInitiatingChain } from "@/hooks/use-initiating-chain-id";
 import {
   SMART_WALLET_CHAIN_IDS,
+  useIs7702AccountOnChain,
+  useIsContractAccountOnChain,
   useIsSmartWallet,
 } from "@/hooks/use-is-contract-account";
 import { useModal } from "@/hooks/use-modal";
@@ -52,7 +54,6 @@ export const BridgeButton = () => {
   const sender = useSender();
   const from = useFromChain();
   const to = useToChain();
-  const bridge = useBridge();
   const weiAmount = useWeiAmount();
   const token = useSelectedToken();
   const { t } = useTranslation();
@@ -81,6 +82,11 @@ export const BridgeButton = () => {
   const estimateData = useBridgeGasEstimateData();
   const isSmartWallet = useIsSmartWallet();
   const initiatingChain = useInitiatingChain();
+  const is7702AccountOnInitiatingChain =
+    useIs7702AccountOnChain(initiatingChain);
+  const isContractAccountOnInitiatingChain =
+    useIsContractAccountOnChain(initiatingChain);
+
   const fromEthBalance = useGasBalance(initiatingChain?.id);
   const baseNativeTokenBalance = useBaseNativeTokenBalance();
 
@@ -138,7 +144,6 @@ export const BridgeButton = () => {
     withdrawing,
     isAcross,
     paused,
-    isSubmitting: bridge.isLoading,
     sender,
     hasInsufficientBalance,
     hasInsufficientGas,
@@ -186,6 +191,13 @@ export const BridgeButton = () => {
     ),
     faultProofsWithdrawingBlocked,
     faultProofsWithdrawingBlocked2,
+
+    is7702AccountOnInitiatingChain,
+    isContractAccountOnInitiatingChain,
+    isForcedWithdrawal:
+      route.data &&
+      isRouteQuote(route.data.result) &&
+      route.data.id === RouteProvider.OptimismForcedWithdrawal,
   })
     .with(
       {
@@ -248,15 +260,25 @@ export const BridgeButton = () => {
       buttonText: t("connectChainWallet", { chain: from?.name }),
       disabled: false,
     }))
-    .with({ recipient: undefined }, () => ({
-      onSubmit: to?.solana ? svmWalletModal.open : evmWalletModal.open!,
-      buttonText: t("connectChainWallet", { chain: to?.name }),
-      disabled: false,
-      extra: {
-        onClick: () => recipientAddressModal.open(),
-        text: t("orAddChainRecipient", { to: to?.name }),
-      },
-    }))
+    .with({ recipient: undefined }, () => {
+      // from EVM SC
+      if (!from?.solana && !to?.solana) {
+        return {
+          onSubmit: () => recipientAddressModal.open(),
+          buttonText: t("recipient.addRecipientAddress"),
+          disabled: false,
+        };
+      }
+      return {
+        onSubmit: to?.solana ? svmWalletModal.open : evmWalletModal.open!,
+        buttonText: t("connectChainWallet", { chain: to?.name }),
+        disabled: false,
+        extra: {
+          onClick: () => recipientAddressModal.open(),
+          text: t("orAddChainRecipient", { to: to?.name }),
+        },
+      };
+    })
     .with(
       {
         hasRecipientAddressRestriction: true,
@@ -322,11 +344,14 @@ export const BridgeButton = () => {
       buttonText: "This bridge is likely to fail",
       disabled: true,
     }))
-    .with({ isSubmitting: true }, () => ({
-      onSubmit: () => {},
-      buttonText: t("bridging"),
-      disabled: true,
-    }))
+    .with(
+      { isContractAccountOnInitiatingChain: true, isForcedWithdrawal: true },
+      () => ({
+        onSubmit: () => {},
+        buttonText: "Escape hatch not available for smart accounts",
+        disabled: true,
+      })
+    )
     .otherwise((d) => ({
       onSubmit: handleSubmitClick,
       buttonText: t("reviewBridge"),

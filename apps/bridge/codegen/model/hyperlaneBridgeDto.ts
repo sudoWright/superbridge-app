@@ -14,7 +14,6 @@ export interface HyperlaneBridgeDto {
   duration: number;
   from: string;
   fromChainId: number;
-  fromDomain: number;
   hyperlaneMessageId: string;
   id: string;
   provider: RouteProvider;
@@ -24,7 +23,6 @@ export interface HyperlaneBridgeDto {
   send: ConfirmationDtoV2;
   to: string;
   toChainId: number;
-  toDomain: number;
   token: string;
   type: HyperlaneTransactionType;
 }

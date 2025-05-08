@@ -1,6 +1,6 @@
-import { ChainDto } from "@/codegen/model";
-import { useTxAmount } from "@/hooks/activity/use-tx-amount";
-import { MultiChainToken } from "@/types/token";
+import { ChainDto, ConfirmationDtoV2 } from "@/codegen/model";
+import { Confirmation } from "@/types/transaction";
+import { isConfirmedSuccessTx } from "@/utils/guards";
 
 export enum ProgressRowStatus {
   NotDone = "not-done",
@@ -9,42 +9,28 @@ export enum ProgressRowStatus {
   Reverted = "reverted",
 }
 
-export enum ButtonComponent {
-  Prove = "prove",
-  Finalise = "finalise",
-  Redeem = "redeem",
-  Mint = "mint",
-}
-
 export type TransactionStep = {
   label: string;
   gasLimit?: number | bigint;
   chain: ChainDto;
-  button?:
-    | {
-        type: ButtonComponent;
-        enabled: boolean;
-      }
-    | undefined;
-  buttonComponent?: JSX.Element;
-  pendingHash: string | undefined;
-  hash: string | undefined;
-  token?: MultiChainToken | null;
-  amount?: ReturnType<typeof useTxAmount>;
-
+  ButtonComponent?: () => JSX.Element;
+  confirmation?: Confirmation;
   isExpiredAndReturned?: boolean;
 };
 
 export type WaitStepInProgress = {
   startedAt: number;
   duration: number;
+  label: string;
 };
 export type WaitStepDone = {
   duration: number;
   done: true;
+  label: string;
 };
 export type WaitStepNotStarted = {
   duration: number;
+  label: string;
 };
 
 export type WaitStep = WaitStepInProgress | WaitStepNotStarted | WaitStepDone;
@@ -79,30 +65,37 @@ export const isButtonEnabled = (
 };
 
 export const buildWaitStep = (
-  start: number | undefined,
-  end: number | undefined,
+  label: string,
+  start: Confirmation | undefined,
+  end: ConfirmationDtoV2 | undefined,
   duration: number,
   done?: boolean
 ): WaitStep => {
-  if (done) {
-    const a: WaitStepDone = { duration, done: true };
-    return a;
-  }
-
-  if (start && end) {
-    const actualDuration = end - start;
+  if (
+    start &&
+    end &&
+    isConfirmedSuccessTx(start) &&
+    isConfirmedSuccessTx(end)
+  ) {
+    const actualDuration = end.timestamp - start.timestamp;
     const a: WaitStepDone = {
       duration: actualDuration < 0 ? duration : actualDuration,
       done: true,
+      label,
     };
     return a;
   }
 
-  if (!start) {
-    const a: WaitStepNotStarted = { duration };
+  if (done) {
+    const a: WaitStepDone = { duration, done: true, label };
     return a;
   }
 
-  const a: WaitStepInProgress = { duration, startedAt: start };
+  if (!start || !isConfirmedSuccessTx(start)) {
+    const a: WaitStepNotStarted = { duration, label };
+    return a;
+  }
+
+  const a: WaitStepInProgress = { duration, startedAt: start.timestamp, label };
   return a;
 };

@@ -1,15 +1,22 @@
-import { waitForTransactionReceipt } from "@wagmi/core";
 import { useConfig, useWalletClient } from "wagmi";
 
+import { toast } from "@/components/ui/use-toast";
 import { useBridgeState } from "@/state/bridge";
+import {
+  isConfirmedFailedTx,
+  isConfirmedSuccessTx,
+  isFailedCall,
+} from "@/utils/guards";
 
 import { useTokenBalances } from "../balances/use-token-balances";
 import { useCustomGasTokenAddress } from "../custom-gas-token/use-custom-gas-token-address";
 import { useDeployment } from "../deployments/use-deployment";
 import { useEstimateFeesPerGas } from "../gas/use-estimate-fees-per-gas";
 import { useSelectedBridgeRoute } from "../routes/use-selected-bridge-route";
-import { useFromChain } from "../use-chain";
+import { watchTransaction } from "../use-activity-effects";
+import { useInitiatingChain } from "../use-initiating-chain-id";
 import { useRequiredCustomGasTokenBalance } from "../use-required-custom-gas-token-balance";
+import { useSubmitTransactionEvm } from "../use-submit-transaction";
 import { useAllowanceGasToken } from "./use-allowance-gas-token";
 import { useApprovalAddressGasToken } from "./use-approval-address-gas-token";
 import { useApproveGasTokenGasEstimate } from "./use-approve-gas-token-gas-estimate";
@@ -19,18 +26,20 @@ export function useApproveGasToken() {
   const config = useConfig();
   const deployment = useDeployment();
   const gasTokenAddress = useCustomGasTokenAddress(deployment?.id);
-  const from = useFromChain();
   const balances = useTokenBalances();
   const allowance = useAllowanceGasToken();
   const wallet = useWalletClient();
-  const fees = useEstimateFeesPerGas(from);
+  const initiatingChain = useInitiatingChain();
+  const fees = useEstimateFeesPerGas(initiatingChain);
   const gasTokenApprovalAmount = useRequiredCustomGasTokenBalance();
   const route = useSelectedBridgeRoute();
   const tx = useApproveGasTokenTx(route.data);
   const approvalAddress = useApprovalAddressGasToken();
   const estimate = useApproveGasTokenGasEstimate();
+  const submitTransaction = useSubmitTransactionEvm(initiatingChain);
 
-  const setApproveHash = useBridgeState.useSetApproveGasTokenTransactionHash();
+  const setApproveGasTokenConfirmation =
+    useBridgeState.useSetApproveGasTokenConfirmation();
   const setWaitingForApproveGasTokenSignature =
     useBridgeState.useSetWaitingForApproveGasTokenSignature();
 
@@ -41,7 +50,8 @@ export function useApproveGasToken() {
       !gasTokenApprovalAmount ||
       !wallet.data ||
       !tx ||
-      !estimate
+      !estimate ||
+      !initiatingChain
     ) {
       return;
     }
@@ -49,7 +59,7 @@ export function useApproveGasToken() {
     setWaitingForApproveGasTokenSignature(true);
 
     try {
-      const hash = await wallet.data.sendTransaction({
+      const confirmation = await submitTransaction({
         ...tx,
         value: BigInt(tx.value ?? "0"),
         gas: BigInt(estimate),
@@ -62,20 +72,37 @@ export function useApproveGasToken() {
               maxPriorityFeePerGas: fees.data?.maxPriorityFeePerGas,
             }),
       });
-      setApproveHash(hash);
-      await waitForTransactionReceipt(config, {
-        hash,
-        chainId: from?.id,
-        pollingInterval: 2_000,
-        timeout: 60_000,
-      });
+      if (!confirmation) {
+        return;
+      }
+
+      setApproveGasTokenConfirmation(confirmation);
+
+      watchTransaction(
+        config,
+        undefined,
+        initiatingChain,
+        confirmation,
+        (oldC, newC) => {
+          setApproveGasTokenConfirmation(newC);
+
+          if (isFailedCall(newC) || isConfirmedFailedTx(newC)) {
+            toast({
+              title: "Approval failed",
+              description: "Please check transaction status in your wallet",
+            });
+          }
+
+          if (isConfirmedSuccessTx(newC)) {
+            setTimeout(() => {
+              allowance.refetch();
+              balances.refetch();
+            }, 200);
+          }
+        }
+      );
     } catch {
-      setWaitingForApproveGasTokenSignature(false);
-    } finally {
-      setTimeout(() => {
-        allowance.refetch();
-        balances.refetch();
-      }, 200);
+      setApproveGasTokenConfirmation(null);
     }
   };
 }

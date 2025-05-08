@@ -1,17 +1,16 @@
 import { Transaction } from "@/types/transaction";
 import {
-  isAcrossBridge,
-  isCctpBridge,
-  isDeposit,
+  isConfirmedTx,
   isForcedWithdrawal,
-  isWithdrawal,
+  isSubmittedTx,
 } from "@/utils/guards";
 
 export function getInitiatingHash(tx: Transaction) {
-  if (isDeposit(tx)) return tx.deposit.transactionHash;
-  if (isWithdrawal(tx)) return tx.withdrawal.transactionHash;
-  if (isForcedWithdrawal(tx)) return tx.deposit.deposit.transactionHash;
-  if (isCctpBridge(tx)) return tx.bridge.transactionHash;
-  if (isAcrossBridge(tx)) return tx.deposit.transactionHash;
-  return tx.send.transactionHash;
+  const confirmation = isForcedWithdrawal(tx) ? tx.deposit.send : tx.send;
+
+  if (isSubmittedTx(confirmation) || isConfirmedTx(confirmation)) {
+    return confirmation.transactionHash;
+  }
+
+  return null;
 }
