@@ -113,6 +113,7 @@ export const TokenList = () => {
           name="token"
           id="token"
           placeholder="Search"
+          autoFocus
         />
 
         {/* highlighted tokens */}
