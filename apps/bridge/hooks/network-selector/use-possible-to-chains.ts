@@ -11,7 +11,8 @@ export const useGetPossibleToChains = () => {
   const allTokens = useAllTokens();
 
   return useCallback(
-    (from: ChainDto | undefined | null) => {
+    (_from: Pick<ChainDto, "id" | "name"> | undefined | null) => {
+      const from = chains.find((c) => c.id === _from?.id);
       if (!from) {
         return [];
       }

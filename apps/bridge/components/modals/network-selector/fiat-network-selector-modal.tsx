@@ -14,7 +14,7 @@ export const FiatNetworkSelectorModal = () => {
   const setDisplayFiatNetworkSelector =
     useConfigState.useSetDisplayFiatNetworkSelector();
 
-  const onSelect = (chain: ChainDto) => {
+  const onSelect = (chain: Pick<ChainDto, "id" | "name">) => {
     setChainId(chain.id);
     trackEvent({ event: "onramp-chain-select", name: chain.name });
     setDisplayFiatNetworkSelector(false);

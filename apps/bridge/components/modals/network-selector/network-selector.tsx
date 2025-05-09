@@ -6,11 +6,19 @@ import { useDebounce } from "use-debounce";
 
 import { ChainDto } from "@/codegen/model";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { CHAIN_IDS } from "@/constants/chain-ids";
 import { useIsHyperlanePlayground } from "@/hooks/apps/use-is-hyperlane";
 import { useIsLzPlayground } from "@/hooks/apps/use-is-lz";
 import { useIsUltra } from "@/hooks/apps/use-is-superbridge";
+import { Sort, useSortedChains } from "@/hooks/network-selector/sort";
 import { useSettingsState } from "@/state/settings";
 
 import { ChainCard } from "../../chain-card";
@@ -18,9 +26,11 @@ import {
   IconClose,
   IconEVM,
   IconEverything,
+  IconMenu,
   IconPopular,
   IconSVM,
   IconSearch,
+  IconSort,
   IconSuperchain,
 } from "../../icons";
 
@@ -70,7 +80,7 @@ const searchContainer = {
 
 const searchInput = {
   hidden: {
-    width: "240px",
+    width: "auto",
     transition: {
       type: "spring",
       stiffness: 300,
@@ -96,6 +106,52 @@ const PlacehoderItem = {
       type: "spring",
       stiffness: 300,
       damping: 12,
+    },
+  },
+};
+
+const sortItem = {
+  hidden: {
+    opacity: 0,
+    x: "40%",
+    scale: 0.85,
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 30,
+    },
+  },
+  show: {
+    opacity: 1,
+    x: "40%",
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 12,
+    },
+  },
+};
+
+const sortButton = {
+  hidden: {
+    opacity: 0,
+    scale: 0.85,
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 20,
+      // delay: 0,
+    },
+  },
+  show: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 30,
+      delay: 0.2,
     },
   },
 };
@@ -262,12 +318,14 @@ export const NetworkSelector = ({
   networks,
   comingSoonNetworks,
 }: {
-  onSelect: (n: ChainDto) => void;
+  onSelect: (n: Pick<ChainDto, "id" | "name">) => void;
   onClose: () => void;
   networks: ChainDto[];
   comingSoonNetworks: (Pick<ChainDto, "id" | "name"> & { comingSoon: true })[];
 }) => {
   const { t } = useTranslation();
+
+  const [sort, setSort] = useState<Sort>("Default");
 
   const defaultFilter = useDefaultFilter();
   const [activeFilter, setActiveFilter] = useState<Filter | null>(
@@ -282,8 +340,8 @@ export const NetworkSelector = ({
   const recentChainIds = useSettingsState.useRecentChainIds();
   const addRecentChainId = useSettingsState.useAddRecentChainId();
 
-  const activeNetworks = [...networks, ...comingSoonNetworks].filter(
-    (chain) => {
+  const activeNetworks = useSortedChains(
+    [...networks, ...comingSoonNetworks].filter((chain) => {
       if (isSearching) {
         if (!debouncedSearch) return recentChainIds.includes(chain.id);
         return chain.name.toLowerCase().includes(debouncedSearch.toLowerCase());
@@ -291,7 +349,8 @@ export const NetworkSelector = ({
 
       if (activeFilter) return filterOptions[activeFilter].fn(chain);
       return true;
-    }
+    }),
+    sort
   );
 
   return (
@@ -323,7 +382,7 @@ export const NetworkSelector = ({
             initial="hidden"
             animate="show"
             exit="hidden"
-            className="relative w-full flex justify-center px-6 pb-10 lg:pb-16"
+            className="relative w-full flex justify-center items-center gap-2 px-6 pb-10 lg:pb-16"
             key="search-container"
             onClick={(e) => e.stopPropagation()}
           >
@@ -336,7 +395,7 @@ export const NetworkSelector = ({
               >
                 {isSearching ? (
                   <div className="flex items-center w-full h-14 bg-card rounded-full pl-6 pr-4 leading-none">
-                    <IconSearch className="w-4 h-4 fill-foreground" />
+                    <IconSearch className="w-5 h-5 fill-foreground" />
                     <Input
                       autoFocus
                       className="flex-1 bg-transparent border-none shadow-none outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:ring-0 text-foreground text-lg leading-none"
@@ -356,27 +415,91 @@ export const NetworkSelector = ({
                     </button>
                   </div>
                 ) : (
-                  <div
-                    className="flex items-center w-full h-14 bg-card rounded-full pl-6 pr-4 leading-none min-w-[180px] cursor-pointer hover:bg-muted transition"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsSearching(true);
-                    }}
-                    tabIndex={0}
-                    role="button"
-                    aria-label="Find a network"
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
+                  <div className="flex items-center w-full">
+                    <button
+                      className="group flex items-center h-14 bg-card rounded-full pl-6 pr-8 min-w-[232px] w-full leading-none cursor-pointer hover:scale-[1.03] transition-all"
+                      onClick={(e) => {
+                        e.stopPropagation();
                         setIsSearching(true);
-                      }
-                    }}
-                  >
-                    <IconSearch className="w-4 h-4 fill-foreground shrink-0" />
-                    <span className="text-foreground text-lg whitespace-nowrap font-button ml-4">
-                      {t("activity.findANetwork")}
-                    </span>
+                      }}
+                      tabIndex={0}
+                      role="button"
+                      aria-label="Find a network"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          setIsSearching(true);
+                        }
+                      }}
+                    >
+                      <IconSearch className="group-hover:animate-wiggle-waggle w-5 h-5 fill-foreground shrink-0" />
+                      <span className="text-foreground text-lg whitespace-nowrap font-button ml-4">
+                        {t("activity.findANetwork")}
+                      </span>
+                    </button>
                   </div>
                 )}
+              </motion.div>
+            )}
+            
+
+            {!isSearching && (
+              <motion.div variants={sortButton}
+              initial="hidden"
+              animate="show"
+              exit="hidden">
+              <DropdownMenu>
+                <DropdownMenuTrigger>
+                  <Button size={"icon"} className="relative bg-card h-14 w-14">
+                    <IconSort className="w-6 h-6 fill-foreground" />
+
+                    <AnimatePresence>
+                    {sort !== "Default" && (
+                      <motion.span 
+                      variants={sortItem}
+                      initial="hidden"
+                      animate="show"
+                      exit="hidden"
+                      className="absolute top-0 tracking-tighter -right-0 bg-primary text-primary-foreground text-xs leading-none rounded-full px-2 py-1">
+                        {sort}
+                      </motion.span>
+                    )}
+                    </AnimatePresence>
+                  </Button>
+                </DropdownMenuTrigger>
+
+                <DropdownMenuContent
+                  align="end"
+                  side="bottom"
+                  className="w-screen max-w-[280px]"
+                >
+                  <DropdownMenuGroup className="my-2">
+                    <DropdownMenuCheckboxItem
+                      checked={sort === "Default"}
+                      onCheckedChange={(e) => {
+                        if (e) setSort("Default");
+                      }}
+                    >
+                      Default
+                    </DropdownMenuCheckboxItem>
+                    <DropdownMenuCheckboxItem
+                      checked={sort === "A-Z"}
+                      onCheckedChange={(e) => {
+                        if (e) setSort("A-Z");
+                      }}
+                    >
+                      A-Z
+                    </DropdownMenuCheckboxItem>
+                    <DropdownMenuCheckboxItem
+                      checked={sort === "Z-A"}
+                      onCheckedChange={(e) => {
+                        if (e) setSort("Z-A");
+                      }}
+                    >
+                      Z-A
+                    </DropdownMenuCheckboxItem>
+                  </DropdownMenuGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
               </motion.div>
             )}
           </motion.div>

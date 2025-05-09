@@ -3,7 +3,6 @@ import {
   useIsSuperbridge,
   useIsSuperbridgeTestnet,
 } from "@/hooks/apps/use-is-superbridge";
-import { useSortedChains } from "@/hooks/network-selector/sort";
 import { usePossibleFromChains } from "@/hooks/network-selector/use-possible-from-chains";
 import { useGetPossibleToChains } from "@/hooks/network-selector/use-possible-to-chains";
 import { useFromChain, useToChain } from "@/hooks/use-chain";
@@ -45,13 +44,12 @@ export const TokenNetworkSelectorModal = () => {
   const possibleFrom = usePossibleFromChains();
   const getPossibleTo = useGetPossibleToChains();
 
-  const availableChains = useSortedChains(
-    networkSelectorDirection === "from" ? possibleFrom : getPossibleTo(from)
-  );
+  const availableChains =
+    networkSelectorDirection === "from" ? possibleFrom : getPossibleTo(from);
 
   const comingSoon = useComingSoonChains();
 
-  const onSelect = (chain: ChainDto) => {
+  const onSelect = (chain: Pick<ChainDto, "id" | "name">) => {
     if (networkSelectorDirection === "from") {
       trackEvent({ event: "from-chain-select", name: chain.name });
 

@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import {
   arbitrum,
   arbitrumSepolia,
@@ -77,9 +76,14 @@ const order: number[] = [
   redstone.id,
 ];
 
-export const useSortedChains = (chains: ChainDto[]) => {
-  return useMemo(() => {
-    return chains.sort((a, b) => {
+export type Sort = "Default" | "A-Z" | "Z-A";
+
+export const useSortedChains = (
+  chains: (Pick<ChainDto, "id" | "name"> & { comingSoon?: true })[],
+  sort: Sort
+) => {
+  return chains.sort((a, b) => {
+    if (sort === "Default") {
       let aPriority = order.indexOf(a.id);
       let bPriority = order.indexOf(b.id);
 
@@ -91,6 +95,9 @@ export const useSortedChains = (chains: ChainDto[]) => {
       }
 
       return aPriority < bPriority ? -1 : 1;
-    });
-  }, [chains]);
+    }
+
+    if (sort === "A-Z") return a.name.localeCompare(b.name);
+    return b.name.localeCompare(a.name);
+  });
 };
