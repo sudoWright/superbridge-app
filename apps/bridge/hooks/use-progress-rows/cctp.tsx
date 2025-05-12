@@ -3,13 +3,13 @@ import { useTranslation } from "react-i18next";
 
 import { useBridgeControllerGetCctpMintTransactionV2 } from "@/codegen/index";
 import { Button } from "@/components/ui/button";
-import { useTxAmount } from "@/hooks/activity/use-tx-amount";
 import { useTxCctpDomains } from "@/hooks/activity/use-tx-cctp-domains";
 import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
 import { useLocalTransactions } from "@/state/local-txs";
 import { CctpBridge, Transaction } from "@/types/transaction";
 
 import { isCctpBridge, isConfirmedTx } from "../../utils/guards";
+import { useTxAmountOutput } from "../activity/use-tx-amount-output";
 import { useTxFromTo } from "../activity/use-tx-from-to";
 import { useMintCctp } from "../cctp/use-cctp-mint";
 import { ActivityStep, TransactionStep, buildWaitStep } from "./common";
@@ -58,7 +58,10 @@ export const useCctpProgressRows = (
   const pendingFinalises = useLocalTransactions.usePendingFinalises();
   const domains = useTxCctpDomains(tx);
   const token = useTxMultichainToken(tx);
-  const amount = useTxAmount(tx, token?.[domains?.from.chainId ?? 0]);
+  const outputAmount = useTxAmountOutput(
+    tx,
+    token?.[domains?.from.chainId ?? 0]
+  );
   const chains = useTxFromTo(tx);
 
   const readyToMint = useIsReadyToMint(tx);
@@ -79,7 +82,7 @@ export const useCctpProgressRows = (
   const receive: TransactionStep = {
     label: t("confirmationModal.getAmountOn", {
       to: chains?.to.name,
-      formatted: amount?.text,
+      formatted: outputAmount?.text,
     }),
     ButtonComponent: MintButton(tx, readyToMint),
     confirmation: tx.receive || pendingFinalise?.confirmation,

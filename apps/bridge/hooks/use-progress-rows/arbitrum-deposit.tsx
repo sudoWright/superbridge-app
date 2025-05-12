@@ -3,13 +3,13 @@ import { useChainId } from "wagmi";
 
 import { DeploymentDto } from "@/codegen/model";
 import { Button } from "@/components/ui/button";
-import { useTxAmount } from "@/hooks/activity/use-tx-amount";
 import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
 import { useChain } from "@/hooks/use-chain";
 import { useLocalTransactions } from "@/state/local-txs";
 import { ArbitrumDepositBridge, Transaction } from "@/types/transaction";
 
 import { isArbitrumDeposit, isConfirmedTx } from "../../utils/guards";
+import { useTxAmountOutput } from "../activity/use-tx-amount-output";
 import { useRedeemArbitrum } from "../arbitrum/use-arbitrum-redeem";
 import { useSwitchChain } from "../use-switch-chain";
 import { ActivityStep, buildWaitStep } from "./common";
@@ -43,7 +43,7 @@ export const useArbitrumDepositProgressRows = (
   const l2 = useChain(deployment?.l2ChainId);
   const pendingFinalises = useLocalTransactions.usePendingFinalises();
   const token = useTxMultichainToken(tx);
-  const outputAmount = useTxAmount(tx, token?.[l2?.id ?? 0]);
+  const outputAmount = useTxAmountOutput(tx, token?.[l2?.id ?? 0]);
 
   if (!tx || !isArbitrumDeposit(tx) || !deployment || !l1 || !l2) {
     return null;

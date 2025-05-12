@@ -4,13 +4,13 @@ import { DeploymentDto } from "@/codegen/model";
 import { Button } from "@/components/ui/button";
 import { FINALIZE_GAS, PROVE_GAS } from "@/constants/gas-limits";
 import { MessageStatus } from "@/constants/optimism-message-status";
-import { useTxAmount } from "@/hooks/activity/use-tx-amount";
 import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
 import { useChain } from "@/hooks/use-chain";
 import { useLocalTransactions } from "@/state/local-txs";
 import { OptimismWithdrawalBridge } from "@/types/transaction";
 import { isOptimism } from "@/utils/deployments/is-mainnet";
 
+import { useTxAmountOutput } from "../activity/use-tx-amount-output";
 import { useFinaliseOptimism } from "../optimism/use-optimism-finalise";
 import { useProveOptimism } from "../optimism/use-optimism-prove";
 import { ActivityStep, TransactionStep, buildWaitStep } from "./common";
@@ -57,7 +57,7 @@ export const useOptimismWithdrawalProgressRows = (
   const l1 = useChain(deployment?.l1ChainId);
   const l2 = useChain(deployment?.l2ChainId);
   const token = useTxMultichainToken(withdrawal);
-  const outputAmount = useTxAmount(withdrawal, token?.[l1?.id ?? 0]);
+  const outputAmount = useTxAmountOutput(withdrawal, token?.[l1?.id ?? 0]);
 
   if (!deployment || !isOptimism(deployment) || !l1 || !l2) {
     return null;

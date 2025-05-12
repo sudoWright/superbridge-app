@@ -16,7 +16,6 @@ export const useAcrossProgressRows = (
   const { t } = useTranslation();
   const token = useTxMultichainToken(tx);
   const chains = useTxFromTo(tx);
-  const inputAmount = useTxAmount(tx, token?.[chains?.from.id ?? 0]);
   const outputAmount = useTxAmountOutput(tx, token?.[chains?.to.id ?? 0]);
   const isExpiredAndReturned = useIsExpiredAndReturnedBridge(tx);
 

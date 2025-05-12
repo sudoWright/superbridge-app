@@ -11,6 +11,7 @@ import { useLocalTransactions } from "@/state/local-txs";
 import { ArbitrumWithdrawalBridge, Transaction } from "@/types/transaction";
 
 import { isArbitrumWithdrawal } from "../../utils/guards";
+import { useTxAmountOutput } from "../activity/use-tx-amount-output";
 import { useFinaliseArbitrum } from "../arbitrum/use-arbitrum-finalise";
 import { ActivityStep, TransactionStep, buildWaitStep } from "./common";
 
@@ -39,7 +40,7 @@ export const useArbitrumWithdrawalProgressRows = (
   const l1 = useChain(deployment?.l1ChainId);
   const l2 = useChain(deployment?.l2ChainId);
   const token = useTxMultichainToken(w);
-  const outputAmount = useTxAmount(w, token?.[l1?.id ?? 0]);
+  const outputAmount = useTxAmountOutput(w, token?.[l1?.id ?? 0]);
 
   if (!w || !isArbitrumWithdrawal(w) || !deployment || !l1 || !l2) {
     return null;
