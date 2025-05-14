@@ -18,10 +18,7 @@ import { TokenIcon } from "../token-icon";
 import { TokenImport } from "./token-import";
 import { TokenItem } from "./token-item";
 
-const highlightedTokenStyles: { [symbol: string]: string | undefined } = {
-  wstETH:
-    "bg-gradient-to-r from-sky-400/20 to-indigo-400/20 border-indigo-400/40",
-};
+const highlightedTokenStyles: { [symbol: string]: string | undefined } = {};
 
 export const TokenList = () => {
   const [search, setSearch] = useState("");
@@ -124,7 +121,7 @@ export const TokenList = () => {
               .map((x) => x.address),
             "ETH",
             "USDC",
-            "stETH",
+            "wstETH",
             "USDT",
           ]
             .filter(Boolean)
