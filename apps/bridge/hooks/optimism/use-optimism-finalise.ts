@@ -13,8 +13,11 @@ import {
 import { getInitiatingHash } from "@/utils/initiating-tx-hash";
 
 import { useTxFromTo } from "../activity/use-tx-from-to";
+import { useDeploymentById } from "../deployments/use-deployment-by-id";
 import { watchTransaction } from "../use-activity-effects";
+import { useModal } from "../use-modal";
 import { useSendTransactionDto } from "../use-send-transaction-dto";
+import { usePaused } from "./use-paused";
 
 export function useFinaliseOptimism(
   w: OptimismWithdrawalBridge | undefined | null
@@ -26,6 +29,10 @@ export function useFinaliseOptimism(
   const getFinaliseTransaction = useBridgeControllerGetFinaliseTransaction();
   const trackEvent = useTrackEvent();
   const wagmiConfig = useConfig();
+  const deployment = useDeploymentById(w?.deploymentId);
+
+  const paused = usePaused(deployment);
+  const blockProveFinalisePausedModal = useModal("BlockProveFinalisePaused");
 
   const { loading, onSubmit } = useSendTransactionDto(chains?.to, async () => {
     if (!w) throw new Error("");
@@ -38,6 +45,11 @@ export function useFinaliseOptimism(
 
   const onFinalise = async () => {
     if (!w || !chains) return;
+
+    if (paused) {
+      blockProveFinalisePausedModal.open(deployment?.id);
+      return;
+    }
 
     const initiatingTransaction = getInitiatingHash(w);
     if (!initiatingTransaction) return;

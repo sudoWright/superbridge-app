@@ -28,6 +28,7 @@ const modalNames = [
   "CustomTokenListImport",
   "BlockProving",
   "BlockProving2",
+  "BlockProveFinalisePaused",
   "FaultProof",
   "CustomWarpRoutes",
   "FiatOnrampTokenSelector",

@@ -6,6 +6,7 @@ import { TokensModal } from "../tokens/tokens-modal";
 import { TosModal } from "../tos-modal";
 import { WalletsDrawer } from "../wallets/wallets-drawer";
 import { AddNetworkModal } from "./add-network-modal";
+import { BlockProveFinalisePausedModal } from "./block-prove-finalise-paused-modal";
 import { ConfirmationModalV2 } from "./confirmation-modal-v2";
 import { CustomWarpRoutesModal } from "./custom-warp-routes-modal";
 import { BlockProvingModal } from "./fault-proofs/block-proving-modal";
@@ -41,6 +42,7 @@ export const Modals = () => {
       <SettingsModal />
       <WalletsDrawer />
       <AddNetworkModal />
+      <BlockProveFinalisePausedModal />
     </>
   );
 };

@@ -19,6 +19,7 @@ import { useFaultProofsUpgradeWithdrawingBlocked2 } from "../fault-proofs/use-fa
 import { watchTransaction } from "../use-activity-effects";
 import { useModal } from "../use-modal";
 import { useSendTransactionDto } from "../use-send-transaction-dto";
+import { usePaused } from "./use-paused";
 
 export function useProveOptimism(
   w: OptimismWithdrawalBridge | undefined | null
@@ -31,6 +32,8 @@ export function useProveOptimism(
   const updateProving = useLocalTransactions.useUpdateProving();
   const blockProvingModal = useModal("BlockProving");
   const blockProvingModal2 = useModal("BlockProving2");
+  const blockProveFinalisePausedModal = useModal("BlockProveFinalisePaused");
+  const paused = usePaused(deployment);
   const getProveTransaction = useBridgeControllerGetProveTransaction();
   const faultProofsWithdrawingBlocked =
     useFaultProofsWithdrawingBlocked(deployment);
@@ -55,6 +58,11 @@ export function useProveOptimism(
 
     const l1 = chains.to;
     const l2 = chains.from;
+
+    if (paused) {
+      blockProveFinalisePausedModal.open(deployment?.id);
+      return;
+    }
 
     if (faultProofsWithdrawingBlocked) {
       blockProvingModal.open(deployment?.id);
