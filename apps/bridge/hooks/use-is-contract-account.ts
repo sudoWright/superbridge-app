@@ -109,7 +109,7 @@ export const useCapabilitiesQuery = () => {
       "capabilities",
       evmAddress,
       initiatingChain?.id,
-      wallet.data?.account.address,
+      wallet.data?.account?.address,
       wallet.data?.chain.id,
     ],
     queryFn: async () => {
