@@ -110,7 +110,7 @@ export const useCapabilitiesQuery = () => {
       evmAddress,
       initiatingChain?.id,
       wallet.data?.account?.address,
-      wallet.data?.chain.id,
+      wallet.data?.chain?.id,
     ],
     queryFn: async () => {
       if (!evmAddress || !initiatingChain?.id || !wallet.data) return false;
