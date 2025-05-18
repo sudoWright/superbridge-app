@@ -1,5 +1,5 @@
 import { useConnection } from "@solana/wallet-adapter-react";
-import { zeroAddress } from "viem";
+import { getAddress, zeroAddress } from "viem";
 import { useConfig } from "wagmi";
 
 import { RouteProvider } from "@/codegen/model";
@@ -12,6 +12,7 @@ import { useStatusCheck } from "@/hooks/use-status-check";
 import { useTrackBridgeEvent } from "@/hooks/use-track-event";
 import { useBridgeState } from "@/state/bridge";
 import { useLocalTransactions } from "@/state/local-txs";
+import { useSettingsState } from "@/state/settings";
 import {
   isConfirmedFailedTx,
   isConfirmedSuccessTx,
@@ -39,6 +40,7 @@ import {
 } from "../use-is-contract-account";
 import { useReceiveAmount } from "../use-receive-amount";
 import { useWeiAmount } from "../use-wei-amount";
+import { useEvmAddress } from "../wallets/use-evm-address";
 import { useBridge } from "./use-bridge";
 
 export const useInitiateBridge = () => {
@@ -47,6 +49,7 @@ export const useInitiateBridge = () => {
   const to = useToChain();
   const sender = useSender();
   const recipient = useRecipient();
+  const addRejectedCallsUpdate = useSettingsState.useAddRejectedCallsUpdate();
 
   const notifyRelayApi = useNotifyRelayApi();
 
@@ -74,6 +77,7 @@ export const useInitiateBridge = () => {
   const wagmiConfig = useConfig();
   const route = useSelectedBridgeRoute();
   const trackBridgeEvent = useTrackBridgeEvent();
+  const evmAddress = useEvmAddress();
 
   const allowance = useAllowance();
   const gasTokenAllowance = useAllowanceGasToken();
@@ -164,6 +168,9 @@ export const useInitiateBridge = () => {
         }
       );
     } catch (e: any) {
+      if (evmAddress && e.message.includes("User rejected account upgrade")) {
+        addRejectedCallsUpdate(getAddress(evmAddress));
+      }
       capabilities.refetch();
       console.log(e);
       setWaitingForBridgeSignature(false);

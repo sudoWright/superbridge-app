@@ -13,6 +13,7 @@ import {
 import { useBytecode, useWalletClient } from "wagmi";
 
 import { ChainDto } from "@/codegen/model";
+import { useSettingsState } from "@/state/settings";
 
 import { useFromChain } from "./use-chain";
 import { useInitiatingChain } from "./use-initiating-chain-id";
@@ -136,7 +137,18 @@ export const useCapabilitiesQuery = () => {
 };
 
 export const useSupportsSendCalls = () => {
+  const manuallyRejectedCallsUpdate = useSettingsState.useRejectedCallsUpdate();
   const capabilities = useCapabilitiesQuery();
+  const evmAddress = useEvmAddress();
+
+  if (
+    evmAddress &&
+    manuallyRejectedCallsUpdate.find(
+      (a) => a.toLowerCase() === evmAddress.toLowerCase()
+    )
+  ) {
+    return false;
+  }
 
   return capabilities.data;
 };

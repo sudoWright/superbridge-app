@@ -1,4 +1,5 @@
 import { createSelectorHooks } from "auto-zustand-selectors-hook";
+import { Address, isAddressEqual } from "viem";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -32,6 +33,9 @@ interface SettingsState {
 
   recentChainIds: number[];
   addRecentChainId: (id: number) => void;
+
+  rejectedCallsUpdate: Address[];
+  addRejectedCallsUpdate: (addr: Address) => void;
 }
 
 const SettingsState = create<SettingsState>()(
@@ -63,6 +67,15 @@ const SettingsState = create<SettingsState>()(
 
         recentChainIds.unshift(chainId);
         set({ recentChainIds: recentChainIds.slice(0, 8) });
+      },
+
+      rejectedCallsUpdate: [],
+      addRejectedCallsUpdate: (addr) => {
+        if (get().rejectedCallsUpdate.find((a) => isAddressEqual(a, addr))) {
+          return;
+        }
+
+        set({ rejectedCallsUpdate: [...get().rejectedCallsUpdate, addr] });
       },
     }),
     {
