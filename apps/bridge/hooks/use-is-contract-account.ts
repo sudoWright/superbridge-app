@@ -99,40 +99,44 @@ export const useIsContractAccountOnChain = (chain: ChainDto | null) => {
   return !!code.data;
 };
 
-export const useSupportsSendCalls = () => {
+export const useCapabilitiesQuery = () => {
   const evmAddress = useEvmAddress();
   const initiatingChain = useInitiatingChain();
   const wallet = useWalletClient();
 
-  return (
-    useQuery({
-      queryKey: [
-        "capabilities",
-        evmAddress,
-        initiatingChain?.id,
-        wallet.data?.account.address,
-        wallet.data?.chain.id,
-      ],
-      queryFn: async () => {
-        if (!evmAddress || !initiatingChain?.id || !wallet.data) return false;
+  return useQuery({
+    queryKey: [
+      "capabilities",
+      evmAddress,
+      initiatingChain?.id,
+      wallet.data?.account.address,
+      wallet.data?.chain.id,
+    ],
+    queryFn: async () => {
+      if (!evmAddress || !initiatingChain?.id || !wallet.data) return false;
 
-        const id = toHex(initiatingChain.id);
-        try {
-          const result = await wallet.data?.request({
-            method: "wallet_getCapabilities",
-            params: [evmAddress, [id]],
-          });
+      const id = toHex(initiatingChain.id);
+      try {
+        const result = await wallet.data?.request({
+          method: "wallet_getCapabilities",
+          params: [evmAddress, [id]],
+        });
 
-          if (
-            typeof result === "object" &&
-            ["ready", "supported"].includes(result[id]?.atomic?.status)
-          ) {
-            return true;
-          }
-        } catch {}
+        if (
+          typeof result === "object" &&
+          ["ready", "supported"].includes(result[id]?.atomic?.status)
+        ) {
+          return true;
+        }
+      } catch {}
 
-        return false;
-      },
-    }).data ?? false
-  );
+      return false;
+    },
+  });
+};
+
+export const useSupportsSendCalls = () => {
+  const capabilities = useCapabilitiesQuery();
+
+  return capabilities.data;
 };

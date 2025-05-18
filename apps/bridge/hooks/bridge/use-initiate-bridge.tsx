@@ -34,6 +34,7 @@ import { watchTransaction } from "../use-activity-effects";
 import { useInitiatingChainId } from "../use-initiating-chain-id";
 import {
   SMART_WALLET_CHAIN_IDS,
+  useCapabilitiesQuery,
   useIsSmartWallet,
 } from "../use-is-contract-account";
 import { useReceiveAmount } from "../use-receive-amount";
@@ -63,6 +64,7 @@ export const useInitiateBridge = () => {
   const receive = useReceiveAmount();
   const isSmartWallet = useIsSmartWallet();
   const savePendingTx = useBuildPendingTx();
+  const capabilities = useCapabilitiesQuery();
 
   const gasToken = useNativeToken();
   const { connection } = useConnection();
@@ -162,6 +164,7 @@ export const useInitiateBridge = () => {
         }
       );
     } catch (e: any) {
+      capabilities.refetch();
       console.log(e);
       setWaitingForBridgeSignature(false);
       if (e.message.includes("rejected")) {
