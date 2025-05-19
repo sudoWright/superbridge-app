@@ -23,6 +23,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLatestSubmittedTx } from "@/hooks/activity/use-latest-submitted-tx";
 import { useTxProviderExplorerLink } from "@/hooks/activity/use-tx-provider-explorer-link";
 import { useNeedsExplicitApprove } from "@/hooks/approvals/use-needs-explicit-approve";
+import { useNeedsExplicitGasTokenApprove } from "@/hooks/approvals/use-needs-explicit-gas-token-approve";
 import { useBridgeGasEstimate } from "@/hooks/bridge/use-bridge-gas-estimate";
 import { useInitiateBridge } from "@/hooks/bridge/use-initiate-bridge";
 import { useHelpCenterLinkByProvider } from "@/hooks/help/use-help-center-link";
@@ -71,8 +72,8 @@ const usePreSubmissionProgressRows = () => {
   const onInitiateBridge = useInitiateBridge();
 
   const needsExplicitApprove = useNeedsExplicitApprove();
+  const needsExplicitGasTokenApprove = useNeedsExplicitGasTokenApprove();
   const approved = useApproved();
-  const needsGasTokenApprove = useNeedsGasTokenApprove();
   const approvedGasToken = useApprovedGasToken();
   const waitingForSignature = useBridgeState.useWaitingForBridgeSignature();
 
@@ -98,7 +99,7 @@ const usePreSubmissionProgressRows = () => {
   const initiateButton = match({
     needsExplicitApprove,
     approved,
-    needsGasTokenApprove,
+    needsExplicitGasTokenApprove,
     approvedGasToken,
     waitingForSignature,
     routeLoading: route.isLoading,
@@ -110,7 +111,7 @@ const usePreSubmissionProgressRows = () => {
     }))
     .with(
       { needsExplicitApprove: true, approved: false },
-      { needsGasTokenApprove: true, approvedGasToken: false },
+      { needsExplicitGasTokenApprove: true, approvedGasToken: false },
       () => ({
         onSubmit: () => {},
         buttonText: t("buttons.start"),
