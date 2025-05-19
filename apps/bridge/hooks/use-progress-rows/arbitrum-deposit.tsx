@@ -12,7 +12,7 @@ import { isArbitrumDeposit, isConfirmedTx } from "../../utils/guards";
 import { useTxAmountOutput } from "../activity/use-tx-amount-output";
 import { useRedeemArbitrum } from "../arbitrum/use-arbitrum-redeem";
 import { useSwitchChain } from "../use-switch-chain";
-import { ActivityStep, buildWaitStep } from "./common";
+import { ActivityStep, TransactionStep, buildWaitStep } from "./common";
 
 const FinaliseButton =
   (tx: ArbitrumDepositBridge | null, deployment: DeploymentDto | null) =>
@@ -56,36 +56,26 @@ export const useArbitrumDepositProgressRows = (
     formatted: outputAmount?.text,
   });
 
-  const receive = tx.receive
+  const receive: TransactionStep = tx.receive
     ? {
         label: receiveLabel,
-        button: undefined,
+        ButtonComponent: undefined,
         chain: l2,
-        hash: tx.receive,
-        pendingHash: undefined,
-        token,
-        amount: outputAmount,
+        confirmation: tx.receive,
       }
     : tx.send &&
         isConfirmedTx(tx.send) &&
         tx.send.timestamp < Date.now() - 1000 * 60 * 60
       ? {
           label: receiveLabel,
-          buttonComponent: FinaliseButton(tx, deployment),
+          ButtonComponent: FinaliseButton(tx, deployment),
           chain: l2,
-          hash: undefined,
           confirmation: pendingFinalise?.confirmation,
-          token,
-          amount: outputAmount,
         }
       : {
           label: receiveLabel,
-          button: undefined,
+          ButtonComponent: undefined,
           chain: l2,
-          hash: undefined,
-          pendingHash: undefined,
-          token,
-          amount: outputAmount,
         };
 
   return [
