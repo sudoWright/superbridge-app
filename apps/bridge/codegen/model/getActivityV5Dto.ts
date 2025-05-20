@@ -5,6 +5,7 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
+import type { ActivityFiltersDto } from './activityFiltersDto';
 import type { GetHyperlaneActivityDto } from './getHyperlaneActivityDto';
 import type { GetLzActivityDto } from './getLzActivityDto';
 
@@ -17,6 +18,7 @@ export interface GetActivityV5Dto {
   deploymentIds?: string[];
   ecoDomains?: string[];
   evmAddress?: string;
+  filters?: ActivityFiltersDto;
   hyperlane?: GetHyperlaneActivityDto;
   id: string;
   lz?: GetLzActivityDto;

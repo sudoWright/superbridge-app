@@ -14,6 +14,8 @@ export * from './acrossTransactionType';
 export * from './activeDeploymentStatus';
 export * from './activityDto';
 export * from './activityDtoTransactionsItem';
+export * from './activityFiltersDto';
+export * from './activityFiltersDtoStatus';
 export * from './activityV5Dto';
 export * from './activityV5DtoTransactionsItem';
 export * from './amountTooLargeRouteErrorDto';

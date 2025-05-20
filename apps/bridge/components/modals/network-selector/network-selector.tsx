@@ -400,7 +400,6 @@ export const NetworkSelector = ({
                   animate={isSearching ? "show" : "hidden"}
                   className="relative max-w-lg"
                   key="search-input"
-
                 >
                   {isSearching ? (
                     <div className="flex items-center w-full h-14 bg-card rounded-full pl-6 pr-4 leading-none">
@@ -457,11 +456,13 @@ export const NetworkSelector = ({
                     exit="hidden"
                     className="flex items-center justify-center"
                     key="sort-button"
-
                   >
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button size={"icon"} className="relative bg-card h-14 w-14 focus-visible:ring-0 focus-visible:ring-offset-0">
+                        <Button
+                          size={"icon"}
+                          className="relative bg-card h-14 w-14 focus-visible:ring-0 focus-visible:ring-offset-0"
+                        >
                           <IconSort className="w-6 h-6 fill-foreground" />
 
                           <AnimatePresence>
@@ -472,7 +473,8 @@ export const NetworkSelector = ({
                                 animate="show"
                                 exit="hidden"
                                 key="sort-item"
-                                className="absolute top-0 tracking-tighter -right-0 bg-primary text-primary-foreground text-xs leading-none rounded-full px-2 py-1">
+                                className="absolute top-0 tracking-tighter -right-0 bg-primary text-primary-foreground text-xs leading-none rounded-full px-2 py-1"
+                              >
                                 {sort}
                               </motion.span>
                             )}

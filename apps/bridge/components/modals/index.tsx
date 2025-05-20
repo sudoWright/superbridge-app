@@ -5,6 +5,7 @@ import { CustomTokenImportModal } from "../tokens/custom-token-import-modal";
 import { TokensModal } from "../tokens/tokens-modal";
 import { TosModal } from "../tos-modal";
 import { WalletsDrawer } from "../wallets/wallets-drawer";
+import { ActivityFilterModal } from "./activity-filter-modal";
 import { AddNetworkModal } from "./add-network-modal";
 import { BlockProveFinalisePausedModal } from "./block-prove-finalise-paused-modal";
 import { ConfirmationModalV2 } from "./confirmation-modal-v2";
@@ -43,6 +44,7 @@ export const Modals = () => {
       <WalletsDrawer />
       <AddNetworkModal />
       <BlockProveFinalisePausedModal />
+      <ActivityFilterModal />
     </>
   );
 };

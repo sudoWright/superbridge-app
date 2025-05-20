@@ -33,6 +33,7 @@ const modalNames = [
   "CustomWarpRoutes",
   "FiatOnrampTokenSelector",
   "AddNetwork",
+  "ActivityFilter",
 ] as const;
 export type ModalName = (typeof modalNames)[number];
 

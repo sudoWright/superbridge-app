@@ -1,25 +1,30 @@
 import clsx from "clsx";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { match } from "ts-pattern";
 
+import { useActiveFilterCount } from "@/hooks/activity/filters/use-active-filter-count";
 import { getInitiatingTx } from "@/hooks/activity/use-initiating-tx";
 import { useLocalTransactions } from "@/hooks/activity/use-local-transactions";
+import { useIsUltra } from "@/hooks/apps/use-is-superbridge";
 import { useRecentlyFaultProofUpgradedDeployments } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked";
 import { useRecentlyFaultProofUpgradedDeployments2 } from "@/hooks/fault-proofs/use-fault-proofs-withdrawing-blocked-2";
 import { useInProgressTxCount } from "@/hooks/use-in-progress-tx-count";
+import { useModal } from "@/hooks/use-modal";
 import { useStatusCheck } from "@/hooks/use-status-check";
 import { useTrackEvent } from "@/hooks/use-track-event";
 import { useTransactions } from "@/hooks/use-transactions";
 import { useEvmAddress } from "@/hooks/wallets/use-evm-address";
 import { useSvmAddress } from "@/hooks/wallets/use-svm-address";
+import { useActivityFiltersState } from "@/state/activity-filters";
 import { useConfigState } from "@/state/config";
 
 import { FaultProofsWithdrawalsResetBanner } from "../banners/fault-proofs-withdrawals-reset-banner";
-import { IconClose, IconSpinner } from "../icons";
+import { IconClose, IconFilter, IconSpinner } from "../icons";
 import { TransactionRowV2 } from "../transaction-row-v2";
+import { Button } from "../ui/button";
 
 // Animations
 const container = {
@@ -41,6 +46,29 @@ const container = {
       staggerChildren: 0.05,
       delayChildren: 0.1,
       // staggerDirection: -1,
+    },
+  },
+};
+
+const filterItem = {
+  hidden: {
+    opacity: 0,
+    x: "40%",
+    scale: 0.85,
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 30,
+    },
+  },
+  show: {
+    opacity: 1,
+    x: "40%",
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 12,
     },
   },
 };
@@ -84,6 +112,10 @@ export const OpenActivity = ({}) => {
     useRecentlyFaultProofUpgradedDeployments();
   const recentlyFaultProofUpgradedDeployments2 =
     useRecentlyFaultProofUpgradedDeployments2();
+  const filtersModal = useModal("ActivityFilter");
+  const resetFilters = useActivityFiltersState.useReset();
+  const activeFilterCount = useActiveFilterCount();
+  const hasFilters = useIsUltra();
 
   useEffect(() => {
     if (isError) return;
@@ -109,6 +141,7 @@ export const OpenActivity = ({}) => {
       key="bridgeMain"
       onClick={() => {
         setDisplayTransactions(false);
+        resetFilters();
         trackEvent({ event: "close-activity" });
       }}
     >
@@ -127,33 +160,62 @@ export const OpenActivity = ({}) => {
         initial={"hidden"}
         animate={"show"}
         exit={"hidden"}
-        className="flex flex-col items-center gap-10 w-full"
+        className="flex flex-col items-center w-full"
       >
-        <div
-          className={clsx(
-            (evmAddress || svmAddress) && "pl-6 pr-3.5",
-            "flex items-center gap-3 bg-card px-6 py-3 rounded-full shadow-sm"
-          )}
-        >
-          <h1 className="text-2xl font-heading leading-none">
-            {t("activity.activity")}
-          </h1>
-
-          <div className="flex gap-1 items-center">
-            {evmAddress && (
-              <span className="bg-muted rounded-full text-xs text-muted-foreground px-3 py-1 h-6">
-                {evmAddress.slice(0, 4)}&hellip;
-                {evmAddress.slice(evmAddress.length - 4)}
-              </span>
+        <div className="relative w-full flex justify-center items-center gap-2 px-6 pb-6">
+          <div
+            className={clsx(
+              (evmAddress || svmAddress) && "pl-6 pr-3.5",
+              "flex items-center gap-3 bg-card px-6 py-3 rounded-full shadow-sm"
             )}
+          >
+            <h1 className="text-2xl font-heading leading-none">
+              {t("activity.activity")}
+            </h1>
 
-            {svmAddress && (
-              <span className="bg-muted rounded-full text-xs text-muted-foreground px-3 py-1 h-6">
-                {svmAddress.slice(0, 4)}&hellip;
-                {svmAddress.slice(svmAddress.length - 4)}
-              </span>
-            )}
+            <div className="flex gap-1 items-center">
+              {evmAddress && (
+                <span className="bg-muted rounded-full text-xs text-muted-foreground px-3 py-1 h-6">
+                  {evmAddress.slice(0, 4)}&hellip;
+                  {evmAddress.slice(evmAddress.length - 4)}
+                </span>
+              )}
+
+              {svmAddress && (
+                <span className="bg-muted rounded-full text-xs text-muted-foreground px-3 py-1 h-6">
+                  {svmAddress.slice(0, 4)}&hellip;
+                  {svmAddress.slice(svmAddress.length - 4)}
+                </span>
+              )}
+            </div>
           </div>
+
+          {hasFilters && (
+            <Button
+              size={"icon"}
+              className="relative bg-card h-12 w-12 focus-visible:ring-0 focus-visible:ring-offset-0"
+              onClick={(e) => {
+                e.stopPropagation();
+                filtersModal.open();
+              }}
+            >
+              <AnimatePresence>
+                {activeFilterCount > 0 && (
+                  <motion.span
+                    variants={filterItem}
+                    initial="hidden"
+                    animate="show"
+                    exit="hidden"
+                    key="sort-item"
+                    className="absolute top-0 tracking-tighter -right-0 bg-primary text-primary-foreground text-xs leading-none rounded-full px-2 py-1"
+                  >
+                    {activeFilterCount}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              <IconFilter className="w-5 h-5 fill-foreground" />
+            </Button>
+          )}
         </div>
 
         {match({

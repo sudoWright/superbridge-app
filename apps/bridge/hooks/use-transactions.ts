@@ -3,6 +3,7 @@ import { useMemo } from "react";
 
 import { bridgeControllerGetActivityV5 } from "@/codegen";
 import { ActivityV5Dto } from "@/codegen/model";
+import { useActivityFiltersState } from "@/state/activity-filters";
 import { Transaction } from "@/types/transaction";
 
 import { useAcrossDomains } from "./across/use-across-domains";
@@ -35,6 +36,10 @@ export const useTransactions = () => {
   const signetHosts = useSignetHosts();
   const signetChildren = useSignetChildren();
 
+  const fromFilter = useActivityFiltersState.useFromChainId();
+  const toFilter = useActivityFiltersState.useToChainId();
+  const statusFilter = useActivityFiltersState.useStatus();
+
   const {
     data,
     isLoading,
@@ -60,6 +65,9 @@ export const useTransactions = () => {
       lz.domainIds,
       lz.adapters,
       opInteropDomains.map((x) => x.id),
+      fromFilter,
+      toFilter,
+      statusFilter,
     ],
     queryFn: async ({ pageParam }) => {
       if (!evmAddress && !svmAddress) {
@@ -89,6 +97,12 @@ export const useTransactions = () => {
         hyperlane,
         lz,
         cursor: pageParam || null,
+
+        filters: {
+          fromChainId: fromFilter || undefined,
+          toChainId: toFilter || undefined,
+          status: statusFilter || undefined,
+        },
       }).then((x) => x.data);
     },
     initialPageParam: "",
