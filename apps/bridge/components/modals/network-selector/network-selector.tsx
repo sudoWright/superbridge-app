@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { AnimatePresence, delay, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "use-debounce";
@@ -26,8 +26,6 @@ import {
   IconClose,
   IconEVM,
   IconEverything,
-  IconMenu,
-  IconPopular,
   IconSVM,
   IconSearch,
   IconSort,
@@ -180,7 +178,7 @@ const useHasFilters = (chains: ChainDto[]) => {
   return (isUltra || isLz || isHl) && chains.length > 8;
 };
 
-type Filter = "superchain" | "svm" | "popular" | "evm" | "everything";
+type Filter = "superchain" | "svm" | "evm" | "everything";
 
 const filterOptions: {
   [f in Filter]: {
@@ -203,13 +201,6 @@ const filterOptions: {
     ),
     fn: (c) => !!c.solana,
   },
-  popular: {
-    label: "Popular",
-    icon: (
-      <IconPopular className="w-6 h-6 fill-foreground relative z-10 transform-gpu" />
-    ),
-    fn: (c) => CHAIN_IDS.popular.includes(c.id ?? 0),
-  },
   evm: {
     label: "EVM",
     icon: (
@@ -230,47 +221,30 @@ const Filters = ({
   chains,
   activeFilter,
   onSelectFilter,
-  defaultFilter,
 }: {
   chains: ChainDto[];
   activeFilter: Filter | null;
-  defaultFilter: Filter | null;
   onSelectFilter: (f: Filter | null) => void;
 }) => {
   const filters: Filter[] = [];
 
-  if (defaultFilter && chains.find((c) => filterOptions[defaultFilter].fn(c))) {
-    filters.push(defaultFilter);
-  }
-
   if (
-    defaultFilter !== "superchain" &&
-    chains.find((c) => filterOptions.superchain.fn(c))
+    chains.find((c) => filterOptions.superchain.fn(c)) &&
+    chains.find((c) => !filterOptions.superchain.fn(c))
   ) {
     filters.push("superchain");
-  }
-
-  if (
-    defaultFilter !== "popular" &&
-    chains.find((c) => filterOptions.popular.fn(c))
-  ) {
-    filters.push("popular");
   }
 
   if (
     chains.find((c) => filterOptions.svm.fn(c)) &&
     chains.find((c) => filterOptions.evm.fn(c))
   ) {
-    if (defaultFilter !== "evm") {
-      filters.push("evm");
-    }
-    if (defaultFilter !== "svm") {
-      filters.push("svm");
-    }
+    filters.push("evm");
+    filters.push("svm");
   }
 
-  if (defaultFilter !== "everything") {
-    filters.push("everything");
+  if (filters.length) {
+    filters.unshift("everything");
   }
 
   return (
@@ -303,12 +277,9 @@ const Filters = ({
 
 const useDefaultFilter = (): Filter | null => {
   const isUltra = useIsUltra();
-  const isLz = useIsLzPlayground();
-  const isHl = useIsHyperlanePlayground();
 
   if (isUltra) return "superchain";
-  if (isLz || isHl) return "popular";
-  return null;
+  return "everything";
 };
 
 export const NetworkSelector = ({
@@ -534,7 +505,6 @@ export const NetworkSelector = ({
               <Filters
                 chains={networks}
                 activeFilter={activeFilter}
-                defaultFilter={defaultFilter}
                 onSelectFilter={(f) => {
                   if (f === activeFilter) return;
                   setActiveFilter(f);

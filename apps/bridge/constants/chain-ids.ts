@@ -1,20 +1,3 @@
-import {
-  arbitrum,
-  avalanche,
-  base,
-  berachain,
-  bsc,
-  celo,
-  ink,
-  mainnet,
-  optimism,
-  polygon,
-  soneium,
-  superposition,
-  superseed,
-  unichain,
-} from "viem/chains";
-
 export const CHAIN_IDS = {
   superchain: [
     11155111, 4460, 1, 690, 8866, 1687, 111557560, 11155420, 17000, 17069,
@@ -32,21 +15,4 @@ export const CHAIN_IDS = {
   ],
   altLayer: [112358, 65536, 698, 936369, 2702128, 182, 5050, 33979, 228, 7560],
   alchemy: [360, 11011],
-  popular: [
-    mainnet.id,
-    base.id,
-    arbitrum.id,
-    30168,
-    avalanche.id,
-    soneium.id,
-    unichain.id,
-    optimism.id,
-    celo.id,
-    bsc.id,
-    polygon.id,
-    berachain.id,
-    ink.id,
-    superseed.id,
-    superposition.id,
-  ] as number[],
 };
