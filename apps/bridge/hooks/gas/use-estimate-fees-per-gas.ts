@@ -33,6 +33,8 @@ export const useEstimateFeesPerGas = (chain: ChainDto | null | undefined) => {
 
       if ("maxFeePerGas" in result.data.data) {
         return {
+          // https://github.com/MetaMask/metamask-mobile/issues/15384
+          type: chain.id === 3409 ? "0x0" : undefined,
           maxFeePerGas: BigInt(result.data.data.maxFeePerGas),
           maxPriorityFeePerGas: BigInt(result.data.data.maxPriorityFeePerGas),
         };
