@@ -178,7 +178,7 @@ const useHasFilters = (chains: ChainDto[]) => {
   return (isUltra || isLz || isHl) && chains.length > 8;
 };
 
-type Filter = "superchain" | "svm" | "evm" | "everything";
+type Filter = "superchain" | "svm" | "evm" | "all";
 
 const filterOptions: {
   [f in Filter]: {
@@ -208,8 +208,8 @@ const filterOptions: {
     ),
     fn: (c) => !c.solana,
   },
-  everything: {
-    label: "Everything",
+  all: {
+    label: "All",
     icon: (
       <IconEverything className="w-6 h-6 fill-foreground relative z-10 transform-gpu" />
     ),
@@ -244,7 +244,7 @@ const Filters = ({
   }
 
   if (filters.length) {
-    filters.unshift("everything");
+    filters.unshift("all");
   }
 
   return (
@@ -279,7 +279,7 @@ const useDefaultFilter = (): Filter | null => {
   const isUltra = useIsUltra();
 
   if (isUltra) return "superchain";
-  return "everything";
+  return "all";
 };
 
 export const NetworkSelector = ({
