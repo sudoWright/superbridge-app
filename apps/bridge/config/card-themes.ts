@@ -21,7 +21,6 @@ import {
   flowTestnet,
   fraxtal,
   fraxtalTestnet,
-  hemi,
   holesky,
   inEVM,
   linea,
@@ -48,7 +47,6 @@ import {
   swan,
   swanProximaTestnet,
   swanSaturnTestnet,
-  tron,
   zircuitTestnet,
   zora,
   zoraSepolia,
@@ -127,6 +125,14 @@ const lyraTheme = {
   card: {
     className: "bg-[#26FAB0]",
     title: "text-black",
+  },
+};
+
+const onyxTheme = {
+  icon: "/img/onyx/icon.svg",
+  card: {
+    className: "bg-[#211F20]",
+    title: "text-white",
   },
 };
 
@@ -1451,4 +1457,5 @@ export const cardThemes: {
   [2911]: hychainTheme,
   [2632500]: cotiTheme,
   [92278]: miracleTheme,
+  [80888]: onyxTheme,
 };
