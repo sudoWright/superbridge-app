@@ -5,7 +5,7 @@ import { formatUnits } from "viem";
 import { RouteProvider } from "@/codegen/model";
 import * as defaultAddresses from "@/constants/default-addresses";
 import { useIsAcrossRoute } from "@/hooks/across/use-is-across-route";
-import { useIsFlow } from "@/hooks/apps/use-is-flow";
+import { useIsFlow, useIsIost } from "@/hooks/apps/use-is-flow";
 import { useGasBalance } from "@/hooks/balances/use-gas-balance";
 import { useHasInsufficientBalance } from "@/hooks/balances/use-has-insufficient-balance";
 import { useBridgeDisabled } from "@/hooks/bridge/use-bridge-disabled";
@@ -65,6 +65,7 @@ export const BridgeButton = () => {
     useFaultProofsUpgradeWithdrawingBlocked2(useDeployment());
 
   const isFlow = useIsFlow();
+  const isIost = useIsIost();
   const openConfirmationModal = useBridgeState.useOpenConfirmationModal();
   const withdrawing = useIsWithdrawal();
   const isArbitrumDeposit = useIsArbitrumDeposit();
@@ -95,7 +96,7 @@ export const BridgeButton = () => {
   const hasInsufficientBalance = useHasInsufficientBalance();
   const hasInsufficientGas = (() => {
     // todo: apply this to all apps
-    if (isFlow && estimateData.data?.insufficientGas) {
+    if ((isFlow || isIost) && estimateData.data?.insufficientGas) {
       return true;
     }
 
