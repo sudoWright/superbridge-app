@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "codegen": "rm -r ./codegen && orval --config ./orval.config.js",
-    "test": "vitest"
+    "test": "vitest",
+    "postinstall": "node scripts/generate-sha.js"
   },
   "dependencies": {
     "@next/third-parties": "^14.2.24",

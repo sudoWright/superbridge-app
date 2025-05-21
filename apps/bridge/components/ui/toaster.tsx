@@ -1,5 +1,6 @@
 "use client"
 
+import { NeedsRefreshIndicator } from "../needs-refresh-indicator"
 import {
   Toast,
   ToastClose,
@@ -29,6 +30,7 @@ export function Toaster() {
           </Toast>
         )
       })}
+      <NeedsRefreshIndicator />
       <ToastViewport />
     </ToastProvider>
   )

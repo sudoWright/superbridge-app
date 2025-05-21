@@ -25,7 +25,7 @@
 
 # What is Superbridge?
 
-Superbridge is a general purpose and user friendly bridging frontend. Is is the main bridging interface for ecosystems like the Superchain, among hundreds of other chains and tokens. Superbridge is highly configurable, and can be plugged into any number of underlying bridge providers. Currently Superbridge can facilitate bridging for OP Stack rollups, Arbitrum Orbit rollups, LayerZero OFTs, Hyperlane warp routes, Across intents, Eco intents and CCTP powered USDC transfers.
+Superbridge is a general purpose and user friendly bridging frontend. It is the main bridging interface for ecosystems like the Superchain, among hundreds of other chains and tokens. Superbridge is highly configurable, and can be plugged into any number of underlying bridge providers. Currently Superbridge can facilitate bridging for OP Stack rollups, Arbitrum Orbit rollups, LayerZero OFTs, Hyperlane warp routes, Across intents, Eco intents and CCTP powered USDC transfers.
 
 For a quick links reference,
 
@@ -35,6 +35,7 @@ For a quick links reference,
 - Fast intent bridging via Across - [across.superbridge.app](https://across.superbridge.app)
 - Fast stablecoin bridging via Eco - [eco.superbridge.app](https://eco.superbridge.app)
 - Canonical USDC bridging via CCTP - [cctp.superbridge.app](https://cctp.superbridge.app)
+- Fast intent bridging via Relay - [relay.superbridge.app](https://relay.superbridge.app)
 
 If you're looking to get Superbridge for your chain, ecosystem or token, check out our [Get a Superbridge](https://superbridge.app/get) page.
 
