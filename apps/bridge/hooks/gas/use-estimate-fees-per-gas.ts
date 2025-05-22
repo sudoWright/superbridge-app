@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { worldchain } from "viem/chains";
 
 import { bridgeControllerGetGasPrice } from "@/codegen/index";
 import { ChainDto } from "@/codegen/model";
@@ -34,7 +35,8 @@ export const useEstimateFeesPerGas = (chain: ChainDto | null | undefined) => {
       if ("maxFeePerGas" in result.data.data) {
         return {
           // https://github.com/MetaMask/metamask-mobile/issues/15384
-          type: chain.id === 3409 ? "0x0" : undefined,
+          type:
+            chain.id === 3409 || chain.id === worldchain.id ? "0x0" : undefined,
           maxFeePerGas: BigInt(result.data.data.maxFeePerGas),
           maxPriorityFeePerGas: BigInt(result.data.data.maxPriorityFeePerGas),
         };
