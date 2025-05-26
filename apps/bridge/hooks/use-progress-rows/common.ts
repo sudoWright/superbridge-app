@@ -69,7 +69,8 @@ export const buildWaitStep = (
   start: Confirmation | undefined,
   end: ConfirmationDtoV2 | undefined,
   duration: number,
-  done?: boolean
+  done: boolean | undefined,
+  showActualDuration = true
 ): WaitStep => {
   if (
     start &&
@@ -77,9 +78,15 @@ export const buildWaitStep = (
     isConfirmedSuccessTx(start) &&
     isConfirmedSuccessTx(end)
   ) {
-    const actualDuration = end.timestamp - start.timestamp;
+    let actualDuration = end.timestamp - start.timestamp;
+    if (!showActualDuration) {
+      actualDuration = duration;
+    }
+    if (actualDuration < 0) {
+      actualDuration = duration;
+    }
     const a: WaitStepDone = {
-      duration: actualDuration < 0 ? duration : actualDuration,
+      duration: actualDuration,
       done: true,
       label,
     };

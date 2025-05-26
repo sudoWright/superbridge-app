@@ -105,7 +105,8 @@ export const useOptimismWithdrawalProgressRows = (
       withdrawal?.send,
       withdrawal?.prove,
       deployment.proveDuration,
-      readyToProve
+      readyToProve,
+      false
     ),
     proveStep,
     buildWaitStep(
@@ -113,7 +114,8 @@ export const useOptimismWithdrawalProgressRows = (
       withdrawal?.prove,
       withdrawal?.receive,
       deployment.finalizeDuration,
-      readyToFinalize
+      readyToFinalize,
+      false
     ),
     finaliseStep,
   ];

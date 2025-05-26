@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 
-import { useTxAmount } from "@/hooks/activity/use-tx-amount";
 import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
 import { Transaction } from "@/types/transaction";
 
@@ -42,7 +41,13 @@ export const useGeneralProgressRows = (
       confirmation: tx.send,
       chain: chains.from,
     },
-    buildWaitStep("wait", tx.send, tx.receive, duration || tx.duration),
+    buildWaitStep(
+      "wait",
+      tx.send,
+      tx.receive,
+      duration || tx.duration,
+      undefined
+    ),
     {
       label: t("confirmationModal.getAmountOn", {
         to: chains.to.name,

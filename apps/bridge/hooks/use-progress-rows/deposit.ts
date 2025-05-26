@@ -54,7 +54,8 @@ export const useOptimismDepositProgressRows = (
       "op-deposit-wait",
       tx.send,
       tx.receive,
-      deployment.depositDuration
+      deployment.depositDuration,
+      undefined
     ),
     {
       label: t("confirmationModal.getAmountOn", {

@@ -4,7 +4,6 @@ import { DeploymentDto } from "@/codegen/model";
 import { Button } from "@/components/ui/button";
 import { ArbitrumMessageStatus } from "@/constants/arbitrum-message-status";
 import { FINALIZE_GAS } from "@/constants/gas-limits";
-import { useTxAmount } from "@/hooks/activity/use-tx-amount";
 import { useTxMultichainToken } from "@/hooks/activity/use-tx-token";
 import { useChain } from "@/hooks/use-chain";
 import { useLocalTransactions } from "@/state/local-txs";
@@ -76,7 +75,8 @@ export const useArbitrumWithdrawalProgressRows = (
       w.send,
       w.receive,
       deployment.finalizeDuration,
-      readyToFinalize
+      readyToFinalize,
+      false
     ),
     receive,
   ];

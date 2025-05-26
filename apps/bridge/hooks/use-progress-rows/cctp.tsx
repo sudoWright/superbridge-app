@@ -97,7 +97,8 @@ export const useCctpProgressRows = (
       tx.send,
       tx.receive,
       domains.from.duration,
-      readyToMint
+      readyToMint,
+      false
     ),
     receive,
   ];

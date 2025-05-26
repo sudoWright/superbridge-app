@@ -90,7 +90,8 @@ export const useArbitrumDepositProgressRows = (
       "arb-deposit-wait",
       tx.send,
       tx.receive,
-      deployment.depositDuration
+      deployment.depositDuration,
+      undefined
     ),
     receive,
   ];
