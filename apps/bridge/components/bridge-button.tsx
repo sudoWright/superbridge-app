@@ -95,8 +95,7 @@ export const BridgeButton = () => {
 
   const hasInsufficientBalance = useHasInsufficientBalance();
   const hasInsufficientGas = (() => {
-    // todo: apply this to all apps
-    if ((isFlow || isIost) && estimateData.data?.insufficientGas) {
+    if (estimateData.data?.insufficientGas) {
       return true;
     }
 
