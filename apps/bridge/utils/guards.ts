@@ -121,7 +121,9 @@ export const isHyperlaneBridge = (
 export const isLzBridge = (
   tx: Pick<Transaction, "provider">
 ): tx is LzBridge => {
-  return RouteProvider.Lz === tx.provider;
+  return (
+    RouteProvider.Lz === tx.provider || RouteProvider.Stargate === tx.provider
+  );
 };
 
 export const isOpInteropBridge = (
