@@ -22,6 +22,7 @@ export const RouteProvider = {
   Across: 'Across',
   Hyperlane: 'Hyperlane',
   Lz: 'Lz',
+  Stargate: 'Stargate',
   Ccip: 'Ccip',
   Eco: 'Eco',
   Relay: 'Relay',

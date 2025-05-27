@@ -1,5 +1,4 @@
 import { BridgeableTokenDto, RouteProvider } from "@/codegen/model";
-import { isStargateToken } from "@/utils/tokens/is-stargate-token";
 
 export const providerNames = {
   [RouteProvider.Across]: "Across",
@@ -12,6 +11,7 @@ export const providerNames = {
   [RouteProvider.OptimismInterop]: "Native Bridge",
   [RouteProvider.Hyperlane]: "Hyperlane",
   [RouteProvider.Lz]: "LayerZero",
+  [RouteProvider.Stargate]: "Stargate",
   [RouteProvider.Ccip]: "CCIP",
   [RouteProvider.Eco]: "Eco",
   [RouteProvider.Relay]: "Relay",
@@ -24,10 +24,6 @@ export const useProviderName = (
   to: BridgeableTokenDto | null
 ) => {
   if (!provider) return "";
-
-  if (from && to && isStargateToken(from, to, provider)) {
-    return "Stargate";
-  }
 
   return providerNames[provider];
 };
