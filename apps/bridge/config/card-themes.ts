@@ -1258,7 +1258,7 @@ const cotiTheme = {
 const miracleTheme = {
   icon: "/img/miracle/icon.svg",
   card: {
-    className: "bg-gradient-to-b from-[#8E5FED] to-[#AC83FF]",
+    className: "bg-gradient-to-b from-[#243144] to-[#152031]",
     title: "text-white",
   },
 };
