@@ -27,7 +27,6 @@ import {
   isAcrossBridge,
   isConfirmedFailedTx,
   isConfirmedSuccessTx,
-  isConfirmedTx,
   isFailedCall,
   isNotSubmittedCall,
   isNotSubmittedSafeTx,
@@ -150,8 +149,8 @@ function TransactionLineItem({
 
             {/* View Txn */}
             {step.confirmation &&
-              isConfirmedTx(step.confirmation) &&
-              step.confirmation.transactionHash !== "0x" && (
+              (isConfirmedFailedTx(step.confirmation) ||
+                isConfirmedSuccessTx(step.confirmation)) && (
                 <a
                   href={transactionLink(
                     step.confirmation.transactionHash,
@@ -205,36 +204,43 @@ function TransactionLineItem({
               <motion.div key="expired-and-returned" {...commonAnimationProps}>
                 <IconReturnCircle className="fill-destructive w-6 h-6" />
               </motion.div>
-            ) : step.confirmation && isConfirmedSuccessTx(step.confirmation) ? (
-              <motion.div key="confirmed" {...commonAnimationProps}>
-                <IconCheckCircle className="w-6 h-6 fill-primary" />
-              </motion.div>
-            ) : step.confirmation &&
-              (isConfirmedFailedTx(step.confirmation) ||
-                isFailedCall(step.confirmation)) ? (
-              <motion.div key="failed" {...commonAnimationProps}>
-                <IconCloseCircle className="w-6 h-6 fill-destructive" />
-              </motion.div>
-            ) : step.confirmation &&
-              (isNotSubmittedCall(step.confirmation) ||
-                isNotSubmittedSafeTx(step.confirmation)) ? (
-              <motion.div key="spinner" {...commonAnimationProps}>
-                <IconSpinner className="h-6 w-6" />
-              </motion.div>
-            ) : step.confirmation &&
-              isSubmittedTx(step.confirmation) &&
-              step.confirmation.transactionHash !== "0x" ? (
-              <motion.div key="non-clickable-spinner" {...commonAnimationProps}>
-                <a
-                  href={transactionLink(
-                    step.confirmation.transactionHash,
-                    step.chain
-                  )}
-                  target="_blank"
-                >
-                  <IconSpinner className="h-6 w-6" />
-                </a>
-              </motion.div>
+            ) : step.confirmation ? (
+              <>
+                {isConfirmedSuccessTx(step.confirmation) ? (
+                  <motion.div key="confirmed" {...commonAnimationProps}>
+                    <IconCheckCircle className="w-6 h-6 fill-primary" />
+                  </motion.div>
+                ) : isConfirmedFailedTx(step.confirmation) ||
+                  isFailedCall(step.confirmation) ? (
+                  <motion.div key="failed" {...commonAnimationProps}>
+                    <IconCloseCircle className="w-6 h-6 fill-destructive" />
+                  </motion.div>
+                ) : isNotSubmittedCall(step.confirmation) ||
+                  isNotSubmittedSafeTx(step.confirmation) ? (
+                  <motion.div
+                    key="non-clickable-spinner"
+                    {...commonAnimationProps}
+                  >
+                    <IconSpinner className="h-6 w-6" />
+                  </motion.div>
+                ) : isSubmittedTx(step.confirmation) ? (
+                  <motion.div key="clickable-spinner" {...commonAnimationProps}>
+                    <a
+                      href={transactionLink(
+                        step.confirmation.transactionHash,
+                        step.chain
+                      )}
+                      target="_blank"
+                    >
+                      <IconSpinner className="h-6 w-6" />
+                    </a>
+                  </motion.div>
+                ) : (
+                  <motion.div key="confirmed" {...commonAnimationProps}>
+                    <IconCheckCircle className="w-6 h-6 fill-primary" />
+                  </motion.div>
+                )}
+              </>
             ) : step.ButtonComponent ? (
               <motion.div key="button" {...commonAnimationProps}>
                 <step.ButtonComponent />
