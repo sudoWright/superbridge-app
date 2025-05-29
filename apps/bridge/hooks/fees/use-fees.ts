@@ -9,7 +9,7 @@ import { isRouteQuote } from "@/utils/guards";
 import { isAddressEqual } from "@/utils/is-address-equal";
 
 import { useSelectedToken } from "../tokens/use-token";
-import { useFromChain } from "../use-chain";
+import { useFromChain, useToChain } from "../use-chain";
 import { useFormatFiat } from "../use-fiat-amount";
 
 export const useFees = () => {
@@ -160,28 +160,47 @@ export const useFeesForRoute = (route: {
 } => {
   const fromToken = useSelectedToken();
   const getTokenPrice = useGetTokenPrice();
-  const chain = useFromChain();
+  const from = useFromChain();
+  const to = useToChain();
   const formatFiat = useFormatFiat();
 
   const fees = isRouteQuote(route.data?.result)
     ? route.data.result.fees
         .map((x) => {
-          if (!chain) {
+          if (!from) {
             return null;
           }
+
           const feeToken = isAddressEqual(
-            chain,
+            from,
             x.tokenAddress as Address,
-            chain,
+            from,
             zeroAddress
           )
             ? {
-                ...chain.nativeCurrency,
+                ...from.nativeCurrency,
                 logoURI: "",
                 address: zeroAddress,
-                chainId: chain.id,
+                chainId: from.id,
               }
-            : fromToken;
+            : // @ts-expect-error
+              to?.nativeCurrency.address &&
+                isAddressEqual(
+                  from,
+                  x.tokenAddress as Address,
+                  from,
+                  // @ts-expect-error
+                  to?.nativeCurrency.address
+                )
+              ? {
+                  ...to.nativeCurrency,
+                  // @ts-expect-error
+                  address: to.nativeCurrency.address,
+                  // @ts-expect-error
+                  logoURI: to.iconUrl ?? "",
+                  chainId: from.id,
+                }
+              : fromToken;
           if (!feeToken) {
             return null;
           }
