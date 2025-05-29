@@ -816,6 +816,18 @@ const ozeanTheme = {
   },
 };
 
+const ozeanPoseidonTheme = {
+  icon: "/img/ozean-poseidon/icon.svg",
+  card: {
+    className: "bg-[#0040FF]",
+    title: "text-white",
+    overlay: {
+      className:
+        "bg-[url('/img/ozean-poseidon/bg-card.svg')] bg-repeat opacity-50",
+    },
+  },
+};
+
 const deriveTheme = {
   icon: "/img/derive/icon.svg",
   card: {
@@ -1263,6 +1275,14 @@ const miracleTheme = {
   },
 };
 
+const subtensorTheme = {
+  icon: "/img/subtensor/icon.svg",
+  card: {
+    className: "bg-white",
+    title: "text-black",
+  },
+};
+
 export const cardThemes: {
   [chainId: string]: { card: CardTheme; icon: string } | undefined;
 } = {
@@ -1458,4 +1478,6 @@ export const cardThemes: {
   [2632500]: cotiTheme,
   [92278]: miracleTheme,
   [80888]: onyxTheme,
+  [964]: subtensorTheme,
+  [31911]: ozeanPoseidonTheme,
 };

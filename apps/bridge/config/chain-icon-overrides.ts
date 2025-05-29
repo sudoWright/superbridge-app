@@ -268,4 +268,6 @@ export const chainIcons: { [chainId: number]: string | undefined } = {
   // [derive.id]: "/img/networks/xxx.svg",
   // [polynominal.id]: "/img/networks/xxx.svg",
   // [ozean.id]: "/img/networks/xxx.svg",
+  [964]: "/img/networks/964.svg",
+  [31911]: "/img/networks/31911.svg",
 };
