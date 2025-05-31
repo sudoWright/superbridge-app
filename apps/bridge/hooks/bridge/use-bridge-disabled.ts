@@ -1,5 +1,7 @@
 import { useRouter } from "next/router";
 
+import { useIsUsdcBeingUpgraded } from "@/components/banners/worldchain-usdc";
+
 import { useIsPepe } from "../apps/use-is-pepe";
 import { useIsPowerloomV1 } from "../apps/use-is-powerloom";
 import { useIsSoonchain } from "../apps/use-is-soonchain";
@@ -14,6 +16,7 @@ export const useBridgeDisabled = () => {
   const from = useFromChain();
   const isPepe = useIsPepe();
   const depositing = useIsOptimismDeposit();
+  const isUsdcBeingUpgraded = useIsUsdcBeingUpgraded();
 
   if (isPowerloomV1) {
     if (router.query.enableBridging) return false;
@@ -25,6 +28,8 @@ export const useBridgeDisabled = () => {
   if (to?.id === 2702128 || from?.id === 2702128) return true;
 
   if (isPepe) return depositing;
+
+  if (isUsdcBeingUpgraded) return true;
 
   return isSoonchain;
 };

@@ -12,6 +12,7 @@ import { ScheduledDeletion } from "./scheduled-deletion";
 import { SuperstacksBanner } from "./superstacks-banner";
 import { TelosBanner } from "./telos-banner";
 import { UsdtApprovalBanner } from "./usdt-approval-banner";
+import { WorldchainUsdcBanner } from "./worldchain-usdc";
 import { XterioBanner } from "./xterio-banner";
 
 export const Banners = () => {
@@ -32,6 +33,7 @@ export const Banners = () => {
       <PowerloomBanner />
       <CeloBanner />
       <XterioBanner />
+      <WorldchainUsdcBanner />
     </>
   );
 };
