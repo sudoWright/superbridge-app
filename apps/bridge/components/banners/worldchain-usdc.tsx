@@ -4,6 +4,7 @@ import { useMultichainToken } from "@/hooks/tokens";
 import { useFromChain, useToChain } from "@/hooks/use-chain";
 
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
+import { Button } from "../ui/button";
 
 export const useIsUsdcBeingUpgraded = () => {
   const from = useFromChain();
@@ -31,14 +32,25 @@ export const WorldchainUsdcBanner = () => {
   if (isUsdcBeingUpgraded) {
     return (
       <Alert>
-        <AlertTitle>USDC bridging for World Chain is disabled</AlertTitle>
+        <AlertTitle>
+          USDC bridging for World Chain temporarily disabled
+        </AlertTitle>
         <AlertDescription>
           <p>
             Circle has recently taken over control of USDC on World Chain and
-            will be enabling it for multichain bridging via CCTP.
+            will be enabling it for multichain bridging via CCTP. Please check
+            back soon.
           </p>
-
-          <p>Please check back after June 11th.</p>
+          <div className="mt-2 flex justify-end">
+            <Button asChild size={"xs"}>
+              <a
+                href="https://www.circle.com/blog/native-usdc-and-cctp-v2-are-coming-soon-to-world-chain"
+                target="_blank"
+              >
+                Learn more
+              </a>
+            </Button>
+          </div>
         </AlertDescription>
       </Alert>
     );
