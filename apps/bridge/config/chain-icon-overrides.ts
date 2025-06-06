@@ -271,4 +271,5 @@ export const chainIcons: { [chainId: number]: string | undefined } = {
   // [ozean.id]: "/img/networks/xxx.svg",
   [964]: "/img/networks/964.svg",
   [31911]: "/img/networks/31911.svg",
+  [98866]: "/img/networks/98866.svg",
 };
