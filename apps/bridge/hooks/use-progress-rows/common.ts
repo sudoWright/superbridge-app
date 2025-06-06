@@ -22,15 +22,18 @@ export type WaitStepInProgress = {
   startedAt: number;
   duration: number;
   label: string;
+  checkingLabel: string | undefined;
 };
 export type WaitStepDone = {
   duration: number;
   done: true;
   label: string;
+  checkingLabel: string | undefined;
 };
 export type WaitStepNotStarted = {
   duration: number;
   label: string;
+  checkingLabel: string | undefined;
 };
 
 export type WaitStep = WaitStepInProgress | WaitStepNotStarted | WaitStepDone;
@@ -70,7 +73,8 @@ export const buildWaitStep = (
   end: ConfirmationDtoV2 | undefined,
   duration: number,
   done: boolean | undefined,
-  showActualDuration = true
+  showActualDuration = true,
+  checkingLabel?: string
 ): WaitStep => {
   if (
     start &&
@@ -89,20 +93,26 @@ export const buildWaitStep = (
       duration: actualDuration,
       done: true,
       label,
+      checkingLabel,
     };
     return a;
   }
 
   if (done) {
-    const a: WaitStepDone = { duration, done: true, label };
+    const a: WaitStepDone = { duration, done: true, label, checkingLabel };
     return a;
   }
 
   if (!start || !isConfirmedSuccessTx(start)) {
-    const a: WaitStepNotStarted = { duration, label };
+    const a: WaitStepNotStarted = { duration, label, checkingLabel };
     return a;
   }
 
-  const a: WaitStepInProgress = { duration, startedAt: start.timestamp, label };
+  const a: WaitStepInProgress = {
+    duration,
+    startedAt: start.timestamp,
+    label,
+    checkingLabel,
+  };
   return a;
 };

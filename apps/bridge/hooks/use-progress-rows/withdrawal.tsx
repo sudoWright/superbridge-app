@@ -106,7 +106,10 @@ export const useOptimismWithdrawalProgressRows = (
       withdrawal?.prove,
       deployment.proveDuration,
       readyToProve,
-      false
+      false,
+      deployment?.contractAddresses.disputeGameFactory
+        ? "Waiting for dispute game..."
+        : "Waiting for state root..."
     ),
     proveStep,
     buildWaitStep(
