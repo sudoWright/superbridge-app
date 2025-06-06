@@ -1015,8 +1015,8 @@ const moonriverTheme = {
 const plumeTheme = {
   icon: "/img/plume/icon.svg",
   card: {
-    className: "bg-[url('/img/plume/bg-card.jpg')] bg-cover",
-    title: "text-black",
+    className: "bg-[#FF3D00]",
+    title: "text-white",
   },
 };
 
@@ -1433,6 +1433,7 @@ export const cardThemes: {
   [1285]: moonriverTheme,
   [66665]: creatorTheme,
   [98865]: plumeTheme,
+  [98866]: plumeTheme,
   [1923]: swellTheme,
   [1924]: swellTheme,
   [42793]: EtherlinkTheme,
