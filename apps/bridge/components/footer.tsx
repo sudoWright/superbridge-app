@@ -27,7 +27,7 @@ export function Footer() {
     chain = chains.find((c) => c.id === 747);
   }
   if (isPepe) {
-    chain = chains.find((c) => c.id === 3409);
+    chain = chains.find((c) => c.id === 3409 || c.id === 97741);
   }
 
   if (!chain) {
