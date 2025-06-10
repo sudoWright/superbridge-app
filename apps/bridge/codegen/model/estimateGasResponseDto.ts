@@ -5,11 +5,8 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
-import type { EstimateDto } from './estimateDto';
+import type { EstimateGasResult } from './estimateGasResult';
 
 export interface EstimateGasResponseDto {
-  estimates: EstimateDto[];
-  insufficientGas?: boolean;
-  needsRefreshAfterApprove: boolean;
-  success: boolean;
+  results: EstimateGasResult[];
 }

@@ -8,4 +8,4 @@
 import type { OptimismConfigDto } from './optimismConfigDto';
 import type { ArbitrumConfigDto } from './arbitrumConfigDto';
 
-export type DeploymentDtoConfig = OptimismConfigDto | ArbitrumConfigDto;
+export type DeploymentDtoConfig = OptimismConfigDto | ArbitrumConfigDto

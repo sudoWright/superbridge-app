@@ -19,6 +19,8 @@ export const RouteProvider = {
   ArbitrumWithdrawal: 'ArbitrumWithdrawal',
   Signet: 'Signet',
   Cctp: 'Cctp',
+  CctpV2Fast: 'CctpV2Fast',
+  CctpV2Standard: 'CctpV2Standard',
   Across: 'Across',
   Hyperlane: 'Hyperlane',
   Lz: 'Lz',

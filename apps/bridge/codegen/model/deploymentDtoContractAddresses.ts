@@ -5,7 +5,7 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
-import type { OptimismContractAddressesDto } from './optimismContractAddressesDto';
 import type { ArbitrumContractAddressesDto } from './arbitrumContractAddressesDto';
+import type { OptimismContractAddressesDto } from './optimismContractAddressesDto';
 
-export type DeploymentDtoContractAddresses = OptimismContractAddressesDto | ArbitrumContractAddressesDto;
+export type DeploymentDtoContractAddresses = OptimismContractAddressesDto | ArbitrumContractAddressesDto

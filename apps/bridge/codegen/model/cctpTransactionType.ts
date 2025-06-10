@@ -12,4 +12,6 @@ export type CctpTransactionType = typeof CctpTransactionType[keyof typeof CctpTr
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const CctpTransactionType = {
   'cctp-bridge': 'cctp-bridge',
+  'cctp-bridge-v2-fast': 'cctp-bridge-v2-fast',
+  'cctp-bridge-v2-standard': 'cctp-bridge-v2-standard',
 } as const;

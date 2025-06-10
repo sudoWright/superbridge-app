@@ -8,6 +8,6 @@
 import type { RouteErrorType } from './routeErrorType';
 
 export interface AmountTooSmallRouteErrorDto {
-  minimum: string;
+  minimum?: string;
   type: RouteErrorType;
 }

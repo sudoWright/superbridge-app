@@ -3,6 +3,8 @@ import { BridgeableTokenDto, RouteProvider } from "@/codegen/model";
 export const providerNames = {
   [RouteProvider.Across]: "Across",
   [RouteProvider.Cctp]: "CCTP",
+  [RouteProvider.CctpV2Fast]: `CCTP (Fast)`,
+  [RouteProvider.CctpV2Standard]: "CCTP",
   [RouteProvider.ArbitrumDeposit]: "Native Bridge",
   [RouteProvider.ArbitrumWithdrawal]: "Native Bridge",
   [RouteProvider.OptimismDeposit]: "Native Bridge",

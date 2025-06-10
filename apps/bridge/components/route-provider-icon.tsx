@@ -22,6 +22,8 @@ import { isStargateToken } from "@/utils/tokens/is-stargate-token";
 const icons = {
   [RouteProvider.Across]: "/img/networks/across.svg",
   [RouteProvider.Cctp]: "/img/networks/cctp.svg",
+  [RouteProvider.CctpV2Fast]: "/img/networks/cctp.svg",
+  [RouteProvider.CctpV2Standard]: "/img/networks/cctp.svg",
   [RouteProvider.ArbitrumDeposit]: "/img/networks/arbitrum-one.svg",
   [RouteProvider.ArbitrumWithdrawal]: "/img/networks/arbitrum-one.svg",
   [RouteProvider.OptimismDeposit]: "/img/networks/optimism.svg",
@@ -40,6 +42,9 @@ const icons = {
 export const routeProviderToTransactionType = {
   [RouteProvider.Across]: AcrossTransactionType["across-bridge"],
   [RouteProvider.Cctp]: CctpTransactionType["cctp-bridge"],
+  [RouteProvider.CctpV2Fast]: CctpTransactionType["cctp-bridge-v2-fast"],
+  [RouteProvider.CctpV2Standard]:
+    CctpTransactionType["cctp-bridge-v2-standard"],
   [RouteProvider.ArbitrumDeposit]:
     ArbitrumTransactionType["arbitrum-deposit-eth"],
   [RouteProvider.ArbitrumWithdrawal]:

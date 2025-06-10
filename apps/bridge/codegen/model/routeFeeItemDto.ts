@@ -5,9 +5,13 @@
  * API docs
  * OpenAPI spec version: 1.0
  */
+import type { RouteFeeItemDtoGroup } from './routeFeeItemDtoGroup';
 
 export interface RouteFeeItemDto {
-  amount: number;
+  amount: string;
+  bps?: number;
+  exclusive: boolean;
+  group: RouteFeeItemDtoGroup;
   name: string;
   tokenAddress: string;
 }

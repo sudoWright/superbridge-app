@@ -3,6 +3,8 @@ import {
   AmountTooLargeRouteErrorDto,
   AmountTooSmallRouteErrorDto,
   BridgeConfigDto,
+  CctpBridgeV2FastDto,
+  CctpBridgeV2StandardDto,
   DeploymentStatus,
   DisabledRouteErrorDto,
   GenericRouteErrorDto,
@@ -104,6 +106,15 @@ export const isCctpBridge = (
   tx: Pick<Transaction, "provider">
 ): tx is CctpBridge => {
   return RouteProvider.Cctp === tx.provider;
+};
+
+export const isCctpV2Bridge = (
+  tx: Pick<Transaction, "provider">
+): tx is CctpBridgeV2FastDto | CctpBridgeV2StandardDto => {
+  return (
+    tx.provider === RouteProvider.CctpV2Fast ||
+    tx.provider === RouteProvider.CctpV2Standard
+  );
 };
 
 export const isAcrossBridge = (

@@ -45,7 +45,7 @@ import type {
   CreateConduitDeploymentDto,
   DeploymentDto,
   DeploymentsQueryDto,
-  EstimateGasDto,
+  EstimateGasRequestDto,
   EstimateGasResponseDto,
   FiatPricesDto,
   GasPriceDto,
@@ -56,8 +56,11 @@ import type {
   HyperlaneCustomWarpRouteFileResponseDto,
   HyperlaneMailboxDto,
   IdDto,
+  IdWithSubmitterDto,
   LzDomainDto,
   NumberDto,
+  OldEstimateGasRequestDto,
+  OldEstimateGasResponseDto,
   OnrampAssetsResponse,
   OnrampControllerGetQuotesParams,
   OnrampQuotesResponseDto,
@@ -372,6 +375,55 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
       > => {
 
       const mutationOptions = getBridgeControllerGetCctpMintTransactionV2MutationOptions(options);
+
+      return useMutation(mutationOptions);
+    }
+    
+export const bridgeControllerGetCctpV2MintTransaction = (
+    idDto: IdDto, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TransactionDto>> => {
+    
+    return axios.post(
+      `/api/v1/bridge/cctp_mint_v2`,
+      idDto,options
+    );
+  }
+
+
+
+export const getBridgeControllerGetCctpV2MintTransactionMutationOptions = <TError = AxiosError<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetCctpV2MintTransaction>>, TError,{data: IdDto}, TContext>, axios?: AxiosRequestConfig}
+): UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetCctpV2MintTransaction>>, TError,{data: IdDto}, TContext> => {
+const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bridgeControllerGetCctpV2MintTransaction>>, {data: IdDto}> = (props) => {
+          const {data} = props ?? {};
+
+          return  bridgeControllerGetCctpV2MintTransaction(data,axiosOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type BridgeControllerGetCctpV2MintTransactionMutationResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetCctpV2MintTransaction>>>
+    export type BridgeControllerGetCctpV2MintTransactionMutationBody = IdDto
+    export type BridgeControllerGetCctpV2MintTransactionMutationError = AxiosError<unknown>
+
+    export const useBridgeControllerGetCctpV2MintTransaction = <TError = AxiosError<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetCctpV2MintTransaction>>, TError,{data: IdDto}, TContext>, axios?: AxiosRequestConfig}
+): UseMutationResult<
+        Awaited<ReturnType<typeof bridgeControllerGetCctpV2MintTransaction>>,
+        TError,
+        {data: IdDto},
+        TContext
+      > => {
+
+      const mutationOptions = getBridgeControllerGetCctpV2MintTransactionMutationOptions(options);
 
       return useMutation(mutationOptions);
     }
@@ -1641,26 +1693,26 @@ export const useBridgeControllerGetDeploymentSyncStatus = <TData = Awaited<Retur
 
 
 export const bridgeControllerGetGasEstimate = (
-    estimateGasDto: EstimateGasDto, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<EstimateGasResponseDto>> => {
+    oldEstimateGasRequestDto: OldEstimateGasRequestDto, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<OldEstimateGasResponseDto>> => {
     
     return axios.post(
       `/api/v1/bridge/estimate_gas`,
-      estimateGasDto,options
+      oldEstimateGasRequestDto,options
     );
   }
 
 
 
 export const getBridgeControllerGetGasEstimateMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetGasEstimate>>, TError,{data: EstimateGasDto}, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetGasEstimate>>, TError,{data: EstimateGasDto}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetGasEstimate>>, TError,{data: OldEstimateGasRequestDto}, TContext>, axios?: AxiosRequestConfig}
+): UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetGasEstimate>>, TError,{data: OldEstimateGasRequestDto}, TContext> => {
 const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
 
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bridgeControllerGetGasEstimate>>, {data: EstimateGasDto}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bridgeControllerGetGasEstimate>>, {data: OldEstimateGasRequestDto}> = (props) => {
           const {data} = props ?? {};
 
           return  bridgeControllerGetGasEstimate(data,axiosOptions)
@@ -1672,19 +1724,68 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
   return  { mutationFn, ...mutationOptions }}
 
     export type BridgeControllerGetGasEstimateMutationResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetGasEstimate>>>
-    export type BridgeControllerGetGasEstimateMutationBody = EstimateGasDto
+    export type BridgeControllerGetGasEstimateMutationBody = OldEstimateGasRequestDto
     export type BridgeControllerGetGasEstimateMutationError = AxiosError<unknown>
 
     export const useBridgeControllerGetGasEstimate = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetGasEstimate>>, TError,{data: EstimateGasDto}, TContext>, axios?: AxiosRequestConfig}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetGasEstimate>>, TError,{data: OldEstimateGasRequestDto}, TContext>, axios?: AxiosRequestConfig}
 ): UseMutationResult<
         Awaited<ReturnType<typeof bridgeControllerGetGasEstimate>>,
         TError,
-        {data: EstimateGasDto},
+        {data: OldEstimateGasRequestDto},
         TContext
       > => {
 
       const mutationOptions = getBridgeControllerGetGasEstimateMutationOptions(options);
+
+      return useMutation(mutationOptions);
+    }
+    
+export const bridgeControllerGetGasEstimateV2 = (
+    estimateGasRequestDto: EstimateGasRequestDto, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EstimateGasResponseDto>> => {
+    
+    return axios.post(
+      `/api/v2/bridge/estimate_gas`,
+      estimateGasRequestDto,options
+    );
+  }
+
+
+
+export const getBridgeControllerGetGasEstimateV2MutationOptions = <TError = AxiosError<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetGasEstimateV2>>, TError,{data: EstimateGasRequestDto}, TContext>, axios?: AxiosRequestConfig}
+): UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetGasEstimateV2>>, TError,{data: EstimateGasRequestDto}, TContext> => {
+const {mutation: mutationOptions, axios: axiosOptions} = options ?? {};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof bridgeControllerGetGasEstimateV2>>, {data: EstimateGasRequestDto}> = (props) => {
+          const {data} = props ?? {};
+
+          return  bridgeControllerGetGasEstimateV2(data,axiosOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type BridgeControllerGetGasEstimateV2MutationResult = NonNullable<Awaited<ReturnType<typeof bridgeControllerGetGasEstimateV2>>>
+    export type BridgeControllerGetGasEstimateV2MutationBody = EstimateGasRequestDto
+    export type BridgeControllerGetGasEstimateV2MutationError = AxiosError<unknown>
+
+    export const useBridgeControllerGetGasEstimateV2 = <TError = AxiosError<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof bridgeControllerGetGasEstimateV2>>, TError,{data: EstimateGasRequestDto}, TContext>, axios?: AxiosRequestConfig}
+): UseMutationResult<
+        Awaited<ReturnType<typeof bridgeControllerGetGasEstimateV2>>,
+        TError,
+        {data: EstimateGasRequestDto},
+        TContext
+      > => {
+
+      const mutationOptions = getBridgeControllerGetGasEstimateV2MutationOptions(options);
 
       return useMutation(mutationOptions);
     }

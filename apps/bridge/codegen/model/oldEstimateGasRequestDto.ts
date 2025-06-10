@@ -7,7 +7,7 @@
  */
 import type { TransactionDto } from './transactionDto';
 
-export interface EstimateGasDto {
+export interface OldEstimateGasRequestDto {
   domain: string;
   from: string;
   transactions: TransactionDto[];

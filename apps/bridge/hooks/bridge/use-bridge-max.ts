@@ -6,7 +6,7 @@ export const useBridgeMax = () => {
   const route = useSelectedBridgeRoute();
 
   if (!!route.data?.result && isAmountTooLargeRouteError(route.data.result)) {
-    return BigInt(route.data.result.maximum);
+    return BigInt(route.data.result.maximum ?? "0");
   }
 
   return null;

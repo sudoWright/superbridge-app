@@ -6,6 +6,7 @@ import {
   isArbitrumWithdrawal,
   isCcipBridge,
   isCctpBridge,
+  isCctpV2Bridge,
   isEcoBridge,
   isLzBridge,
   isOpInteropBridge,
@@ -27,6 +28,7 @@ export const useTxProvider = (tx: Transaction | undefined | null) => {
   if (isOpInteropBridge(tx)) return RouteProvider.OptimismInterop;
   if (isAcrossBridge(tx)) return RouteProvider.Across;
   if (isCctpBridge(tx)) return RouteProvider.Cctp;
+  if (isCctpV2Bridge(tx)) return RouteProvider.Cctp;
   if (isLzBridge(tx)) return RouteProvider.Lz;
   if (isCcipBridge(tx)) return RouteProvider.Ccip;
   if (isEcoBridge(tx)) return RouteProvider.Eco;

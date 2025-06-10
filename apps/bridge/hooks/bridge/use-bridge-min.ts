@@ -6,7 +6,7 @@ export const useBridgeMin = () => {
   const route = useSelectedBridgeRoute();
 
   if (!!route.data?.result && isAmountTooSmallRouteError(route.data.result)) {
-    return BigInt(route.data.result.minimum);
+    return BigInt(route.data.result.minimum ?? "0");
   }
 
   return null;

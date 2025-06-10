@@ -6,15 +6,19 @@
  * OpenAPI spec version: 1.0
  */
 import type { RouteFeeItemDto } from './routeFeeItemDto';
+import type { TokenApprovalParams } from './tokenApprovalParams';
 import type { InitiatingTransactionDto } from './initiatingTransactionDto';
 import type { RouteQuoteDtoStepsItem } from './routeQuoteDtoStepsItem';
 
 export interface RouteQuoteDto {
   fees: RouteFeeItemDto[];
+  gasTokenApproval?: TokenApprovalParams;
   gasTokenApprovalAddress?: string;
+  gasTokenApprovalAmount?: string;
   initiatingTransaction: InitiatingTransactionDto;
   receive: string;
   steps: RouteQuoteDtoStepsItem[];
+  tokenApproval?: TokenApprovalParams;
   tokenApprovalAddress?: string;
   tokenApprovalTransaction?: InitiatingTransactionDto;
 }

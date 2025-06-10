@@ -4,6 +4,8 @@ import {
   BridgeWithdrawalDto,
   CcipBridgeDto,
   CctpBridgeDto,
+  CctpBridgeV2FastDto,
+  CctpBridgeV2StandardDto,
   ConfirmationDtoV2,
   EcoBridgeDto,
   ForcedWithdrawalDto,
@@ -124,6 +126,8 @@ export type OptimismForcedWithdrawalBridge = Omit<
 };
 export type OptimismInteropBridge = WithOverriddenSend<OpInteropBridgeDto>;
 export type CctpBridge = WithOverriddenSend<CctpBridgeDto>;
+export type CctpV2FastBridge = WithOverriddenSend<CctpBridgeV2FastDto>;
+export type CctpV2StandardBridge = WithOverriddenSend<CctpBridgeV2StandardDto>;
 export type AcrossBridge = WithOverriddenSend<AcrossBridgeDto>;
 export type HyperlaneBridge = WithOverriddenSend<HyperlaneBridgeDto>;
 export type LzBridge = WithOverriddenSend<LzBridgeV2Dto>;
@@ -140,6 +144,8 @@ export type Transaction =
   | OptimismWithdrawalBridge
   | OptimismInteropBridge
   | CctpBridge
+  | CctpV2FastBridge
+  | CctpV2StandardBridge
   | AcrossBridge
   | HyperlaneBridge
   | LzBridge

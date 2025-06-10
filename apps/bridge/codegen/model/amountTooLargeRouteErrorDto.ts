@@ -8,6 +8,6 @@
 import type { RouteErrorType } from './routeErrorType';
 
 export interface AmountTooLargeRouteErrorDto {
-  maximum: string;
+  maximum?: string;
   type: RouteErrorType;
 }
