@@ -25,6 +25,7 @@ import { formatDurationToNow } from "@/utils/get-period";
 import {
   isArbitrumWithdrawal,
   isCctpBridge,
+  isCctpV2Bridge,
   isConfirmedFailedTx,
   isConfirmedSuccessTx,
   isConfirmedTx,
@@ -266,7 +267,10 @@ const useAction = (tx: Transaction) => {
     return tx.status === ArbitrumMessageStatus.CONFIRMED ? "finalize" : null;
   }
 
-  if (isCctpBridge(tx) && isConfirmedSuccessTx(tx.send)) {
+  if (
+    (isCctpBridge(tx) || isCctpV2Bridge(tx)) &&
+    isConfirmedSuccessTx(tx.send)
+  ) {
     return tx.send.timestamp + tx.duration < Date.now() ? "mint" : null;
   }
 
