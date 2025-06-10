@@ -1,5 +1,3 @@
-import { worldchain } from "viem/chains";
-
 import { useMultichainToken } from "@/hooks/tokens";
 import { useFromChain, useToChain } from "@/hooks/use-chain";
 
@@ -10,18 +8,6 @@ export const useIsUsdcBeingUpgraded = () => {
   const from = useFromChain();
   const to = useToChain();
   const multichainToken = useMultichainToken();
-
-  // bridged usdc upgrade
-  if (from?.id === worldchain.id || to?.id === worldchain.id) {
-    if (
-      multichainToken?.[from?.id ?? 0]?.address.toLowerCase() ===
-        "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48".toLowerCase() ||
-      multichainToken?.[to?.id ?? 0]?.address.toLowerCase() ===
-        "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48".toLowerCase()
-    ) {
-      return true;
-    }
-  }
 
   return false;
 };
