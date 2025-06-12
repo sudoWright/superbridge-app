@@ -10,6 +10,7 @@ const upgradeTimes: { [name: string]: Date | undefined } = {
   "shape-testnet": new Date("2025/02/03"),
   "zora-sepolia": new Date("2025/02/27"),
   zora: new Date("2025/04/24"),
+  "metal-mainnet": new Date("2025/06/13"),
 };
 
 const ONE_DAY = 1000 * 60 * 60 * 24;
