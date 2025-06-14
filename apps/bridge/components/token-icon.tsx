@@ -53,6 +53,7 @@ const nativeTokenIconMap: { [symbol: string]: string | undefined } = {
   SOL: "/img/networks/solana.png",
   USDe: "/img/gas-tokens/usde.png",
   TAO: "/img/gas-tokens/tao.png",
+  BNB: "/img/gas-tokens/bnb.png",
 };
 
 export const NativeTokenIcon = ({
