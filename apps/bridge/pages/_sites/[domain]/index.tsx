@@ -39,7 +39,6 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
           host: domain,
           url: "url.href",
         }),
-    revalidate: 60 * 60 * 2, // two hours in seconds
   };
 };
 
