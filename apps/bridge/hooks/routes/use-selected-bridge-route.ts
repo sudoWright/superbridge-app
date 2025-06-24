@@ -26,18 +26,6 @@ const useValidRouteIds = (
     ];
   }
 
-  if (
-    selectedRouteId === RouteProvider.Cctp ||
-    selectedRouteId === RouteProvider.CctpV2Fast ||
-    selectedRouteId === RouteProvider.CctpV2Standard
-  ) {
-    return [
-      RouteProvider.Cctp,
-      RouteProvider.CctpV2Fast,
-      RouteProvider.CctpV2Standard,
-    ];
-  }
-
   return [selectedRouteId];
 };
 
