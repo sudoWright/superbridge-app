@@ -14,6 +14,7 @@ import { Chain, mainnet } from "wagmi/chains";
 import { chainIcons } from "@/config/chain-icon-overrides";
 import { useMetadata } from "@/hooks/use-metadata";
 
+import { useIsDoma } from "../apps/use-is-doma";
 import { useIsEchos } from "../apps/use-is-echos";
 import { useIsMyShell } from "../apps/use-is-myshell";
 import { useIsSuperbridge } from "../apps/use-is-superbridge";
@@ -29,6 +30,7 @@ export function useWagmiConfig() {
   const isEchos = useIsEchos();
   const isMyShell = useIsMyShell();
   const isTester = useIsTester();
+  const isDoma = useIsDoma();
 
   return useMemo(() => {
     const chainsWithIcons: Chain[] = chains
@@ -106,6 +108,16 @@ export function useWagmiConfig() {
       wallets[0].wallets.push(
         toPrivyWallet({
           id: "cluxd1rru00ahiqumotcqpmpp",
+          name: "Privy wallet",
+          iconUrl: metadata.head.favicon,
+        })
+      );
+    }
+
+    if (isDoma) {
+      wallets[0].wallets.push(
+        toPrivyWallet({
+          id: "cm9jd3vun03ptju0knmkls1zp",
           name: "Privy wallet",
           iconUrl: metadata.head.favicon,
         })
