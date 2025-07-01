@@ -115,7 +115,7 @@ export function useWagmiConfig() {
     }
 
     if (isDoma) {
-      wallets[0].wallets.push(
+      wallets[0].wallets.unshift(
         toPrivyWallet({
           id: "cm9jd3vun03ptju0knmkls1zp",
           name: "Privy wallet",
