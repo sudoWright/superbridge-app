@@ -9,7 +9,6 @@ import { GravityBanner } from "./gravity-banner";
 import { PepuBanner } from "./pepu-banner";
 import { PowerloomBanner } from "./powerloom-banner";
 import { ScheduledDeletion } from "./scheduled-deletion";
-import { SuperstacksBanner } from "./superstacks-banner";
 import { TelosBanner } from "./telos-banner";
 import { UsdtApprovalBanner } from "./usdt-approval-banner";
 import { WorldchainUsdcBanner } from "./worldchain-usdc";
@@ -21,7 +20,6 @@ export const Banners = () => {
   return (
     <>
       {deletedAt && deletedAt > Date.now() && <ScheduledDeletion />}
-      <SuperstacksBanner />
       <FaultProofsBanner />
       <FaultProofsBanner2 />
       <GravityBanner />
