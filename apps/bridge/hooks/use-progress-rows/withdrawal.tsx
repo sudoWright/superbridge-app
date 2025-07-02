@@ -13,7 +13,12 @@ import { isOptimism } from "@/utils/deployments/is-mainnet";
 import { useTxAmountOutput } from "../activity/use-tx-amount-output";
 import { useFinaliseOptimism } from "../optimism/use-optimism-finalise";
 import { useProveOptimism } from "../optimism/use-optimism-prove";
-import { ActivityStep, TransactionStep, buildWaitStep } from "./common";
+import {
+  ActivityStep,
+  TransactionStep,
+  WaitStep,
+  buildWaitStep,
+} from "./common";
 
 const ProveButton =
   (withdrawal: OptimismWithdrawalBridge | null, ready: boolean) => () => {
@@ -98,6 +103,27 @@ export const useOptimismWithdrawalProgressRows = (
     gasLimit: withdrawal?.receive ? undefined : FINALIZE_GAS,
   };
 
+  let finaliseWaitStep: WaitStep = buildWaitStep(
+    "op-finalise-wait",
+    withdrawal?.prove,
+    withdrawal?.receive,
+    deployment.finalizeDuration,
+    readyToFinalize,
+    false
+  );
+
+  let expectedReadyToFinalizeTimestamp =
+    // @ts-expect-error
+    withdrawal?.expectedReadyToFinalizeTimestamp;
+  if (typeof expectedReadyToFinalizeTimestamp === "number") {
+    finaliseWaitStep = {
+      startedAt: Date.now(),
+      duration: expectedReadyToFinalizeTimestamp - Date.now(),
+      label: "op-finalise-wait",
+      checkingLabel: undefined,
+    };
+  }
+
   return [
     withdrawStep,
     buildWaitStep(
@@ -112,14 +138,7 @@ export const useOptimismWithdrawalProgressRows = (
         : "Waiting for state root..."
     ),
     proveStep,
-    buildWaitStep(
-      "op-finalise-wait",
-      withdrawal?.prove,
-      withdrawal?.receive,
-      deployment.finalizeDuration,
-      readyToFinalize,
-      false
-    ),
+    finaliseWaitStep,
     finaliseStep,
   ];
 };
