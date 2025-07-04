@@ -118,7 +118,7 @@ export function useWagmiConfig() {
       wallets[0].wallets.unshift(
         toPrivyWallet({
           id: "cm9jd3vun03ptju0knmkls1zp",
-          name: "Privy wallet",
+          name: "Doma Wallet",
           iconUrl: metadata.head.favicon,
         })
       );
