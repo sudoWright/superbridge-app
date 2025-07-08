@@ -112,6 +112,16 @@ const upgradeTimes: { [name: string]: Date | undefined } = {
   "wasin-chain-13shhfufhj-079023f9a7369b05": new Date("2025/07/10"),
   "sj-test-op-eth-celestia-fma7v7tjqv-551327ab9f8e60d5": new Date("2025/07/10"),
   "app-test-2-unbyopvsns-fc219ef60fd327bd": new Date("2025/07/10"),
+
+  "superseed-mainnet-dd3dfa23e6440b20": new Date("2025/07/24"),
+  "perennial-lsv53i0ed8-21a750cba5d9822e": new Date("2025/07/24"),
+  orderly: new Date("2025/07/24"),
+  "mint-mainnet-0": new Date("2025/07/24"),
+  "ancient-8-mainnet": new Date("2025/07/24"),
+  "derive-mainnet": new Date("2025/07/24"),
+  "lumio-mainnet": new Date("2025/07/24"),
+  "polynomial-mainnet": new Date("2025/07/24"),
+  "phala-mainnet-0-e90ee1663c8a099f": new Date("2025/07/24"),
 };
 
 const ONE_DAY = 1000 * 60 * 60 * 24;
