@@ -115,7 +115,10 @@ export const useOptimismWithdrawalProgressRows = (
   let expectedReadyToFinalizeTimestamp =
     // @ts-expect-error
     withdrawal?.expectedReadyToFinalizeTimestamp;
-  if (typeof expectedReadyToFinalizeTimestamp === "number") {
+  if (
+    typeof expectedReadyToFinalizeTimestamp === "number" &&
+    expectedReadyToFinalizeTimestamp > Date.now()
+  ) {
     finaliseWaitStep = {
       startedAt: Date.now(),
       duration: expectedReadyToFinalizeTimestamp - Date.now(),
