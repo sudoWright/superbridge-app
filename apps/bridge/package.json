@@ -39,7 +39,7 @@
     "@vercel/og": "^0.5.20",
     "@wagmi/core": "^2.17.1",
     "auto-zustand-selectors-hook": "^2.0.5",
-    "axios": "^1.7.9",
+    "axios": "^1.16.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^3.6.0",
